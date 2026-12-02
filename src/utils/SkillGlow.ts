@@ -84,6 +84,7 @@ const brandColors: Record<string, BrandColor> = {
   "pytest": { color: "#0a9edc", light: "#0077b6" },
   "Playwright": { color: "#2ead33" },
   "Claude Code": { color: "#d97757", light: "#c15f3c" },
+  "CodeMirror": { color: "#e0a75f", light: "#b5651d" },
 };
 
 const brandColorsByLowerName: Map<string, BrandColor> = new Map(
