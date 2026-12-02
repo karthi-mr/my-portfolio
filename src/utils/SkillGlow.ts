@@ -85,6 +85,9 @@ const brandColors: Record<string, BrandColor> = {
   "Playwright": { color: "#2ead33" },
   "Claude Code": { color: "#d97757", light: "#c15f3c" },
   "CodeMirror": { color: "#e0a75f", light: "#b5651d" },
+  "Firebase Authentication": { color: "#ffca28", light: "#f57c00" },
+  "Cloud Firestore": { color: "#ffca28", light: "#f57c00" },
+  "dnd kit": { color: "#a78bfa", light: "#7c3aed" },
 };
 
 const brandColorsByLowerName: Map<string, BrandColor> = new Map(
