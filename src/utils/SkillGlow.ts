@@ -78,6 +78,12 @@ const brandColors: Record<string, BrandColor> = {
   "Framer Motion": { color: "#e94dab", light: "#bb4b96" },
   "WebSocket": { color: "#a3a3a3", light: "#3f3f46" },
   "Eureka": { color: "#6db33f" },
+  "FastAPI": { color: "#009688" },
+  "SQLAlchemy": { color: "#d71f00" },
+  "Docker Compose": { color: "#2496ed" },
+  "pytest": { color: "#0a9edc", light: "#0077b6" },
+  "Playwright": { color: "#2ead33" },
+  "Claude Code": { color: "#d97757", light: "#c15f3c" },
 };
 
 const brandColorsByLowerName: Map<string, BrandColor> = new Map(

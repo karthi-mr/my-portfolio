@@ -1,6 +1,6 @@
 import type { MouseEvent, ReactElement } from "react";
 import { FaGithub } from "react-icons/fa";
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight, Sparkles, Star } from "lucide-react";
 import type { ProjectDataInput } from "../data/ProjectsData.ts";
 import ProjectCover from "./ProjectCover.tsx";
 import TechChip from "./TechChip.tsx";
@@ -69,6 +69,12 @@ function ProjectCard(
             {projectData.category && (
               <span className="rounded-lg bg-black/55 px-2 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
                 {projectData.category}
+              </span>
+            )}
+            {projectData.builtWith && (
+              <span className="inline-flex items-center gap-1 rounded-lg bg-[#c15f3c] px-2 py-1 text-[11px] font-semibold text-white shadow-lg shadow-orange-900/20">
+                <Sparkles size={12} aria-hidden="true" />
+                Built with {projectData.builtWith}
               </span>
             )}
           </div>

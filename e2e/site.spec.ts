@@ -150,6 +150,14 @@ test.describe("skills & certificates filters", () => {
 });
 
 test.describe("projects", () => {
+  test("projects built with an AI tool say so on the card and in the details", async ({ page }) => {
+    await page.goto("/projects");
+    const card = page.getByRole("article").filter({ has: page.getByRole("heading", { name: /^Trackly/ }) });
+    await expect(card.getByText("Built with Claude Code", { exact: true })).toBeVisible();
+    await card.getByRole("button", { name: /View details/ }).click();
+    await expect(page.getByRole("dialog").getByText("Built with Claude Code", { exact: true })).toBeVisible();
+  });
+
   test("a missing project image is retried once, not forever", async ({ page }) => {
     let requests = 0;
     await page.route("**/projects/portfolio-home.webp", route => { requests += 1; return route.fulfill({ status: 404 }); });

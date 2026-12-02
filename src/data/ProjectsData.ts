@@ -24,6 +24,8 @@ export type ProjectDataInput = {
   category?: ProjectCategory;
   /** optional: featured projects are listed first with a "Featured" badge */
   featured?: boolean;
+  /** optional: AI coding tool the project was built with (e.g. 'Claude Code'), shown as a "Built with …" badge */
+  builtWith?: string;
 }
 
 export const projectsData: ProjectDataInput[] = [
@@ -161,6 +163,30 @@ export const projectsData: ProjectDataInput[] = [
       "Production deployment with Firebase Hosting"
     ],
     demoUrl: "https://quiz-app-react-1.web.app/"
+  },
+  {
+    projectTitle: "Trackly – Project Management App",
+    category: "Full Stack",
+    builtWith: "Claude Code",
+    projectDescription: `A self-hosted project management app, built with Claude Code as an AI pair programmer. It covers the whole delivery cycle: projects with a lifecycle (Planning → Live), features, issues on a drag-and-drop Kanban board, sprints with burndown, a Gantt timeline with dependencies, releases per environment, risks, approvals and reports. Teams chat in real time, log time against issues and see workload and budgets. Access is controlled by global and per-project roles enforced by the API, with secure sign-in, two-factor authentication and an audit log. Each company gets its own private workspace. The backend is Python FastAPI with SQLAlchemy and PostgreSQL, the frontend is React with Vite, and everything runs with Docker Compose.`,
+    projectGitHubLink: "https://github.com/karthi-mr/project-management-app",
+    projectImageLinks: [],
+    techStacks: [
+      "Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "React", "Vite", "JavaScript", "WebSocket", "JWT",
+      "Docker Compose", "pytest", "Playwright", "GitHub Actions", "Claude Code"
+    ],
+    keyFeatures: [
+      "Built end to end with Claude Code (AI pair programming): features, tests and documentation.",
+      "Python FastAPI REST API with SQLAlchemy and PostgreSQL, served together with the React frontend from one Docker image.",
+      "Secure accounts: bcrypt-hashed passwords, JWT sessions, two-factor sign-in, lockout after failed attempts and an audit log.",
+      "Global and per-project roles (owner, contributor, viewer) with per-section visibility, all enforced by the API.",
+      "Kanban board, sprints with burndown and velocity, Gantt timeline with dependencies, releases and a project lifecycle.",
+      "Real-time team chat over WebSockets with group chats, read receipts, reactions and image sharing.",
+      "Time tracking, workload against capacity, budgets and cost per project, with CSV export.",
+      "Automation rules, issue templates, recycle bin with undo, and a command palette with keyboard shortcuts.",
+      "Multi-tenant: every company gets a private workspace with its own users, projects and data.",
+      "Backend tests with pytest and browser tests with Playwright, run in GitHub Actions."
+    ]
   },
   {
     projectTitle: "Expense Tracker",

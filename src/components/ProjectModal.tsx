@@ -1,21 +1,6 @@
 import { type ReactElement, useEffect, useId, useRef, useState } from "react";
 import type { ProjectDataInput } from "../data/ProjectsData.ts";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Expand,
-  Images,
-  Layers,
-  Link2,
-  ListChecks,
-  Share2,
-  Star,
-  X,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Expand, Images, Layers, Link2, ListChecks, Share2, Sparkles, Star, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperInstance } from "swiper";
@@ -186,6 +171,12 @@ function ProjectModal(
                 {shownProject.category && (
                   <span className="rounded-md bg-fg/5 ring-1 ring-line px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted">
                     {shownProject.category}
+                  </span>
+                )}
+                {shownProject.builtWith && (
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#c15f3c] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                    <Sparkles size={10} aria-hidden="true" />
+                    Built with {shownProject.builtWith}
                   </span>
                 )}
               </div>

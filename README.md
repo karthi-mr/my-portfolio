@@ -68,6 +68,7 @@ All content lives in `src/data/`:
   Platform colors are in `src/utils/CertificatesGlow.ts`.
 - **Projects** – `ProjectsData.ts`. Screenshot links can be GitHub file links; projects without screenshots get a generated cover.
   Optional `category` (e.g. `'Full Stack'`, `'AI/ML'`) and `featured: true` (listed first and shown on the Home page, max 3).
+  Optional `builtWith: 'Claude Code'` shows a "Built with Claude Code" badge for projects built with an AI coding tool.
 - **Experience** – `ExperienceData.ts`.
 
 ### Screenshots
