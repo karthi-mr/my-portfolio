@@ -36,7 +36,18 @@ export const projectsData: ProjectDataInput[] = [
     builtWith: "Claude Code",
     projectDescription: `A self-hosted learning platform where you learn by doing, built with Claude Code as an AI pair programmer (including the course content). It has 19 courses, among them AI/LLM engineering, NumPy & Pandas, Matplotlib & Seaborn, math for AI, Python, SQL, FastAPI, React and system design. Every lesson has a live code playground, every section ends with a quiz and every module with an auto-graded project; the next module unlocks only when you pass. Code runs in a sandbox on the server, and there is a Jupyter-style Python notebook with a live kernel and charts, an in-browser PostgreSQL and a spreadsheet engine. Each course ends with a final exam and a shareable certificate. The backend is Python FastAPI with PostgreSQL, the frontend React with Vite, and it ships as Docker images.`,
     projectGitHubLink: "https://github.com/karthi-mr/learn-skills",
-    projectImageLinks: [],
+    projectImageLinks: [
+      { imageTitle: "Dashboard", projectImageLink: "/projects/skillforge-dashboard.webp" },
+      { imageTitle: "All topics and learning paths", projectImageLink: "/projects/skillforge-topics.webp" },
+      { imageTitle: "Course overview", projectImageLink: "/projects/skillforge-topic.webp" },
+      { imageTitle: "Lesson with live code", projectImageLink: "/projects/skillforge-lesson.webp" },
+      { imageTitle: "Section quiz", projectImageLink: "/projects/skillforge-quiz.webp" },
+      { imageTitle: "Code playground", projectImageLink: "/projects/skillforge-playground.webp" },
+      { imageTitle: "Python notebook", projectImageLink: "/projects/skillforge-notebook-playground.webp" },
+      { imageTitle: "PostgreSQL playground", projectImageLink: "/projects/skillforge-sql-playground.webp" },
+      { imageTitle: "Dashboard (light theme)", projectImageLink: "/projects/skillforge-dashboard-light.webp" },
+      { imageTitle: "Mobile", projectImageLink: "/projects/skillforge-mobile.webp" },
+    ],
     techStacks: [
       "Python", "FastAPI", "PostgreSQL", "React", "Vite", "JavaScript", "CodeMirror", "Jupyter", "Pandas", "NumPy",
       "Docker Compose", "pytest", "GitHub Actions", "Claude Code"
@@ -194,7 +205,16 @@ export const projectsData: ProjectDataInput[] = [
     builtWith: "Claude Code",
     projectDescription: `A self-hosted project management app, built with Claude Code as an AI pair programmer. It covers the whole delivery cycle: projects with a lifecycle (Planning → Live), features, issues on a drag-and-drop Kanban board, sprints with burndown, a Gantt timeline with dependencies, releases per environment, risks, approvals and reports. Teams chat in real time, log time against issues and see workload and budgets. Access is controlled by global and per-project roles enforced by the API, with secure sign-in, two-factor authentication and an audit log. Each company gets its own private workspace. The backend is Python FastAPI with SQLAlchemy and PostgreSQL, the frontend is React with Vite, and everything runs with Docker Compose.`,
     projectGitHubLink: "https://github.com/karthi-mr/project-management-app",
-    projectImageLinks: [],
+    projectImageLinks: [
+      { imageTitle: "Dashboard", projectImageLink: "/projects/trackly-dashboard.webp" },
+      { imageTitle: "Kanban board", projectImageLink: "/projects/trackly-board.webp" },
+      { imageTitle: "Timeline (Gantt)", projectImageLink: "/projects/trackly-timeline.webp" },
+      { imageTitle: "Project overview", projectImageLink: "/projects/trackly-project-overview.webp" },
+      { imageTitle: "Roadmap", projectImageLink: "/projects/trackly-roadmap.webp" },
+      { imageTitle: "Command palette", projectImageLink: "/projects/trackly-command-palette.webp" },
+      { imageTitle: "Dashboard (light theme)", projectImageLink: "/projects/trackly-dashboard-light.webp" },
+      { imageTitle: "Mobile", projectImageLink: "/projects/trackly-mobile.webp" },
+    ],
     techStacks: [
       "Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "React", "Vite", "JavaScript", "WebSocket", "JWT",
       "Docker Compose", "pytest", "Playwright", "GitHub Actions", "Claude Code"

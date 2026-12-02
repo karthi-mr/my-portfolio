@@ -158,6 +158,16 @@ test.describe("projects", () => {
     await expect(page.getByRole("dialog").getByText("Built with Claude Code", { exact: true })).toBeVisible();
   });
 
+  test("every local project screenshot in the data is served", async ({ request }) => {
+    const data: string = await (await import("node:fs/promises")).readFile("src/data/ProjectsData.ts", "utf8");
+    const paths: string[] = [...data.matchAll(/projectImageLink: "(\/projects\/[^"]+)"/g)].map(m => m[1]);
+    expect(paths.length).toBeGreaterThan(20);
+    for (const path of paths) {
+      const res = await request.get(path);
+      expect(res.headers()["content-type"], path).toContain("image/webp");
+    }
+  });
+
   test("a missing project image is retried once, not forever", async ({ page }) => {
     let requests = 0;
     await page.route("**/projects/portfolio-home.webp", route => { requests += 1; return route.fulfill({ status: 404 }); });
