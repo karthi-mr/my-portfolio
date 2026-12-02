@@ -24,13 +24,39 @@ export type ProjectDataInput = {
   category?: ProjectCategory;
   /** optional: featured projects are listed first with a "Featured" badge */
   featured?: boolean;
+  /** optional: AI coding tool the project was built with (e.g. 'Claude Code'), shown as a "Built with …" badge */
+  builtWith?: string;
 }
 
 export const projectsData: ProjectDataInput[] = [
   {
+    projectTitle: "SkillForge – Interactive Learning Platform",
+    category: "Full Stack",
+    featured: true,
+    builtWith: "Claude Code",
+    projectDescription: `A self-hosted learning platform where you learn by doing, built with Claude Code as an AI pair programmer (including the course content). It has 19 courses, among them AI/LLM engineering, NumPy & Pandas, Matplotlib & Seaborn, math for AI, Python, SQL, FastAPI, React and system design. Every lesson has a live code playground, every section ends with a quiz and every module with an auto-graded project; the next module unlocks only when you pass. Code runs in a sandbox on the server, and there is a Jupyter-style Python notebook with a live kernel and charts, an in-browser PostgreSQL and a spreadsheet engine. Each course ends with a final exam and a shareable certificate. The backend is Python FastAPI with PostgreSQL, the frontend React with Vite, and it ships as Docker images.`,
+    projectGitHubLink: "https://github.com/karthi-mr/learn-skills",
+    projectImageLinks: [],
+    techStacks: [
+      "Python", "FastAPI", "PostgreSQL", "React", "Vite", "JavaScript", "CodeMirror", "Jupyter", "Pandas", "NumPy",
+      "Docker Compose", "pytest", "GitHub Actions", "Claude Code"
+    ],
+    keyFeatures: [
+      "Built end to end with Claude Code (AI pair programming): the app, its tests and the course content.",
+      "19 courses, including AI/LLM engineering, NumPy & Pandas, Matplotlib & Seaborn, math for AI, Python and SQL.",
+      "Mastery-based path: section quizzes (7/10 to pass), auto-graded module projects and a final exam, all enforced by the server.",
+      "Sandboxed code running on the server for Python, JavaScript, TypeScript, React, Bash and Git.",
+      "Jupyter-style Python notebook with a live kernel, inline charts and sample datasets; PostgreSQL that runs in the browser.",
+      "VS Code-style editor: errors and warnings as you type, suggestions, snippets and per-area editor settings.",
+      "Fresh quiz papers on every retake, signed and graded on the server so answers never reach the browser early.",
+      "Hints after repeated failed project checks, goals and streaks, lesson search and shareable certificates.",
+      "Secure accounts with password reset by email, data download and import, and account deletion.",
+      "Backend tests with pytest in GitHub Actions; ready-made Docker images so others can run it without the code."
+    ]
+  },
+  {
     projectTitle: "Emotion Detection – NLP Web App with Watson AI",
     category: "AI/ML",
-    featured: true,
     projectDescription: `An NLP web application that detects the emotions in a piece of text. A Python package sends the text to IBM Watson NLP's emotion-prediction model and returns a score for anger, disgust, fear, joy and sadness together with the dominant emotion. A Flask web app exposes it through a simple page and an API endpoint, blank or invalid input is handled gracefully, and the emotion detector is covered by unit tests.`,
     projectGitHubLink: "https://github.com/karthi-mr/oaqjp-final-project-emb-ai",
     projectImageLinks: [
@@ -161,6 +187,30 @@ export const projectsData: ProjectDataInput[] = [
       "Production deployment with Firebase Hosting"
     ],
     demoUrl: "https://quiz-app-react-1.web.app/"
+  },
+  {
+    projectTitle: "Trackly – Project Management App",
+    category: "Full Stack",
+    builtWith: "Claude Code",
+    projectDescription: `A self-hosted project management app, built with Claude Code as an AI pair programmer. It covers the whole delivery cycle: projects with a lifecycle (Planning → Live), features, issues on a drag-and-drop Kanban board, sprints with burndown, a Gantt timeline with dependencies, releases per environment, risks, approvals and reports. Teams chat in real time, log time against issues and see workload and budgets. Access is controlled by global and per-project roles enforced by the API, with secure sign-in, two-factor authentication and an audit log. Each company gets its own private workspace. The backend is Python FastAPI with SQLAlchemy and PostgreSQL, the frontend is React with Vite, and everything runs with Docker Compose.`,
+    projectGitHubLink: "https://github.com/karthi-mr/project-management-app",
+    projectImageLinks: [],
+    techStacks: [
+      "Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "React", "Vite", "JavaScript", "WebSocket", "JWT",
+      "Docker Compose", "pytest", "Playwright", "GitHub Actions", "Claude Code"
+    ],
+    keyFeatures: [
+      "Built end to end with Claude Code (AI pair programming): features, tests and documentation.",
+      "Python FastAPI REST API with SQLAlchemy and PostgreSQL, served together with the React frontend from one Docker image.",
+      "Secure accounts: bcrypt-hashed passwords, JWT sessions, two-factor sign-in, lockout after failed attempts and an audit log.",
+      "Global and per-project roles (owner, contributor, viewer) with per-section visibility, all enforced by the API.",
+      "Kanban board, sprints with burndown and velocity, Gantt timeline with dependencies, releases and a project lifecycle.",
+      "Real-time team chat over WebSockets with group chats, read receipts, reactions and image sharing.",
+      "Time tracking, workload against capacity, budgets and cost per project, with CSV export.",
+      "Automation rules, issue templates, recycle bin with undo, and a command palette with keyboard shortcuts.",
+      "Multi-tenant: every company gets a private workspace with its own users, projects and data.",
+      "Backend tests with pytest and browser tests with Playwright, run in GitHub Actions."
+    ]
   },
   {
     projectTitle: "Expense Tracker",
