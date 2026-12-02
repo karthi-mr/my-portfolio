@@ -213,6 +213,58 @@ export const projectsData: ProjectDataInput[] = [
     ]
   },
   {
+    projectTitle: "Pathway – Learning Roadmaps",
+    category: "Frontend",
+    builtWith: "Claude Code",
+    projectDescription: `A React app for a small study group to plan what to learn and track progress, built with Claude Code as an AI pair programmer. You break a skill into a roadmap of milestones and topics, shown as a drag-and-drop flow, and mark each topic as in progress or done. A dashboard shows your streak, time logged, weekly goals, revision reminders and target dates. Roadmaps are private by default and can be shared with group members, who follow along at their own pace and comment. Small projects get a Gantt timeline and an issue board, and a learning journal with a focus timer records each session. Sign-in uses Google through Firebase Authentication, data is stored in Cloud Firestore protected by security rules, and every push to main deploys to Firebase Hosting.`,
+    projectGitHubLink: "https://github.com/karthi-mr/pathway-roadmaps",
+    projectImageLinks: [
+      {
+        imageTitle: "Dashboard",
+        projectImageLink: "/projects/pathway-dashboard.webp"
+      },
+      {
+        imageTitle: "Roadmap (flow view)",
+        projectImageLink: "/projects/pathway-roadmap.webp"
+      },
+      {
+        imageTitle: "Project timeline (Gantt)",
+        projectImageLink: "/projects/pathway-project-timeline.webp"
+      },
+      {
+        imageTitle: "Issue board",
+        projectImageLink: "/projects/pathway-project-issues.webp"
+      },
+      {
+        imageTitle: "Learning journal",
+        projectImageLink: "/projects/pathway-journal.webp"
+      },
+      {
+        imageTitle: "Dashboard (light theme)",
+        projectImageLink: "/projects/pathway-dashboard-light.webp"
+      },
+      {
+        imageTitle: "Mobile",
+        projectImageLink: "/projects/pathway-mobile.webp"
+      },
+    ],
+    techStacks: [
+      "React", "TypeScript", "Vite", "Firebase Authentication", "Cloud Firestore", "Firebase Hosting", "dnd kit",
+      "GitHub Actions", "Claude Code"
+    ],
+    keyFeatures: [
+      "Built with Claude Code (AI pair programming) and deployed to Firebase Hosting on every push to main.",
+      "Roadmaps of milestones and topics in a drag-and-drop flow view, with notes and resource links per topic.",
+      "Dashboard with streak, time logged, weekly goals, revision reminders (1, 7 and 30 days) and target dates.",
+      "Private by default: share a roadmap with group members, who track their own progress and comment.",
+      "Projects with a Gantt timeline of phases and an issue board with priority, assignee and due dates.",
+      "Learning journal with a focus timer, search with Ctrl/⌘ K, and roadmap export/import as JSON.",
+      "Google sign-in with Firebase Authentication; Cloud Firestore security rules limit access to invited accounts.",
+      "Demo mode without Firebase keys (data kept in the browser); light and dark themes; works on phones."
+    ],
+    demoUrl: "https://pathway-roadmaps.web.app/"
+  },
+  {
     projectTitle: "Expense Tracker",
     category: "Full Stack",
     featured: true,
