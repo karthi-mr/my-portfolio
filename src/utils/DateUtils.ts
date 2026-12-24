@@ -12,3 +12,9 @@ export function formatIssued(issued: string | undefined): string | undefined {
 export function issuedSortKey(issued: string | undefined): string {
   return formatIssued(issued) ? issued! : "";
 }
+
+/** "2026-12-24" -> "Dec 24, 2026" */
+export function formatDay(date: string): string {
+  // read and written in UTC, so the day is the same in every time zone
+  return new Date(date).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}

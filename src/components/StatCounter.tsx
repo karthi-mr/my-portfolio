@@ -2,6 +2,7 @@ import { type ReactElement, type ReactNode, useEffect, useRef, useState } from "
 import { Link } from "react-router-dom";
 import { animate, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useHydrated } from "../hooks/useHydrated.ts";
 
 type StatCounterProps = {
   value: number;
@@ -21,11 +22,13 @@ function StatCounter({ value, suffix = "", label, icon, to }: StatCounterProps):
   const ref = useRef<HTMLDivElement | null>(null);
   const inView: boolean = useInView(ref, { once: true, amount: 0.6 });
   const reduceMotion: boolean | null = useReducedMotion();
-  const [shown, setShown] = useState<number>(reduceMotion ? value : 0);
+  const hydrated: boolean = useHydrated();
+  const [count, setCount] = useState<number>(0);
+  const shown: number = hydrated && reduceMotion ? value : count;
 
   useEffect(() => {
     if (!inView || reduceMotion) return;
-    const controls = animate(0, value, { duration: 1.2, ease: "easeOut", onUpdate: v => setShown(Math.round(v)) });
+    const controls = animate(0, value, { duration: 1.2, ease: "easeOut", onUpdate: v => setCount(Math.round(v)) });
     return () => controls.stop();
   }, [inView, reduceMotion, value]);
 

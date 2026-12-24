@@ -20,12 +20,17 @@ function Footer(): ReactElement {
               </Link>
             </li>
           ))}
+          <li>
+            <Link to="/resume" className="text-muted hover:text-fg underline-offset-4 hover:underline transition-colors">
+              Résumé
+            </Link>
+          </li>
         </ul>
       </nav>
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8 py-8 flex flex-col-reverse sm:flex-row items-center justify-between gap-5">
         <p className="text-sm text-muted text-center sm:text-left">
-          &copy; {new Date().getFullYear()} Karthi · Senior Data Scientist. All rights reserved.
+          &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> Karthi · Senior Data Scientist. All rights reserved.
         </p>
 
         <div className="flex justify-center gap-2">

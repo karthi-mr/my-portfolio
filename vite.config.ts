@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { markdownNotes } from "./plugins/markdownNotes.ts";
+import { firebaseHosting } from "./plugins/firebaseHosting.ts";
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from "@tailwindcss/vite";
@@ -64,10 +66,12 @@ function preloadFonts(patterns: RegExp[]): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
+    markdownNotes(),
     react(),
     tailwindcss(),
     preloadFonts([/inter-latin-wght-normal/, /plus-jakarta-sans-latin-wght-normal/]),
     checkCspHashes(),
+    firebaseHosting(),
   ],
   server: {
     host: "0.0.0.0",
@@ -78,6 +82,8 @@ export default defineConfig({
     headers: firebaseSiteHeaders(),
   },
   build: {
+    // tells scripts/prerender.mjs which code files each page needs (deleted afterwards)
+    manifest: true,
     // never inline font files as data: URLs (the Content-Security-Policy only allows fonts from this site)
     assetsInlineLimit: (filePath: string) => (filePath.endsWith(".woff2") || filePath.endsWith(".woff") ? false : undefined),
     rolldownOptions: {

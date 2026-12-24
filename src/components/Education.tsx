@@ -1,16 +1,12 @@
 import type { ReactElement } from "react";
 import { CalendarDays } from "lucide-react";
+import type { EducationData } from "../data/EducationData.ts";
 
-type EducationProps = {
-  title: string;
-  name: string;
-  year: string;
-  major: string;
+type EducationProps = EducationData & {
   TitleIcon: ReactElement;
-  marksChild: string;
 }
 
-function Education({ title, name, year, major, TitleIcon, marksChild }: EducationProps): ReactElement {
+function Education({ title, name, period, major, TitleIcon, marks }: EducationProps): ReactElement {
   return (
     <div className="flex flex-col h-full">
       {/* title, name, year */}
@@ -23,7 +19,7 @@ function Education({ title, name, year, major, TitleIcon, marksChild }: Educatio
           className="px-3 py-1 text-xs md:text-sm font-semibold tracking-wide rounded-full
           bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 ring-1 ring-emerald-500/25"
         >
-          <span>{marksChild}</span>
+          <span>{marks}</span>
         </div>
       </div>
 
@@ -34,7 +30,7 @@ function Education({ title, name, year, major, TitleIcon, marksChild }: Educatio
         <p className="font-display text-sm md:text-base font-medium text-muted">{name}</p>
         <p className="flex gap-2 items-center text-xs md:text-sm font-medium text-subtle font-sans">
           <CalendarDays className="w-4 h-4" />
-          <span>{year}</span>
+          <span>{period}</span>
         </p>
       </div>
 

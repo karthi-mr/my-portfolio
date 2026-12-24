@@ -5,6 +5,7 @@ import ErrorBoundary from "../components/ErrorBoundary.tsx";
 import NextPageCard from "../components/NextPageCard.tsx";
 import BackToTop from "../components/BackToTop.tsx";
 import { motion } from "framer-motion";
+import { useHydrated } from "../hooks/useHydrated.ts";
 
 type LayoutProps = {
   children: ReactElement
@@ -37,6 +38,22 @@ function Background(): ReactElement {
   );
 }
 
+/** Page transition: each page fades in when it opens. The first one is already on screen (pre-rendered), so it doesn't. */
+function PageFade({ children }: LayoutProps): ReactElement {
+  const hydrated: boolean = useHydrated();
+  return (
+    <motion.div
+      initial={hydrated ? { opacity: 0, y: 10 } : false}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className="grow flex flex-col min-h-0"
+    >
+      {children}
+      <NextPageCard />
+    </motion.div>
+  );
+}
+
 function Layout({ children }: LayoutProps): ReactElement {
   return (
     <div className="relative isolate min-h-dvh flex flex-col">
@@ -45,16 +62,7 @@ function Layout({ children }: LayoutProps): ReactElement {
       <main className="grow flex flex-col min-h-0 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-28 md:pt-32 pb-20">
         <ErrorBoundary>
           <Suspense fallback={<PageLoader />}>
-            {/* page transition: each page fades in when it opens */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-              className="grow flex flex-col min-h-0"
-            >
-              {children}
-              <NextPageCard />
-            </motion.div>
+            <PageFade>{children}</PageFade>
           </Suspense>
         </ErrorBoundary>
       </main>

@@ -6,7 +6,7 @@ import { type NavItem, navItems } from "../data/NavItems.ts";
 /** "Next: <page>" card at the end of every page, so visitors are guided through the whole site. */
 function NextPageCard(): ReactElement | null {
   const { pathname } = useLocation();
-  const index: number = navItems.findIndex((item: NavItem) => item.to === pathname);
+  const index: number = navItems.findIndex((item: NavItem) => pathname === item.to || pathname.startsWith(`${item.to}/`));
   if (index < 0) return null;
 
   const isLast: boolean = index === navItems.length - 1;

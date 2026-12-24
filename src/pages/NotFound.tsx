@@ -2,11 +2,14 @@ import type { ReactElement } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Home } from "lucide-react";
+import { useHydrated } from "../hooks/useHydrated.ts";
 import { navItems, type NavItem } from "../data/NavItems.ts";
 
 /** Shown for any URL that isn't a page (e.g. a mistyped or old link). */
 function NotFound(): ReactElement {
   const { pathname } = useLocation();
+  // one 404.html is sent for every unknown address, so the address is only known in the browser
+  const hydrated: boolean = useHydrated();
 
   return (
     <section className="grow flex flex-col items-center justify-center gap-10 text-center py-10">
@@ -21,7 +24,9 @@ function NotFound(): ReactElement {
         </p>
         <h1 className="font-display text-3xl md:text-4xl font-bold tracking-tight">Page not found</h1>
         <p className="max-w-md text-muted">
-          There is no page at <code className="break-all rounded-md bg-fg/[0.06] px-1.5 py-0.5 text-fg">{pathname}</code>.
+          There is no page at {hydrated
+            ? <code className="break-all rounded-md bg-fg/[0.06] px-1.5 py-0.5 text-fg">{pathname}</code>
+            : "this address"}.
           The link may be mistyped or out of date.
         </p>
         <Link to="/home" className="btn btn-primary group">
