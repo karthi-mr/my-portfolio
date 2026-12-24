@@ -32,37 +32,6 @@ export type ProjectDataInput = {
 
 export const projectsData: ProjectDataInput[] = [
   {
-    projectTitle: "Emotion Detection – NLP Web App with Watson AI",
-    category: "AI/ML",
-    featured: true,
-    coverImage: "/projects/emotion-detection-cover.webp",
-    projectDescription: `An NLP web application that detects the emotions in a piece of text. A Python package sends the text to IBM Watson NLP's emotion-prediction model and returns a score for anger, disgust, fear, joy and sadness together with the dominant emotion. A Flask web app exposes it through a simple page and an API endpoint, blank or invalid input is handled gracefully, and the emotion detector is covered by unit tests.`,
-    projectGitHubLink: "https://github.com/karthi-mr/oaqjp-final-project-emb-ai",
-    projectImageLinks: [
-      {
-        imageTitle: "Emotion detection result",
-        projectImageLink: "/projects/emotion-detection.webp"
-      },
-      {
-        imageTitle: "Invalid input handling",
-        projectImageLink: "https://github.com/karthi-mr/oaqjp-final-project-emb-ai/blob/b541eb36d5bb61dded486f5c63d1c50076f5da14/temp/7c_error_handling_interface.png"
-      },
-      {
-        imageTitle: "Flask server code",
-        projectImageLink: "https://github.com/karthi-mr/oaqjp-final-project-emb-ai/blob/b541eb36d5bb61dded486f5c63d1c50076f5da14/temp/6a_server.png"
-      },
-    ],
-    techStacks: ["Python", "IBM Watson NLP", "Flask", "REST APIs", "Unit Testing", "HTML", "JavaScript"],
-    keyFeatures: [
-      "Detects anger, disgust, fear, joy and sadness in any text using the IBM Watson NLP emotion model.",
-      "Returns the score of each emotion and picks the dominant one.",
-      "Packaged as a reusable Python module (EmotionDetection).",
-      "Flask web app with a web page and an /emotionDetector API endpoint.",
-      "Handles blank or invalid input with a clear message instead of an error.",
-      "Unit tests with Python unittest for all five emotions."
-    ],
-  },
-  {
     projectTitle: "SkillForge – Interactive Learning Platform",
     category: "Full Stack",
     featured: true,

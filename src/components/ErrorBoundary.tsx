@@ -27,7 +27,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     return (
       <div role="alert" className="grow grid place-items-center py-24">
         <div className="glass max-w-md p-8 text-center flex flex-col items-center gap-4">
-          <span className="grid place-items-center size-12 rounded-2xl bg-brand text-white shadow-lg shadow-indigo-500/30">
+          <span className="grid place-items-center size-12 rounded-2xl bg-brand text-white">
             <RefreshCw size={22} />
           </span>
           <h2 className="font-display text-xl font-bold">This page couldn&apos;t load</h2>

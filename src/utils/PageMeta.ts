@@ -23,8 +23,8 @@ export const DEFAULT_IMAGE: string = "/og-image.jpg";
 
 const HOME: PageMeta = {
   path: "/home",
-  title: "Karthi – Senior Data Scientist | AI/ML, NLP, Python",
-  description: "Karthi – Senior Data Scientist working on AI/ML and NLP, with 4+ years across QA and test automation, data analysis, and Java and Python engineering.",
+  title: "Karthi – Senior Data Scientist | AI/ML, Python",
+  description: "Karthi – Senior Data Scientist working on AI/ML, with 4+ years across QA and test automation, data analysis, and Java and Python engineering.",
 };
 
 export const staticPages: PageMeta[] = [
@@ -37,7 +37,7 @@ export const staticPages: PageMeta[] = [
   {
     path: "/projects",
     title: `Projects | ${SITE_NAME}`,
-    description: "AI/ML, backend and full-stack projects by Karthi, with screenshots, tech stacks, source code and live demos.",
+    description: "Backend and full-stack projects by Karthi, with screenshots, tech stacks, source code and live demos.",
   },
   {
     path: "/experience",
@@ -47,7 +47,7 @@ export const staticPages: PageMeta[] = [
   {
     path: "/skills",
     title: `Skills & Technologies | ${SITE_NAME}`,
-    description: "Languages, frameworks and tools Karthi works with: Python, Java, Spring Boot, React, PostgreSQL, test automation, NLP and more.",
+    description: "Languages, frameworks and tools Karthi works with: Python, Java, Spring Boot, React, PostgreSQL, test automation and more.",
   },
   {
     path: "/certificates",

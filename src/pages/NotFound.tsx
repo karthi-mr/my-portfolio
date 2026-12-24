@@ -19,7 +19,7 @@ function NotFound(): ReactElement {
         transition={{ duration: 0.5 }}
         className="flex flex-col items-center gap-5"
       >
-        <p className="font-display text-7xl md:text-9xl font-extrabold tracking-tight text-gradient pb-2" aria-hidden="true">
+        <p className="font-display text-7xl md:text-9xl font-extrabold tracking-tight text-accent pb-2" aria-hidden="true">
           404
         </p>
         <h1 className="font-display text-3xl md:text-4xl font-bold tracking-tight">Page not found</h1>

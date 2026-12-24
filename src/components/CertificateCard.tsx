@@ -31,9 +31,6 @@ function CertificateCard({label, url, category, issued}: CertificateProps): Reac
       style={style}
       className="group relative overflow-hidden glass brand-card h-full p-4 sm:p-5 md:p-6 flex flex-col gap-3 sm:gap-5"
     >
-      {/* brand accent */}
-      <span className="absolute inset-x-0 top-0 h-1 bg-[var(--accent)] light:bg-[var(--accent-light,var(--accent))] opacity-70" />
-
       {/* Link Preview */}
       <div className="flex items-center gap-3">
         <span className="grid place-items-center size-10 sm:size-12 shrink-0 rounded-xl bg-white shadow-sm ring-1 ring-black/5">
@@ -53,10 +50,10 @@ function CertificateCard({label, url, category, issued}: CertificateProps): Reac
 
       {/* Label & Provider */}
       <div className="flex grow flex-col gap-2 sm:gap-3">
-        <h2 className="font-display text-base md:text-lg font-bold leading-snug wrap-break-word">{label}</h2>
+        <h2 className="font-display text-xl font-semibold leading-tight tracking-[-0.015em] wrap-break-word">{label}</h2>
         <div className="mt-auto flex flex-wrap items-center gap-2">
           <p className="brand-tile brand-text w-fit inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">
-            🎓 {category}
+            {category}
           </p>
           {issuedLabel && (
             <time dateTime={issued} className="inline-flex items-center gap-1 text-xs text-subtle">

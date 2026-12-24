@@ -1,13 +1,13 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
 const PAGES: { path: string; heading: RegExp }[] = [
-  { path: "/home", heading: /Hi, I'm/ },
+  { path: "/home", heading: /Karthi, Senior Data Scientist/ },
   { path: "/about", heading: /About Me/ },
   { path: "/projects", heading: /Projects/ },
   { path: "/experience", heading: /Experience/ },
-  { path: "/skills", heading: /Skills & Technologies/ },
-  { path: "/certificates", heading: /Achievements & Certifications/ },
-  { path: "/contact", heading: /Contact Me/ },
+  { path: "/skills", heading: /^Skills$/ },
+  { path: "/certificates", heading: /^Certificates$/ },
+  { path: "/contact", heading: /^Contact$/ },
   { path: "/notes", heading: /Notes/ },
   { path: "/notes/link-previews-for-react-sites", heading: /Why links to a React site/ },
   { path: "/resume", heading: /Résumé/ },
@@ -156,7 +156,7 @@ test.describe("résumé & notes", () => {
 
   test("Home links to the résumé", async ({ page }) => {
     await page.goto("/home");
-    await page.locator("main").getByRole("link", { name: "View Résumé" }).click();
+    await page.locator("main").getByRole("link", { name: "View résumé" }).click();
     await expect(page).toHaveURL(/\/resume$/);
   });
 
@@ -219,7 +219,7 @@ test.describe("skills & certificates filters", () => {
     const headings = page.locator("main h2");
     await expect(headings.first()).toHaveText("AI/ML");
     await expect(headings.nth(1)).toHaveText("Backend");
-    await search(page, "watson");
+    await search(page, "python");
     await expect(headings).toHaveText(["AI/ML"]);
   });
 
@@ -290,9 +290,9 @@ test.describe("projects", () => {
     await expect.poll(() => shownCount(page)).toBe(1);
   });
 
-  test("the AI/ML project is featured first", async ({ page }) => {
-    await page.goto("/home");
-    await expect(page.locator("main article").first()).toContainText("Emotion Detection");
+  test("featured projects come first", async ({ page }) => {
+    await page.goto("/projects");
+    await expect(page.locator("main article").first()).toContainText("SkillForge");
   });
 
   test("clicking a card opens details; Back closes it and stays on Projects", async ({ page }) => {
@@ -341,12 +341,14 @@ test.describe("projects", () => {
     await expect(dialog).toBeVisible();
   });
 
-  test("featured projects on Home open in the Projects page", async ({ page }) => {
+  test("the big project cards on Home open the project", async ({ page }) => {
     await page.goto("/home");
-    const featured = page.getByRole("heading", { name: /Featured Projects/ }).locator("xpath=ancestor::section[1]");
-    await expect(featured.locator("article")).toHaveCount(3);
-    await featured.locator("article").first().getByRole("button", { name: /View details/ }).click();
-    await expect(page).toHaveURL(/\/projects\/[a-z0-9-]+$/);
+    const built = page.getByRole("region", { name: "Things I’ve built" });
+    await expect(built.getByRole("heading", { level: 3 })).toHaveText(["SkillForge", "Trackly", "Pathway"]);
+    await expect(built.getByRole("link", { name: /^See all \d+ projects$/ })).toHaveAttribute("href", "/projects");
+    await built.getByRole("link", { name: /Trackly/ }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/projects\/trackly$/);
     await expect(page.locator("dialog.project-modal")).toBeVisible();
   });
 });
@@ -393,8 +395,8 @@ test.describe("navigation", () => {
   test("mobile menu opens, navigates and closes", async ({ page, isMobile }) => {
     test.skip(!isMobile, "the menu button only exists on small screens");
     await page.goto("/home");
-    // wait for the page content, so its own "View Projects" links exist too (they must not be matched)
-    await expect(page.getByRole("link", { name: "View Projects" })).toBeVisible();
+    // wait for the page content, so its own links to Projects exist too (they must not be matched)
+    await expect(page.getByRole("link", { name: "See my work" })).toBeVisible();
     await page.getByRole("button", { name: "Open menu" }).click();
     const menu = page.getByRole("dialog", { name: "Menu" });
     await expect(menu).toBeVisible();
@@ -407,7 +409,7 @@ test.describe("navigation", () => {
     test.skip(!isMobile, "the menu button only exists on small screens");
     await page.goto("/home");
     // wait for the page content first, so the check below is about the menu, not about loading timing
-    const pageLink = page.getByRole("link", { name: "View Projects" });
+    const pageLink = page.getByRole("link", { name: "See my work" });
     await expect(pageLink).toBeVisible();
 
     const openButton = page.getByRole("button", { name: "Open menu" });
@@ -492,33 +494,90 @@ test.describe("security headers", () => {
 });
 
 test.describe("home, contact & guidance", () => {
-  test("hero: email copies on click, profile links and phone link are present", async ({ page, context, browserName }) => {
+  test("email copies on click; the footer has the email and profile links", async ({ page, context, browserName }) => {
     test.skip(browserName !== "chromium", "clipboard permissions are Chromium-only");
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.goto("/home");
-    await page.getByRole("button", { name: /Copy email address/ }).click();
-    await expect(page.getByText("Copied!")).toBeVisible();
+    await page.goto("/contact");
+    await page.getByRole("button", { name: "Copy email address" }).click();
+    await expect(page.getByRole("button", { name: "Email address copied" })).toBeVisible();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("mkarthim1998@gmail.com");
-    await expect(page.getByRole("link", { name: "GitHub profile" })).toHaveAttribute("href", "https://github.com/karthi-mr");
-    await expect(page.getByRole("link", { name: "LinkedIn profile" })).toHaveAttribute("href", "https://www.linkedin.com/in/karthi-mr");
     await expect(page.getByRole("link", { name: "+91 7708006145" })).toHaveAttribute("href", "tel:+917708006145");
+
+    const footer = page.locator("footer");
+    await expect(footer.getByRole("link", { name: "mkarthim1998@gmail.com" })).toHaveAttribute("href", "mailto:mkarthim1998@gmail.com");
+    await expect(footer.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/karthi-mr");
+    await expect(footer.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/karthi-mr");
   });
 
-  test("stats count up to the real numbers", async ({ page }) => {
-    await page.goto("/home");
-    const stats = page.getByRole("list", { name: "At a glance" });
-    await stats.scrollIntoViewIfNeeded();
-    // the visible number animates; once settled it equals the screen-reader number
-    for (const item of await stats.getByRole("listitem").all()) {
-      const finalValue: string = await item.locator(".sr-only").innerText();
-      await expect(item.locator("[data-stat-value]")).toHaveText(finalValue);
+  /** how many pixels of the dots' canvas are painted */
+  const painted = (page: Page): Promise<number> => page.locator(".stage canvas").evaluate((canvas: HTMLCanvasElement) => {
+    const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height);
+    let count = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] > 0) count += 1;
+    return count;
+  });
+
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    test(`dots: scrolling goes from the name to the jobs to the certificates (motion: ${reducedMotion})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion });
+      await page.goto("/home");
+      const stage = page.locator(".stage");
+      const scrollTo = (part: number) => stage.evaluate((element: HTMLElement, part) =>
+        window.scrollTo({ top: (element.offsetHeight - window.innerHeight) * part, behavior: "instant" }), part);
+
+      await expect(stage).toHaveAttribute("data-scene", "1");
+      await expect.poll(() => painted(page)).toBeGreaterThan(5000);
+      await expect(page.getByText(/made of [\d,]+ dots, one for every day/)).toBeVisible();
+
+      await scrollTo(0.45);
+      await expect(stage).toHaveAttribute("data-scene", "2");
+      await expect(page.getByText(/^Zoho Corporation.*973 days$/)).toBeInViewport();
+      await expect(page.getByText(/^Now.*days$/)).toBeInViewport();
+
+      await scrollTo(0.9);
+      await expect(stage).toHaveAttribute("data-scene", "3");
+      await expect(page.getByText(/^2024 \d+ certificates$/)).toBeInViewport();
+      await expect.poll(() => painted(page)).toBeGreaterThan(5000);
+    });
+  }
+
+  test("dots: the job labels never overlap each other or leave the screen", async ({ page }) => {
+    for (const width of [320, 390, 640, 768, 900, 1024, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/home");
+      await expect(page.getByText(/^Now.*days$/)).toHaveCSS("left", /[1-9]/);
+      const boxes = await page.locator(".scene").nth(1).locator(".dot-label").evaluateAll(labels => labels.map(label => {
+        const { left, right, top, bottom, height } = label.getBoundingClientRect();
+        return { left, right, top, bottom, height };
+      }));
+      boxes.forEach((a, i) => {
+        expect(a.right, `width ${width}`).toBeLessThanOrEqual(width);
+        if (width <= 900) expect(a.height, `one line at ${width}`).toBeLessThan(30); // the dots start right below
+        for (const b of boxes.slice(i + 1)) {
+          expect(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top, `width ${width}`).toBe(true);
+        }
+      });
     }
   });
 
-  test("stat cards link to their pages", async ({ page }) => {
+  test("dots: a link reached with the keyboard scrolls its scene into view", async ({ page }) => {
     await page.goto("/home");
-    await page.getByRole("list", { name: "At a glance" }).getByRole("link", { name: /Certificates/ }).click();
-    await expect(page).toHaveURL(/\/certificates$/);
+    await expect(page.getByText(/made of [\d,]+ dots/)).toBeVisible();
+    await expect.poll(() => painted(page)).toBeGreaterThan(0);
+    await page.getByRole("link", { name: "See the certificates" }).focus();
+    await expect(page.locator(".stage")).toHaveAttribute("data-scene", "3");
+  });
+
+  test("Home: picking a skill area highlights its skills", async ({ page }) => {
+    await page.goto("/home");
+    const button = page.getByRole("button", { name: "Database" });
+    const skill = page.getByRole("list", { name: "Skills" }).getByRole("listitem");
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(skill.filter({ hasText: "PostgreSQL" })).toHaveCSS("opacity", "1");
+    await expect(skill.filter({ hasText: "Docker" })).toHaveCSS("opacity", "0.2");
+    await button.click();
+    await expect(skill.filter({ hasText: "Docker" })).toHaveCSS("opacity", "1");
   });
 
   test("each page ends with a Next card that leads through the site", async ({ page }) => {

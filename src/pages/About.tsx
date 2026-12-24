@@ -1,11 +1,11 @@
 import type { ReactElement } from "react";
 import { motion } from "framer-motion";
-import { RiGraduationCapFill } from "react-icons/ri";
 import Education from "../components/Education.tsx";
 import SectionHeader from "../components/SectionHeader.tsx";
 import { educationData } from "../data/EducationData.ts";
-import { GraduationCap, School } from "lucide-react";
 import { SiTicktick } from "react-icons/si";
+
+const CARD_COLORS: string[] = ["bg-sun", "bg-mint", "bg-coral", "bg-[#b9c6ff]"];
 
 const reveal = {
   initial: { opacity: 0, y: 20 },
@@ -21,7 +21,7 @@ function About(): ReactElement {
       <div className="flex flex-col gap-10">
         <SectionHeader title="About Me" />
 
-        <motion.div {...reveal} className="glass p-6 md:p-10 max-w-4xl mx-auto w-full text-sm md:text-lg leading-relaxed text-muted">
+        <motion.div {...reveal} className="max-w-[46rem] text-lg leading-relaxed text-muted [&>p:first-child]:text-xl md:[&>p:first-child]:text-2xl [&>p:first-child]:leading-snug [&>p:first-child]:text-fg">
           <p className="mb-4">
             I am a Senior Data Scientist working on AI/ML, with 4+ years of experience across software quality, data and
             engineering. That mix helps me take AI/ML work from data and experiments to reliable, production-ready software.
@@ -42,7 +42,7 @@ function About(): ReactElement {
             <span className="font-medium text-fg">
               Outside work, I build and deploy full-stack projects with Spring Boot, React and PostgreSQL, including:
             </span>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2 text-sm md:text-base">
+            <ul className="mt-4 grid gap-2.5">
               {[
                 "Authentication systems using JWT and role-based access control",
                 "Real-time applications using WebSockets",
@@ -52,9 +52,9 @@ function About(): ReactElement {
               ].map((item: string) => (
                 <li
                   key={item}
-                  className="flex gap-3 items-start rounded-xl bg-fg/[0.03] ring-1 ring-line p-3"
+                  className="flex gap-3 items-start"
                 >
-                  <SiTicktick aria-hidden="true" className="mt-1 shrink-0 text-indigo-500 dark:text-indigo-400" />
+                  <SiTicktick aria-hidden="true" className="mt-1.5 shrink-0 text-accent" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -65,7 +65,7 @@ function About(): ReactElement {
             well-tested code, designing APIs, and automating processes with Python and Java.
           </p>
           <p>
-            Since June 2026, I have been working as a Senior Data Scientist, focusing on AI/ML. I keep growing through hands-on projects, such as an NLP emotion-detection app built with IBM Watson, and certifications like DeepLearning.AI&apos;s Agent Skills with Anthropic.
+            Since June 2026, I have been working as a Senior Data Scientist, focusing on AI/ML. I keep growing through hands-on projects and certifications like DeepLearning.AI&apos;s Agent Skills with Anthropic.
           </p>
         </motion.div>
       </div>
@@ -76,7 +76,7 @@ function About(): ReactElement {
 
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            "AI/ML and NLP work as a Senior Data Scientist",
+            "AI/ML work as a Senior Data Scientist",
             "Data background: from Data Analyst to Data Scientist",
             "Quality mindset from QA and test automation at Zoho",
             "Python and Java engineering, from data to production",
@@ -85,12 +85,10 @@ function About(): ReactElement {
               key={item}
               {...reveal}
               transition={{ duration: 0.5, delay: 0.08 * index }}
-              className="glass card-hover p-6 flex flex-col gap-5"
+              className={`rounded-[1.375rem] p-6 md:p-7 flex min-h-44 flex-col justify-between gap-8 text-ink ${CARD_COLORS[index]}`}
             >
-              <span className="grid place-items-center size-11 rounded-xl bg-brand text-white shadow-lg shadow-indigo-500/25">
-                <SiTicktick aria-hidden="true" />
-              </span>
-              <span className="font-medium leading-snug">{item}</span>
+              <SiTicktick aria-hidden="true" size={26} />
+              <span className="font-display text-xl font-semibold leading-tight tracking-[-0.02em]">{item}</span>
             </motion.li>
           ))}
         </ul>
@@ -98,46 +96,34 @@ function About(): ReactElement {
 
       {/* education */}
       <div className="flex flex-col gap-10">
-        {/* title */}
-        <div className="flex justify-center items-center gap-3">
-          <span className="grid place-items-center size-12 md:size-14 rounded-2xl bg-brand text-white shadow-lg shadow-indigo-500/30">
-            <RiGraduationCapFill aria-hidden="true" size={28} />
-          </span>
-          <h2 className="font-display text-3xl md:text-5xl font-extrabold tracking-tight text-gradient pb-1">Education</h2>
-        </div>
+        <SectionHeader title="Education" level={2} />
 
         {/* content */}
         <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* college */}
           <motion.div
             {...reveal}
-            className="lg:col-span-2 relative overflow-hidden glass card-hover p-6 md:p-8 ring-1 ring-amber-400/30"
+            className="lg:col-span-2 glass p-6 md:p-9"
           >
-            <div className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-amber-400/20 blur-3xl" />
-            <div className="relative h-full">
+            <div className="h-full">
               <Education
                 {...educationData.college}
-                TitleIcon={<GraduationCap size={28} className="text-amber-500 dark:text-amber-300" />}
               />
             </div>
           </motion.div>
           {/* 12th */}
-          <motion.div {...reveal} className="relative overflow-hidden glass card-hover p-6 md:p-8">
-            <div className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-violet-500/15 blur-3xl" />
-            <div className="relative h-full">
+          <motion.div {...reveal} className="glass p-6 md:p-9">
+            <div className="h-full">
               <Education
                 {...educationData.grade12}
-                TitleIcon={<School size={28} className="text-violet-500 dark:text-violet-300" />}
               />
             </div>
           </motion.div>
           {/* 10th */}
-          <motion.div {...reveal} className="relative overflow-hidden glass card-hover p-6 md:p-8">
-            <div className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-cyan-500/15 blur-3xl" />
-            <div className="relative h-full">
+          <motion.div {...reveal} className="glass p-6 md:p-9">
+            <div className="h-full">
               <Education
                 {...educationData.grade10}
-                TitleIcon={<School size={28} className="text-cyan-600 dark:text-cyan-300" />}
               />
             </div>
           </motion.div>

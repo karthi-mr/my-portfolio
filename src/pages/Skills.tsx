@@ -52,7 +52,7 @@ function Skills(): ReactElement {
   return (
     <section className="grow flex flex-col items-center gap-10">
       <SectionHeader
-        title="Skills & Technologies"
+        title="Skills"
         subtitle="Tools I use across AI/ML, data and engineering"
       />
 
@@ -82,10 +82,10 @@ function Skills(): ReactElement {
               className="flex flex-col gap-5"
             >
               <div className="flex items-center gap-3">
-                <span className="grid place-items-center size-9 rounded-xl bg-fg/[0.05] ring-1 ring-line text-indigo-500 dark:text-indigo-300">
+                <span className="grid place-items-center size-9 rounded-full bg-soft text-accent">
                   {getCategoryIcon(category, 18)}
                 </span>
-                <h2 id={`skills-${slug(category)}`} className="font-display text-xl md:text-2xl font-bold tracking-tight">
+                <h2 id={`skills-${slug(category)}`} className="font-display text-2xl md:text-[1.75rem] font-bold tracking-[-0.03em]">
                   {category}
                 </h2>
                 <span className="chip text-xs">{items.length}</span>

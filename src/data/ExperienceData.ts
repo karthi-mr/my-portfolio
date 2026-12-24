@@ -12,6 +12,8 @@ export type ExperienceDataInput = {
   current?: boolean;
   /** true for a break between jobs: shown as a smaller, quieter entry (leave `position` empty) */
   isBreak?: boolean;
+  /** optional: shorter text for the dots on Home (default: company name and position) */
+  dotsLabel?: { name: string; detail: string };
   keyPoints: string[];
 };
 
@@ -22,6 +24,7 @@ export const experienceData: ExperienceDataInput[] = [
     companyName: 'Confidential company',
     position: 'Senior Data Scientist',
     period: 'Jun 2026 - Present',
+    dotsLabel: { name: 'Now', detail: 'Senior Data Scientist' },
     current: true,
     keyPoints: [],
   },
@@ -30,6 +33,7 @@ export const experienceData: ExperienceDataInput[] = [
     companyName: 'AquilaTest (Startup)',
     position: 'Software Developer - Automation & Backend',
     period: 'Jun 2024 - Feb 2026',
+    dotsLabel: { name: 'AquilaTest', detail: 'Data, then automation' },
     location: 'Tamil Nadu, India',
     stints: [
       { label: 'Full Time', period: 'Jun 2024 - Oct 2025' },
@@ -50,6 +54,7 @@ export const experienceData: ExperienceDataInput[] = [
     position: '',
     period: 'Mar 2023 - May 2024',
     isBreak: true,
+    dotsLabel: { name: 'Career break', detail: 'Studied Python and SQL' },
     keyPoints: [
       'Studied Python, SQL, JavaScript and Angular in the later part of the break and earned 7 certificates, ' +
         'then returned to work as a Data Analyst.',
@@ -60,6 +65,7 @@ export const experienceData: ExperienceDataInput[] = [
     companyName: 'Zoho Corporation',
     position: 'Member Technical Staff - QA',
     period: 'Jul 2020 - Feb 2023',
+    dotsLabel: { name: 'Zoho Corporation', detail: 'QA engineer' },
     location: 'Chennai, Tamil Nadu, India',
     keyPoints: [
       'Performed manual testing for the ManageEngine M365 Manager Plus product, covering both API and UI testing.',

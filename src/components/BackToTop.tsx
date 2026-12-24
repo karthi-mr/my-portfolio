@@ -2,12 +2,15 @@ import { type ReactElement, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
-/** Floating "back to top" button, shown after scrolling down a screen or so. */
+/** Floating "back to top" button, shown after scrolling down a screen or so (on Home: below the dots, which it would cover). */
 function BackToTop(): ReactElement {
   const [visible, setVisible] = useState<boolean>(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.9);
+    const onScroll = () => {
+      const stage = document.querySelector<HTMLElement>(".stage");
+      setVisible(window.scrollY > (stage?.offsetHeight ?? window.innerHeight * 0.9));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -30,8 +33,8 @@ function BackToTop(): ReactElement {
           transition={{ duration: 0.2 }}
           aria-label="Back to top"
           title="Back to top"
-          className="fixed bottom-5 right-5 md:bottom-8 md:right-8 z-40 grid place-items-center size-12 rounded-2xl
-          bg-brand text-white shadow-xl shadow-indigo-500/30 cursor-pointer hover:-translate-y-0.5 transition-transform"
+          className="fixed bottom-5 right-5 md:bottom-8 md:right-8 z-40 grid place-items-center size-12 rounded-full
+          bg-fg text-bg cursor-pointer hover:-translate-y-0.5 transition-transform"
         >
           <ArrowUp size={20} />
         </motion.button>

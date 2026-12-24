@@ -2,7 +2,6 @@ import type { ReactElement } from "react";
 import { MotionConfig } from "framer-motion";
 import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./pages/Layout.tsx";
-import CursorHighlight from "./pages/CursorHighlight.tsx";
 import ScrollToTop from "./utils/ScrollToTop.tsx";
 import RouteMeta from "./utils/RouteMeta.tsx";
 import { lazyWithReload } from "./utils/lazyWithReload.ts";
@@ -26,12 +25,11 @@ function App(): ReactElement {
   return (
     // respect the visitor's "reduce motion" setting in every animation
     <MotionConfig reducedMotion="user">
-      <CursorHighlight />
       <ScrollToTop />
       <RouteMeta />
       <Routes>
         <Route path="/" element={<Navigate to="/home" replace />} />
-        <Route path="/home" element={<Layout><Home /></Layout>} />
+        <Route path="/home" element={<Layout fullWidth><Home /></Layout>} />
         {/* one route for the list and a single project, so the list stays in place behind the open project */}
         <Route path="/projects/:slug?" element={<Layout><Projects /></Layout>} />
         <Route path="/experience" element={<Layout><Experience /></Layout>} />

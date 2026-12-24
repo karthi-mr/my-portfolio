@@ -34,7 +34,7 @@ function ContactChannels(): ReactElement {
 
       {/* email: copy or open mail app */}
       <div className="flex items-center gap-3 rounded-2xl ring-1 ring-line p-3">
-        <span className="grid place-items-center size-11 shrink-0 rounded-xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">
+        <span className="grid place-items-center size-11 shrink-0 rounded-xl bg-accent/10 text-accent">
           <Mail size={18} />
         </span>
         <div className="min-w-0 grow">

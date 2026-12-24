@@ -11,14 +11,14 @@ function Notes(): ReactElement {
       <SectionHeader title="Notes" subtitle="Short write-ups on data science, AI/ML and building software" />
 
       {notes.length > 0 ? (
-        <ul className="mx-auto grid w-full max-w-3xl gap-5">
+        <ul className="grid w-full gap-5">
           {notes.map((note: Note) => (
             <li key={note.slug}>
-              <Link to={`/notes/${note.slug}`} className="group glass card-hover flex flex-col gap-3 p-5 md:p-7">
+              <Link to={`/notes/${note.slug}`} className="group glass card-hover flex flex-col gap-3 p-6 md:p-10">
                 <NoteInfo note={note} />
-                <h2 className="font-display text-xl md:text-2xl font-bold leading-snug tracking-tight">{note.title}</h2>
-                <p className="text-sm md:text-base text-muted">{note.description}</p>
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 dark:text-indigo-300">
+                <h2 className="font-display max-w-[22em] text-2xl md:text-4xl font-bold leading-[1.1] tracking-[-0.03em]">{note.title}</h2>
+                <p className="max-w-[44em] md:text-lg text-muted">{note.description}</p>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
                   Read
                   <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover:translate-x-1" />
                 </span>

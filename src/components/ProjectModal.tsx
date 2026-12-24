@@ -122,7 +122,7 @@ function ProjectModal(
       <div className={`grid gap-2 ${stats.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
         {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col items-center gap-1 rounded-xl bg-fg/[0.03] ring-1 ring-line px-2 py-3 text-center">
-            <span className="text-indigo-500 dark:text-indigo-400">{stat.icon}</span>
+            <span className="text-accent">{stat.icon}</span>
             <span className="font-display text-lg font-bold tabular-nums leading-none">{stat.value}</span>
             <span className="text-[11px] text-subtle">{stat.label}</span>
           </div>
@@ -266,13 +266,13 @@ function ProjectModal(
 
                       {/* caption + full screen */}
                       <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-start justify-between gap-2">
-                        <span className="rounded-lg bg-black/55 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                        <span className="rounded-lg bg-ink/85 px-2.5 py-1 text-xs font-semibold text-white">
                           {images[activeImage]?.imageTitle}
                         </span>
                         <button
                           type="button"
                           onClick={() => setIsLightboxOpen(true)}
-                          className="pointer-events-auto grid place-items-center size-9 rounded-lg bg-black/55 text-white backdrop-blur-sm
+                          className="pointer-events-auto grid place-items-center size-9 rounded-lg bg-ink/85 text-white
                           hover:bg-black/75 transition-colors cursor-pointer"
                           aria-label="View full screen"
                           title="View full screen"
@@ -352,7 +352,7 @@ function ProjectModal(
                     type="button"
                     onClick={onPrevious}
                     className="group flex flex-col items-start gap-1 rounded-2xl border border-line p-3 sm:p-4 text-left
-                    hover:border-indigo-400/50 hover:bg-fg/[0.03] transition-colors cursor-pointer"
+                    hover:border-accent/50 hover:bg-fg/[0.03] transition-colors cursor-pointer"
                   >
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-subtle">
                       <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" /> Previous
@@ -363,7 +363,7 @@ function ProjectModal(
                     type="button"
                     onClick={onNext}
                     className="group flex flex-col items-end gap-1 rounded-2xl border border-line p-3 sm:p-4 text-right
-                    hover:border-indigo-400/50 hover:bg-fg/[0.03] transition-colors cursor-pointer"
+                    hover:border-accent/50 hover:bg-fg/[0.03] transition-colors cursor-pointer"
                   >
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-subtle">
                       Next <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
@@ -426,7 +426,7 @@ function ProjectModal(
               className={`btn btn-secondary btn-sm ${shownProject.demoUrl ? "" : "col-span-2"}`}
             >
               <FaGithub aria-hidden="true" size={15} />
-              Github
+              GitHub
             </a>
             {shownProject.demoUrl && (
               <a
@@ -483,14 +483,14 @@ function ProjectModal(
             </button>
 
             <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-3 p-3 sm:p-4">
-              <span className="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-semibold backdrop-blur-sm">
+              <span className="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-semibold">
                 {images[activeImage]?.imageTitle}
                 <span className="ml-2 hidden sm:inline text-white/60 font-normal">Double-click / pinch to zoom</span>
               </span>
               <button
                 type="button"
                 onClick={() => setIsLightboxOpen(false)}
-                className="grid place-items-center size-11 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-colors cursor-pointer"
+                className="grid place-items-center size-11 rounded-xl bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
                 aria-label="Close full screen view"
               >
                 <X size={22} />
