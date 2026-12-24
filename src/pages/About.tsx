@@ -1,11 +1,10 @@
 import type { ReactElement } from "react";
 import { motion } from "framer-motion";
 import Education from "../components/Education.tsx";
+import { colorCard } from "../utils/palette.ts";
 import SectionHeader from "../components/SectionHeader.tsx";
 import { educationData } from "../data/EducationData.ts";
 import { SiTicktick } from "react-icons/si";
-
-const CARD_COLORS: string[] = ["bg-sun", "bg-mint", "bg-coral", "bg-[#b9c6ff]"];
 
 const reveal = {
   initial: { opacity: 0, y: 20 },
@@ -85,7 +84,7 @@ function About(): ReactElement {
               key={item}
               {...reveal}
               transition={{ duration: 0.5, delay: 0.08 * index }}
-              className={`rounded-[1.375rem] p-6 md:p-7 flex min-h-44 flex-col justify-between gap-8 text-ink ${CARD_COLORS[index]}`}
+              className={`rounded-[1.375rem] p-6 md:p-7 flex min-h-44 flex-col justify-between gap-8 ${colorCard(index)}`}
             >
               <SiTicktick aria-hidden="true" size={26} />
               <span className="font-display text-xl font-semibold leading-tight tracking-[-0.02em]">{item}</span>
@@ -103,7 +102,7 @@ function About(): ReactElement {
           {/* college */}
           <motion.div
             {...reveal}
-            className="lg:col-span-2 glass p-6 md:p-9"
+            className={`lg:col-span-2 rounded-[1.375rem] p-6 md:p-9 ${colorCard(3)}`}
           >
             <div className="h-full">
               <Education
@@ -112,7 +111,7 @@ function About(): ReactElement {
             </div>
           </motion.div>
           {/* 12th */}
-          <motion.div {...reveal} className="glass p-6 md:p-9">
+          <motion.div {...reveal} className={`rounded-[1.375rem] p-6 md:p-9 ${colorCard(4)}`}>
             <div className="h-full">
               <Education
                 {...educationData.grade12}
@@ -120,7 +119,7 @@ function About(): ReactElement {
             </div>
           </motion.div>
           {/* 10th */}
-          <motion.div {...reveal} className="glass p-6 md:p-9">
+          <motion.div {...reveal} className={`rounded-[1.375rem] p-6 md:p-9 ${colorCard(5)}`}>
             <div className="h-full">
               <Education
                 {...educationData.grade10}

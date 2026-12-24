@@ -665,3 +665,54 @@ test.describe("home, contact & guidance", () => {
     await expect(page.getByRole("article")).toContainText("Career breakMar 2023 - May 2024");
   });
 });
+
+test.describe("page animation", () => {
+  const openFromFooter = (page: Page, name: string) =>
+    page.locator("footer").getByRole("link", { name, exact: true }).evaluate((link: HTMLElement) => link.click());
+
+  /** counts the animations started from here on */
+  async function countAnimations(page: Page): Promise<() => Promise<number>> {
+    await page.evaluate(() => {
+      const state = window as unknown as { slides: number };
+      state.slides = 0;
+      const start = document.startViewTransition.bind(document);
+      document.startViewTransition = ((callback: () => void) => { state.slides += 1; return start(callback); }) as typeof document.startViewTransition;
+    });
+    return () => page.evaluate(() => (window as unknown as { slides: number }).slides);
+  }
+
+  test("another page slides in, starts at the top, and a project opens without it", async ({ page }) => {
+    await page.goto("/about");
+    const slides = await countAnimations(page);
+    await openFromFooter(page, "Projects");
+    await expect(page.getByRole("heading", { level: 1, name: "Projects" })).toBeVisible();
+    await expect(page.locator("html")).not.toHaveClass(/page-slide/);
+    expect(await slides()).toBe(1);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+    await page.getByRole("button", { name: "View Details" }).first().click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    expect(await slides()).toBe(1);
+  });
+
+  test("quick clicks and the back button end on the right page", async ({ page }) => {
+    await page.goto("/about");
+    await openFromFooter(page, "Skills");
+    await openFromFooter(page, "Experience");
+    await openFromFooter(page, "Notes");
+    await expect(page).toHaveURL(/\/notes$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Notes");
+    await page.goBack();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Experience");
+    await expect(page.locator("html")).not.toHaveClass(/page-slide/);
+  });
+
+  test("no animation with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/about");
+    const slides = await countAnimations(page);
+    await openFromFooter(page, "Skills");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Skills");
+    expect(await slides()).toBe(0);
+  });
+});

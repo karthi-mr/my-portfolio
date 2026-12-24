@@ -44,7 +44,7 @@ function Navbar(): ReactElement {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-3.5 z-50 px-4">
+      <header className="site-menu pointer-events-none fixed inset-x-0 top-3.5 z-50 px-4">
         <nav
           aria-label="Main"
           className="pointer-events-auto mx-auto flex h-14 w-full lg:w-max items-center justify-between gap-3 rounded-full bg-surface pl-6 pr-1.5
@@ -59,14 +59,14 @@ function Navbar(): ReactElement {
                 key={navItem.to}
                 to={navItem.to}
                 className={({ isActive }) => `relative rounded-full px-3 xl:px-3.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors
-                ${isActive ? "text-bg" : "text-fg hover:bg-soft"}`}
+                ${isActive ? "text-ink" : "text-fg hover:bg-soft"}`}
               >
                 {({ isActive }) => (
                   <>
                     {isActive && (
                       <motion.span
                         layoutId="nav-active-pill"
-                        className="absolute inset-0 rounded-full bg-fg"
+                        className="absolute inset-0 rounded-full bg-(--page)"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
@@ -100,7 +100,7 @@ function Navbar(): ReactElement {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            className="fixed inset-0 z-[60] lg:hidden"
+            className="open-menu fixed inset-0 z-[60] lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -149,7 +149,7 @@ function Navbar(): ReactElement {
                       onClick={handleCloseMenu}
                       className={({ isActive }) => `flex items-center justify-between rounded-2xl px-4 py-3
                       text-lg font-medium transition-colors ${isActive
-                        ? "bg-fg text-bg"
+                        ? "bg-(--page) text-ink"
                         : "text-fg hover:bg-soft"}`}
                     >
                       {navItem.label}

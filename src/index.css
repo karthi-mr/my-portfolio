@@ -54,6 +54,24 @@
   --shadow-card-hover: 0 24px 48px -24px rgba(10, 10, 46, 0.35);
 }
 
+/* on a bright card (utils/palette.ts, always together with .light): dark text, buttons and tags in both themes */
+.on-color {
+  --fg: #0a0a2e;
+  --muted: #1c1c45;
+  --subtle: #262650;
+  --soft: rgba(255, 255, 255, 0.6);
+  --line: rgba(10, 10, 46, 0.25);
+  --accent-ink: #0a0a2e;
+  --brand: #0a0a2e;
+  --btn: #0a0a2e;
+  --btn-ink: #ffffff;
+  color: var(--fg);
+}
+
+/* every page has its own color (NavItems.ts): --page is set by Layout.tsx */
+.page-tint { background-color: color-mix(in oklab, var(--page) 24%, var(--bg)); }
+.dark .page-tint { background-color: color-mix(in oklab, var(--page) 9%, var(--bg)); }
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -76,6 +94,9 @@
   --color-coral: #ff7450;
   --color-sun: #ffd34d;
   --color-mint: #7df0cb;
+  --color-lilac: #a9b8ff;
+  --color-pink: #ff9bd0;
+  --color-sky: #7fdcff;
 }
 
 @layer base {
@@ -363,6 +384,28 @@
   to { clip-path: circle(150% at var(--wipe-x) var(--wipe-y)); }
 }
 
+/* opening another page: it slides up over the old one, the menu stays in place (usePageTransition.ts) */
+.page-slide::view-transition { background: #0a0a2e; }
+.page-slide::view-transition-old(root) { animation: page-out 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page-slide::view-transition-new(root) { animation: page-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page-slide .site-menu { view-transition-name: site-menu; }
+.page-slide::view-transition-group(site-menu) { animation: none; }
+.page-slide::view-transition-old(site-menu) { display: none; }
+.page-slide::view-transition-new(site-menu) { animation: none; }
+/* the phone menu fades out by itself, instead of being part of both pages */
+.page-slide .open-menu { view-transition-name: open-menu; }
+.page-slide::view-transition-old(open-menu) { animation-duration: 0.2s; }
+.page-slide::view-transition-new(open-menu) { display: none; }
+
+@keyframes page-out {
+  to { transform: translateY(-8%) scale(0.94); opacity: 0.5; }
+}
+
+@keyframes page-in {
+  from { transform: translateY(100%); clip-path: inset(0 round 48px 48px 0 0); }
+  to { transform: none; clip-path: inset(0 round 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scene { transform: none; transition: none; }
 }
@@ -595,7 +638,7 @@
 @media print {
   @page { margin: 14mm; }
 
-  html, body { background: #fff !important; color-scheme: light !important; }
+  html, body, .page-tint { background: #fff !important; color-scheme: light !important; }
 
   /* only the page's own content */
   header.fixed, main ~ *, [aria-label="Next page"] { display: none !important; }

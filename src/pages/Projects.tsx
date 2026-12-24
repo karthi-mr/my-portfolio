@@ -176,7 +176,7 @@ function Projects(): ReactElement {
                   exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.15 } }}
                   transition={{ duration: 0.4, ease: "easeOut", delay: Math.min(index * 0.05, 0.3) }}
                 >
-                  <ProjectCard projectData={projectData} onView={handleViewDetailsClick} />
+                  <ProjectCard projectData={projectData} colorIndex={orderedProjects.indexOf(projectData)} onView={handleViewDetailsClick} />
                 </motion.div>
               ))}
             </AnimatePresence>

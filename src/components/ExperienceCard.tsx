@@ -16,7 +16,7 @@ function ExperienceCard({ companyName, position, period, location, stints, curre
           : "text-2xl md:text-[2rem]"}`}
         >
           {companyName}
-          {current && <span className="rounded-full bg-mint px-3 py-1 font-sans text-sm font-semibold tracking-normal text-ink">Current</span>}
+          {current && <span className="rounded-full bg-ink px-3 py-1 font-sans text-sm font-semibold tracking-normal text-white">Current</span>}
         </h2>
         {position && <p className="mt-1.5 text-lg font-semibold">{position}</p>}
 

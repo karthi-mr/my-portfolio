@@ -9,13 +9,18 @@ type SectionHeaderProps = {
   level?: 1 | 2;
 }
 
-const HEADING_CLASS: Record<1 | 2, string> = {
-  1: "text-[min(13vw,9.25rem)] leading-[0.9] tracking-[-0.035em]",
-  2: "text-4xl md:text-6xl leading-none tracking-[-0.035em]",
-};
-
+/** Page title on a band in the page's color (behind the menu, as wide as the screen), or a plain section title. */
 function SectionHeader({ title, subtitle, className = "", level = 1 }: SectionHeaderProps): ReactElement {
-  const Heading = level === 1 ? "h1" : "h2";
+  if (level === 1) {
+    return (
+      <header className={`relative w-full pb-10 md:pb-14 text-ink ${className}`}>
+        <span aria-hidden="true" className="absolute -z-10 -top-40 bottom-0 -inset-x-[50vw] bg-(--page)" />
+        <h1 className="-ml-[0.04em] font-display text-[min(13vw,9.25rem)] font-bold leading-[0.9] tracking-[-0.035em]">{title}</h1>
+        {subtitle && <p className="mt-5 max-w-[38em] text-balance text-lg md:text-[21px] leading-snug">{subtitle}</p>}
+      </header>
+    );
+  }
+
   return (
     <motion.header
       initial={{ opacity: 0, y: 16 }}
@@ -24,8 +29,8 @@ function SectionHeader({ title, subtitle, className = "", level = 1 }: SectionHe
       transition={{ duration: 0.5, ease: "easeOut" }}
       className={`w-full ${className}`}
     >
-      <Heading className={`font-display font-bold -ml-[0.04em] ${HEADING_CLASS[level]}`}>{title}</Heading>
-      {subtitle && <p className="mt-5 max-w-[38em] text-balance text-lg md:text-[21px] leading-snug text-muted">{subtitle}</p>}
+      <h2 className="font-display text-4xl md:text-6xl font-bold leading-none tracking-[-0.035em]">{title}</h2>
+      {subtitle && <p className="mt-5 max-w-[38em] text-lg text-muted">{subtitle}</p>}
     </motion.header>
   );
 }

@@ -97,6 +97,7 @@ function Certificates(): ReactElement {
                   url={certificate.url}
                   category={certificate.certificateProvider}
                   issued={certificate.issued}
+                  colorIndex={index}
                 />
               </motion.div>
             ))}

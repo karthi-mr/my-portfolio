@@ -12,6 +12,9 @@ function slug(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
+/** every category has its own color */
+const skillAreas: string[] = [...new Set(skills.map((skill: SkillCardType) => skill.category))];
+
 type SkillGroup = { category: string; items: SkillCardType[] };
 
 function Skills(): ReactElement {
@@ -107,6 +110,7 @@ function Skills(): ReactElement {
                         name={skill.name}
                         Icon={skill.Icon}
                         category={skill.category}
+                        colorIndex={skillAreas.indexOf(skill.category)}
                       />
                     </motion.div>
                   ))}

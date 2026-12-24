@@ -1,11 +1,11 @@
-import { type ReactElement, Suspense } from "react";
+import { type CSSProperties, type ReactElement, Suspense } from "react";
+import { useLocation } from "react-router-dom";
 import Navbar from "./Navbar.tsx";
 import Footer from "./Footer.tsx";
 import ErrorBoundary from "../components/ErrorBoundary.tsx";
 import NextPageCard from "../components/NextPageCard.tsx";
 import BackToTop from "../components/BackToTop.tsx";
-import { motion } from "framer-motion";
-import { useHydrated } from "../hooks/useHydrated.ts";
+import { findNavItem } from "../data/NavItems.ts";
 
 type LayoutProps = {
   children: ReactElement;
@@ -23,30 +23,18 @@ function PageLoader(): ReactElement {
   );
 }
 
-/** Page transition: each page fades in when it opens. The first one is already on screen (pre-rendered), so it doesn't. */
-function PageFade({ children, fullWidth }: LayoutProps): ReactElement {
-  const hydrated: boolean = useHydrated();
-  return (
-    <motion.div
-      initial={hydrated ? { opacity: 0, y: 10 } : false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
-      className="grow flex flex-col min-h-0"
-    >
-      {children}
-      {!fullWidth && <NextPageCard />}
-    </motion.div>
-  );
-}
-
 function Layout({ children, fullWidth }: LayoutProps): ReactElement {
+  const { pathname } = useLocation();
+  const style = { "--page": findNavItem(pathname)?.color ?? "var(--color-coral)" } as CSSProperties;
+
   return (
-    <div className="relative isolate min-h-dvh flex flex-col">
+    <div style={style} className="page-tint relative isolate min-h-dvh flex flex-col overflow-x-clip">
       <Navbar />
       <main className={`grow flex flex-col min-h-0 w-full ${fullWidth ? "" : "max-w-page mx-auto px-5 sm:px-9 pt-28 md:pt-32 pb-20 md:pb-28"}`}>
         <ErrorBoundary>
           <Suspense fallback={<PageLoader />}>
-            <PageFade fullWidth={fullWidth}>{children}</PageFade>
+            {children}
+            {!fullWidth && <NextPageCard />}
           </Suspense>
         </ErrorBoundary>
       </main>

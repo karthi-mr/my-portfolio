@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 import { ArrowRight, PenLine } from "lucide-react";
 import { Link } from "react-router-dom";
 import NoteInfo from "../components/NoteInfo.tsx";
+import { colorCard } from "../utils/palette.ts";
 import SectionHeader from "../components/SectionHeader.tsx";
 import { type Note, notes } from "../data/NotesData.ts";
 
@@ -12,9 +13,9 @@ function Notes(): ReactElement {
 
       {notes.length > 0 ? (
         <ul className="grid w-full gap-5">
-          {notes.map((note: Note) => (
+          {notes.map((note: Note, index: number) => (
             <li key={note.slug}>
-              <Link to={`/notes/${note.slug}`} className="group glass card-hover flex flex-col gap-3 p-6 md:p-10">
+              <Link to={`/notes/${note.slug}`} className={`${colorCard(index)} group rounded-[1.375rem] card-hover flex flex-col gap-3 p-6 md:p-10`}>
                 <NoteInfo note={note} />
                 <h2 className="font-display max-w-[22em] text-2xl md:text-4xl font-bold leading-[1.1] tracking-[-0.03em]">{note.title}</h2>
                 <p className="max-w-[44em] md:text-lg text-muted">{note.description}</p>

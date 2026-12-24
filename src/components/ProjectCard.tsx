@@ -3,12 +3,15 @@ import { FaGithub } from "react-icons/fa";
 import { ArrowUpRight, Sparkles, Star } from "lucide-react";
 import type { ProjectDataInput } from "../data/ProjectsData.ts";
 import ProjectCover from "./ProjectCover.tsx";
+import { colorCard } from "../utils/palette.ts";
 import TechChip from "./TechChip.tsx";
 import { fallbackToOriginal, toThumbnailUrl } from "../utils/ImageUtils.ts";
 
 type ProjectCardProps = {
   projectData: ProjectDataInput;
   onView: (projectData: ProjectDataInput) => void;
+  /** position in the full list: decides the card's color */
+  colorIndex: number;
   /** heading level of the title: 2 on the Projects page, 3 inside another section */
   headingLevel?: 2 | 3;
 }
@@ -20,6 +23,7 @@ function ProjectCard(
   {
     projectData,
     onView,
+    colorIndex,
     headingLevel = 2,
   }: ProjectCardProps
 ): ReactElement {
@@ -38,10 +42,10 @@ function ProjectCard(
   return (
     <article
       onClick={handleCardClick}
-      className="group relative h-full flex flex-col overflow-hidden glass card-hover cursor-pointer"
+      className={`group relative h-full flex flex-col overflow-hidden rounded-[1.375rem] card-hover cursor-pointer ${colorCard(colorIndex)}`}
     >
       {/* image */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-soft">
+      <div className="relative aspect-[16/10] overflow-hidden">
         {coverImage ? (
           <img
             src={toThumbnailUrl(coverImage, 720)}

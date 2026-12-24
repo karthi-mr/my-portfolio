@@ -14,7 +14,8 @@ function NextPageCard(): ReactElement | null {
 
   return (
     <nav aria-label="Next page" className="mt-20 md:mt-28">
-      <Link to={next.to} className="group glass card-hover flex items-center justify-between gap-4 p-6 md:px-10 md:py-9">
+      <Link to={next.to} style={{ backgroundColor: next.color }}
+        className="light on-color group card-hover rounded-[1.375rem] flex items-center justify-between gap-4 p-6 md:px-10 md:py-9">
         <span className="flex flex-col gap-1 min-w-0">
           <span className="text-base text-muted">{isLast ? "Back to start" : "Next"}</span>
           <span className="font-display text-3xl md:text-5xl font-bold leading-none tracking-[-0.035em]">{next.label}</span>

@@ -11,7 +11,7 @@ import { projectPath } from "../utils/ProjectUtils.ts";
 
 // the big project cards, in order: start of the project's title, card color, text color, screenshot
 const SHOWCASE: { title: string; background: string; color: string; image: string }[] = [
-  { title: "SkillForge", background: "#0a0a2e", color: "#f0f1ff", image: "/projects/skillforge-topics.webp" },
+  { title: "SkillForge", background: "#ff7450", color: "#0a0a2e", image: "/projects/skillforge-topics.webp" },
   { title: "Trackly", background: "#ffd34d", color: "#0a0a2e", image: "/projects/trackly-board.webp" },
   { title: "Pathway", background: "#7df0cb", color: "#0a0a2e", image: "/projects/pathway-dashboard.webp" },
 ];
@@ -21,6 +21,9 @@ const showcase = SHOWCASE.flatMap(card => {
 });
 
 const skillAreas: string[] = [...new Set(skills.map((skill: SkillCardType) => skill.category))];
+
+/** colors of the skill words on the blue background, one per area */
+const AREA_COLORS: string[] = ["text-sun", "text-white", "text-mint", "text-pink", "text-sky", "text-lilac"];
 
 const firstSentence = (text: string): string => text.match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? text;
 
@@ -42,7 +45,8 @@ function Home(): ReactElement {
       <CareerStage />
 
       {/* who I am */}
-      <section className={`${pageClass} grid items-center gap-9 py-20 min-[901px]:grid-cols-[5fr_7fr] min-[901px]:gap-18 min-[901px]:py-32`}>
+      <section className="light on-color bg-sun">
+        <div className={`${pageClass} grid items-center gap-9 py-20 min-[901px]:grid-cols-[5fr_7fr] min-[901px]:gap-18 min-[901px]:py-28`}>
         <motion.img
           {...reveal}
           src={profileImg}
@@ -64,10 +68,11 @@ function Home(): ReactElement {
             <Link to="/resume" className="btn btn-secondary">View résumé</Link>
           </div>
         </motion.div>
+        </div>
       </section>
 
       {/* projects: each card slides over the one before */}
-      <section aria-labelledby="built" className={`${pageClass} pb-20 min-[901px]:pb-28`}>
+      <section aria-labelledby="built" className={`${pageClass} py-20 min-[901px]:py-28`}>
         <motion.h2 {...reveal} id="built" className={`${titleClass} mb-7 min-[901px]:mb-11`}>Things I’ve built</motion.h2>
         {showcase.map(({ project, background, color, image }, index) => (
           <Link
@@ -107,7 +112,7 @@ function Home(): ReactElement {
       </section>
 
       {/* skills */}
-      <section aria-labelledby="skills" className="bg-surface py-19 min-[901px]:py-28">
+      <section aria-labelledby="skills" className="bg-(--hero) text-white py-19 min-[901px]:py-28">
         <div className={pageClass}>
           <motion.h2 {...reveal} id="skills" className={`${titleClass} mb-7 min-[901px]:mb-11`}>What I work with</motion.h2>
           <div role="group" aria-label="Highlight skills by area" className="mb-8 flex flex-wrap gap-2">
@@ -117,7 +122,7 @@ function Home(): ReactElement {
                 type="button"
                 aria-pressed={area === name}
                 onClick={() => setArea(current => current === name ? null : name)}
-                className={`btn h-11.5! px-5! ${area === name ? "bg-fg text-bg" : "btn-secondary"}`}
+                className={`btn h-11.5! px-5! ${area === name ? "bg-white text-ink" : "shadow-[inset_0_0_0_1.5px_#fff] hover:bg-white/10"}`}
               >
                 {name}
               </button>
@@ -130,7 +135,7 @@ function Home(): ReactElement {
             {skills.map((skill: SkillCardType) => (
               <li
                 key={skill.name}
-                className={`transition-[color,opacity] duration-300 ${area === null ? "" : area === skill.category ? "text-accent" : "opacity-20"}`}
+                className={`transition-[color,opacity] duration-300 ${AREA_COLORS[skillAreas.indexOf(skill.category) % AREA_COLORS.length]} ${area === null || area === skill.category ? "" : "opacity-20"}`}
               >
                 {skill.name}
               </li>
@@ -140,8 +145,9 @@ function Home(): ReactElement {
       </section>
 
       {/* certificates */}
-      <section aria-label="Certificates" className={`${pageClass} grid items-center gap-9 py-20 min-[901px]:grid-cols-[auto_1fr] min-[901px]:gap-14 min-[901px]:py-30`}>
-        <motion.p {...reveal} className="font-display text-[44vw] min-[901px]:text-[min(27vw,21rem)] font-extrabold leading-[0.78] tracking-[-0.045em] text-accent">
+      <section aria-label="Certificates" className="light on-color bg-pink">
+        <div className={`${pageClass} grid items-center gap-9 py-20 min-[901px]:grid-cols-[auto_1fr] min-[901px]:gap-14 min-[901px]:py-30`}>
+        <motion.p {...reveal} className="font-display text-[44vw] min-[901px]:text-[min(27vw,21rem)] font-extrabold leading-[0.78] tracking-[-0.045em]">
           {certificatesData.length}
         </motion.p>
         <motion.div {...reveal}>
@@ -150,6 +156,7 @@ function Home(): ReactElement {
           </p>
           <Link to="/certificates" className="btn btn-primary">Browse them</Link>
         </motion.div>
+        </div>
       </section>
     </>
   );
