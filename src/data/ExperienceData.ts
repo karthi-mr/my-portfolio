@@ -29,6 +29,17 @@ export const experienceData: ExperienceDataInput[] = [
     keyPoints: [],
   },
   {
+    id: 6,
+    companyName: 'Career break',
+    position: '',
+    period: 'Mar 2026 - May 2026',
+    isBreak: true,
+    dotsLabel: { name: 'Career break', detail: 'Between jobs' },
+    keyPoints: [
+      'Took a short break between jobs and earned the AWS Essential Training for Developers certificate.',
+    ],
+  },
+  {
     id: 2,
     companyName: 'AquilaTest (Startup)',
     position: 'Software Developer - Automation & Backend',

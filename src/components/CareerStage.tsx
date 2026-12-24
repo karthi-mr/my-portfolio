@@ -6,9 +6,13 @@ import { useHydrated } from "../hooks/useHydrated.ts";
 import { daysIn } from "../utils/careerDays.ts";
 import { startCareerDots } from "../utils/careerDots.ts";
 
-const COLORS: string[] = ["#b9c6ff", "#6f7dff", "#ffd34d", "#ff8463", "#7df0cb"];
+const BREAK_COLOR = "#6f7dff";
+const JOB_COLORS: string[] = ["#b9c6ff", "#ffd34d", "#ff8463", "#7df0cb"];
 // oldest first
 const career: ExperienceDataInput[] = [...experienceData].reverse();
+const jobs: ExperienceDataInput[] = career.filter(entry => !entry.isBreak);
+const dotColor = (entry: ExperienceDataInput): string =>
+  entry.isBreak ? BREAK_COLOR : JOB_COLORS[jobs.indexOf(entry) % JOB_COLORS.length];
 
 /** certificates per year, newest first */
 const YEAR_COLORS: string[] = ["#ffd34d", "#7df0cb", "#ff8463", "#b9c6ff", "#ffffff"];
@@ -36,7 +40,7 @@ function CareerStage(): ReactElement {
 
   useEffect(() => startCareerDots({
     stage: stageRef.current!,
-    groups: days.map((amount, i) => ({ days: amount, color: COLORS[i % COLORS.length] })),
+    groups: days.map((amount, i) => ({ days: amount, color: dotColor(career[i]) })),
     bars: YEARS,
     onScene: setScene,
   }), [days]);

@@ -657,11 +657,12 @@ test.describe("home, contact & guidance", () => {
     await expect(periods).toContainText("Part Time");
   });
 
-  test("the career break is on the timeline and the résumé, between AquilaTest and Zoho", async ({ page }) => {
+  test("the career breaks are on the timeline and the résumé, between the jobs", async ({ page }) => {
     await page.goto("/experience");
-    await expect(page.locator("main ol > li").nth(2)).toContainText("Career break");
-    await expect(page.locator("main ol > li").nth(3)).toContainText("Zoho Corporation");
+    const names = page.locator("main ol > li").getByRole("heading", { level: 2 });
+    await expect(names).toHaveText([/Confidential company/, "Career break", /AquilaTest/, "Career break", "Zoho Corporation"]);
     await page.goto("/resume");
+    await expect(page.getByRole("article")).toContainText("Career breakMar 2026 - May 2026");
     await expect(page.getByRole("article")).toContainText("Career breakMar 2023 - May 2024");
   });
 });

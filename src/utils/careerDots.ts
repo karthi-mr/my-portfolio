@@ -132,13 +132,22 @@ export function startCareerDots({ stage, groups, bars, onScene }: Options): () =
       const gap = 2;
       const columns: number[] = groups.map(group => Math.ceil(group.days / rows));
       const step: number = room / (sum(columns) + gap * (groups.length - 1));
-      const top: number = Math.max(below(texts[1]) + 36, height * 0.9 - rows * step - 90);
-      // a label is as wide as its dots, but at least 140px; it never reaches the next one
+      // labels go below the dots; that of a short period between two others doesn't fit there, so it goes above
+      const isAbove = (k: number): boolean => k > 0 && k < groups.length - 1 && columns[k] * step < 120;
+      const labelAbove: number = Math.max(0, ...groupLabels.map((label, k) => isAbove(k) ? label.offsetHeight + 14 : 0));
+      const top: number = Math.max(below(texts[1]) + 36 + labelAbove, height * 0.9 - rows * step - 90);
+      // a label is as wide as its dots, but at least 100px; it never reaches the next one
       const starts: number[] = groups.map((_, k) => left + (sum(columns.slice(0, k)) + gap * k) * step);
-      const labelLeft = (k: number): number => k < groups.length ? Math.min(starts[k], width - left - 140) : width - left + 16;
+      const labelLeft = (k: number): number => k < groups.length ? Math.min(starts[k], width - left - 100) : width - left + 16;
       groups.forEach((group, k) => {
         const x: number = starts[k];
-        place(groupLabels[k], labelLeft(k), top + rows * step + 22, labelLeft(k + 1) - labelLeft(k) - 16);
+        if (isAbove(k)) {
+          place(groupLabels[k], Math.min(x, width - left - 200), top - labelAbove);
+        } else {
+          let next: number = k + 1;
+          while (next < groups.length && isAbove(next)) next++;
+          place(groupLabels[k], labelLeft(k), top + rows * step + 22, labelLeft(next) - labelLeft(k) - 16);
+        }
         for (let n = 0; n < group.days; n++) {
           result.push({ x: x + (Math.floor(n / rows) + 0.5) * step, y: top + (n % rows + 0.5) * step, r: step * DOT_SIZE, c: rgb(group.color) });
         }

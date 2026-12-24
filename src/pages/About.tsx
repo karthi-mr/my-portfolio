@@ -26,45 +26,13 @@ function About(): ReactElement {
             engineering. That mix helps me take AI/ML work from data and experiments to reliable, production-ready software.
           </p>
           <p className="mb-4">
-            I started my career at <span className="font-medium text-fg">Zoho Corporation</span> as a QA engineer, testing the
-            ManageEngine M365 Manager Plus product end to end, both its APIs and its UI, and writing automated tests that
-            reduced manual testing effort. That is where I learned to care about quality and to work closely with developers on
-            root causes.
-          </p>
-          <p className="mb-6">
-            At <span className="font-medium text-fg">AquilaTest</span>, a startup, I began as a Data Analyst and moved into
-            software development and automation: I designed end-to-end automation solutions in Java and Python, re-architected
-            the automation framework for scalability and maintainability, and turned data insights into working software
-            together with cross-functional teams.
-          </p>
-          <div className="mb-6">
-            <span className="font-medium text-fg">
-              Outside work, I build and deploy full-stack projects with Spring Boot, React and PostgreSQL, including:
-            </span>
-            <ul className="mt-4 grid gap-2.5">
-              {[
-                "Authentication systems using JWT and role-based access control",
-                "Real-time applications using WebSockets",
-                "Payment integrations using Razorpay",
-                "Microservices architecture with API Gateway and service communication",
-                "Dockerized applications for consistent deployment",
-              ].map((item: string) => (
-                <li
-                  key={item}
-                  className="flex gap-3 items-start"
-                >
-                  <SiTicktick aria-hidden="true" className="mt-1.5 shrink-0 text-accent" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p className="mb-4">
-            My strengths are connecting data with engineering: analysing data and turning it into working software, writing
-            well-tested code, designing APIs, and automating processes with Python and Java.
+            I started as a QA engineer at <span className="font-medium text-fg">Zoho Corporation</span>, then
+            joined <span className="font-medium text-fg">AquilaTest</span>, a startup, as a Data Analyst and moved into
+            automation with Java and Python. Since June 2026, I have been working as a Senior Data Scientist.
           </p>
           <p>
-            Since June 2026, I have been working as a Senior Data Scientist, focusing on AI/ML. I keep growing through hands-on projects and certifications like DeepLearning.AI&apos;s Agent Skills with Anthropic.
+            Outside work, I build full-stack projects with Spring Boot, React and PostgreSQL, from secure logins and
+            real-time chat to payments and microservices.
           </p>
         </motion.div>
       </div>
