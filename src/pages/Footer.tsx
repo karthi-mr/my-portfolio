@@ -20,11 +20,6 @@ function Footer(): ReactElement {
               </Link>
             </li>
           ))}
-          <li>
-            <Link to="/resume" className="text-muted hover:text-fg underline-offset-4 hover:underline transition-colors">
-              Résumé
-            </Link>
-          </li>
         </ul>
       </nav>
 

@@ -397,7 +397,7 @@ function ProjectModal(
                     className="btn btn-secondary w-full"
                   >
                     <FaGithub aria-hidden="true" size={16} />
-                    Visit Github
+                    Visit GitHub
                   </a>
                   <button type="button" onClick={handleShare} className="btn btn-secondary w-full" aria-live="polite">
                     {shareState === "copied" ? <Check size={16} className="text-emerald-500" /> : <Link2 size={16} />}

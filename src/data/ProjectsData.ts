@@ -24,11 +24,44 @@ export type ProjectDataInput = {
   category?: ProjectCategory;
   /** optional: featured projects are listed first with a "Featured" badge */
   featured?: boolean;
+  /** optional: image for the card and link preview, when the first screenshot is hard to read at a small size */
+  coverImage?: string;
   /** optional: AI coding tool the project was built with (e.g. 'Claude Code'), shown as a "Built with …" badge */
   builtWith?: string;
 }
 
 export const projectsData: ProjectDataInput[] = [
+  {
+    projectTitle: "Emotion Detection – NLP Web App with Watson AI",
+    category: "AI/ML",
+    featured: true,
+    coverImage: "/projects/emotion-detection-cover.webp",
+    projectDescription: `An NLP web application that detects the emotions in a piece of text. A Python package sends the text to IBM Watson NLP's emotion-prediction model and returns a score for anger, disgust, fear, joy and sadness together with the dominant emotion. A Flask web app exposes it through a simple page and an API endpoint, blank or invalid input is handled gracefully, and the emotion detector is covered by unit tests.`,
+    projectGitHubLink: "https://github.com/karthi-mr/oaqjp-final-project-emb-ai",
+    projectImageLinks: [
+      {
+        imageTitle: "Emotion detection result",
+        projectImageLink: "/projects/emotion-detection.webp"
+      },
+      {
+        imageTitle: "Invalid input handling",
+        projectImageLink: "https://github.com/karthi-mr/oaqjp-final-project-emb-ai/blob/b541eb36d5bb61dded486f5c63d1c50076f5da14/temp/7c_error_handling_interface.png"
+      },
+      {
+        imageTitle: "Flask server code",
+        projectImageLink: "https://github.com/karthi-mr/oaqjp-final-project-emb-ai/blob/b541eb36d5bb61dded486f5c63d1c50076f5da14/temp/6a_server.png"
+      },
+    ],
+    techStacks: ["Python", "IBM Watson NLP", "Flask", "REST APIs", "Unit Testing", "HTML", "JavaScript"],
+    keyFeatures: [
+      "Detects anger, disgust, fear, joy and sadness in any text using the IBM Watson NLP emotion model.",
+      "Returns the score of each emotion and picks the dominant one.",
+      "Packaged as a reusable Python module (EmotionDetection).",
+      "Flask web app with a web page and an /emotionDetector API endpoint.",
+      "Handles blank or invalid input with a clear message instead of an error.",
+      "Unit tests with Python unittest for all five emotions."
+    ],
+  },
   {
     projectTitle: "SkillForge – Interactive Learning Platform",
     category: "Full Stack",
@@ -64,35 +97,6 @@ export const projectsData: ProjectDataInput[] = [
       "Secure accounts with password reset by email, data download and import, and account deletion.",
       "Backend tests with pytest in GitHub Actions; ready-made Docker images so others can run it without the code."
     ]
-  },
-  {
-    projectTitle: "Emotion Detection – NLP Web App with Watson AI",
-    category: "AI/ML",
-    projectDescription: `An NLP web application that detects the emotions in a piece of text. A Python package sends the text to IBM Watson NLP's emotion-prediction model and returns a score for anger, disgust, fear, joy and sadness together with the dominant emotion. A Flask web app exposes it through a simple page and an API endpoint, blank or invalid input is handled gracefully, and the emotion detector is covered by unit tests.`,
-    projectGitHubLink: "https://github.com/karthi-mr/oaqjp-final-project-emb-ai",
-    projectImageLinks: [
-      {
-        imageTitle: "Emotion detection result",
-        projectImageLink: "/projects/emotion-detection.webp"
-      },
-      {
-        imageTitle: "Invalid input handling",
-        projectImageLink: "https://github.com/karthi-mr/oaqjp-final-project-emb-ai/blob/b541eb36d5bb61dded486f5c63d1c50076f5da14/temp/7c_error_handling_interface.png"
-      },
-      {
-        imageTitle: "Flask server code",
-        projectImageLink: "https://github.com/karthi-mr/oaqjp-final-project-emb-ai/blob/b541eb36d5bb61dded486f5c63d1c50076f5da14/temp/6a_server.png"
-      },
-    ],
-    techStacks: ["Python", "IBM Watson NLP", "Flask", "REST APIs", "Unit Testing", "HTML", "JavaScript"],
-    keyFeatures: [
-      "Detects anger, disgust, fear, joy and sadness in any text using the IBM Watson NLP emotion model.",
-      "Returns the score of each emotion and picks the dominant one.",
-      "Packaged as a reusable Python module (EmotionDetection).",
-      "Flask web app with a web page and an /emotionDetector API endpoint.",
-      "Handles blank or invalid input with a clear message instead of an error.",
-      "Unit tests with Python unittest for all five emotions."
-    ],
   },
   {
     projectTitle: "WebSockets Demo – Real-Time Chat Application",
@@ -287,7 +291,7 @@ export const projectsData: ProjectDataInput[] = [
   {
     projectTitle: "Expense Tracker",
     category: "Full Stack",
-    featured: true,
+    coverImage: "/projects/expense-tracker-cover.webp",
     projectDescription: `Built a full-stack expense tracker with a Spring Boot REST API and a React + TypeScript frontend. Users sign up and log in with JWT-based authentication, create their own categories and record daily expenses. The dashboard summarises spending for the last 7, 30 and 365 days, shows the total for each of the past 30 days and the total per category. Data is stored in PostgreSQL (running in Docker) and the API is documented with OpenAPI.`,
     projectGitHubLink: "https://github.com/karthi-mr/expense-tracker-spring-react",
     projectImageLinks: [

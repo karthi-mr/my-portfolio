@@ -19,7 +19,12 @@ const DESKTOP = [
   ["skills-light", "/skills", "light"],
   ["certificates", "/certificates", "dark"],
   ["contact-me", "/contact", "dark"],
+  ["resume", "/resume", "dark"],
+  ["notes", "/notes", "dark"],
 ];
+
+/** desktop shots that are only for the README, not for the "Personal Portfolio" gallery */
+const README_ONLY = ["skills-light", "resume", "notes"];
 
 /** PNG -> WebP at most `maxWidth` wide, encoded by Chrome itself (no extra image tools needed) */
 async function saveWebp(browser, pngPath, webpPath, maxWidth) {
@@ -66,14 +71,16 @@ try {
   await waitForServer();
   const browser = await chromium.launch({ channel: "chrome" });
 
-  for (const [file, path, theme] of DESKTOP) {
+  const shoot = async ([file, path, theme]) => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: theme });
     const page = await context.newPage();
     await open(page, path, theme);
     await page.screenshot({ path: `screenshots/${file}.png` });
     await context.close();
     console.log(`screenshots/${file}.png`);
-  }
+  };
+  // four at a time: faster, without slowing the pages' animations down
+  for (let i = 0; i < DESKTOP.length; i += 4) await Promise.all(DESKTOP.slice(i, i + 4).map(shoot));
 
   // phone: 390×844 at 2× (iPhone-sized)
   const mobile = await browser.newContext({
@@ -85,7 +92,7 @@ try {
   console.log("screenshots/mobile-home.png");
 
   // gallery images for the "Personal Portfolio" project (see ProjectsData.ts)
-  for (const [file] of DESKTOP.filter(([name]) => name !== "skills-light")) await saveWebp(browser, `screenshots/${file}.png`, `public/projects/portfolio-${file}.webp`, 1280);
+  for (const [file] of DESKTOP.filter(([name]) => !README_ONLY.includes(name))) await saveWebp(browser, `screenshots/${file}.png`, `public/projects/portfolio-${file}.webp`, 1280);
   await saveWebp(browser, "screenshots/mobile-home.png", "public/projects/portfolio-mobile-home.webp", 600);
   console.log("public/projects/portfolio-*.webp");
 

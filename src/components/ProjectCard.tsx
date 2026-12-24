@@ -24,6 +24,7 @@ function ProjectCard(
   }: ProjectCardProps
 ): ReactElement {
   const imageClass = "w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105";
+  const coverImage: string | undefined = projectData.coverImage ?? projectData.projectImageLinks[0]?.projectImageLink;
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const hiddenTechCount: number = Math.max(projectData.techStacks.length - VISIBLE_TECH_COUNT, 0);
 
@@ -41,11 +42,11 @@ function ProjectCard(
     >
       {/* image */}
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-fg/5">
-        {projectData.projectImageLinks.length > 0 ? (
+        {coverImage ? (
           <img
-            src={toThumbnailUrl(projectData.projectImageLinks[0].projectImageLink, 720)}
-            onError={fallbackToOriginal(projectData.projectImageLinks[0].projectImageLink)}
-            alt={projectData.projectImageLinks[0].imageTitle}
+            src={toThumbnailUrl(coverImage, 720)}
+            onError={fallbackToOriginal(coverImage)}
+            alt={projectData.coverImage ? `Preview of ${projectData.projectTitle}` : projectData.projectImageLinks[0].imageTitle}
             loading="lazy"
             decoding="async"
             className={imageClass}
@@ -123,7 +124,7 @@ function ProjectCard(
             className="btn btn-secondary btn-sm group/gh"
           >
             <FaGithub aria-hidden="true" size={15} />
-            View Github
+            View GitHub
             <ArrowUpRight size={14} className="opacity-60 transition-transform group-hover/gh:translate-x-0.5 group-hover/gh:-translate-y-0.5" />
           </a>
         </div>

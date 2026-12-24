@@ -16,8 +16,8 @@ export type ExperienceDataInput = {
 export const experienceData: ExperienceDataInput[] = [
   {
     id: 4,
-    // TODO: replace "XXX" with the company name, add location and keyPoints
-    companyName: 'XXX',
+    // TODO: replace with the company name when it can be shared, and add location and keyPoints
+    companyName: 'Confidential company',
     position: 'Senior Data Scientist',
     period: 'Jun 2026 - Present',
     current: true,
@@ -49,7 +49,7 @@ export const experienceData: ExperienceDataInput[] = [
     period: 'Jul 2020 - Feb 2023',
     location: 'Chennai, Tamil Nadu, India',
     keyPoints: [
-      'Performed manual testing for the Manage Engine M365 Manager Plus product, covering both API and UI testing.',
+      'Performed manual testing for the ManageEngine M365 Manager Plus product, covering both API and UI testing.',
       'Developed automated test cases to detect issues on a daily basis, reducing manual testing effort.',
       'Collaborated with developers to identify root causes and validate fixes.',
     ],

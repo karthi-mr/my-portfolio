@@ -76,14 +76,16 @@ All content lives in `src/data/`:
   Brand colors for many tools (incl. TensorFlow, PyTorch, Pandas, NumPy, scikit-learn, …) are in `src/utils/SkillGlow.ts`.
 - **Certificates** – `CertificatesData.ts`. Any `certificateProvider` works (e.g. `'Coursera'`, `'Kaggle'`); the filter shows it with the site's own icon.
   Add `issued: '2025-03'` (or `'2025-03-14'`) to show "Issued Mar 2025"; dated certificates are listed newest first.
+  Add `highlight: true` to show a certificate first on the page and on the résumé (8 fill the grid).
   Platform colors are in `src/utils/CertificatesGlow.ts`.
 - **Projects** – `ProjectsData.ts`. Screenshot links can be GitHub file links; projects without screenshots get a generated cover.
   Optional `category` (e.g. `'Full Stack'`, `'AI/ML'`) and `featured: true` (listed first and shown on the Home page, max 3).
+  Optional `coverImage` replaces the first screenshot on the card and in link previews, when that is hard to read at a small size.
   Optional `builtWith: 'Claude Code'` shows a "Built with Claude Code" badge for projects built with an AI coding tool.
   A project's address comes from its title (the part before " – "), so renaming a project changes its link.
   Run `npm run og-images` after adding a project, and commit the new image; without one, the general preview image is used.
 - **Experience** – `ExperienceData.ts`. **Education** – `EducationData.ts`.
-- **Résumé** – fills itself from the files above. Only its headline, summary and number of certificates are in `ResumeData.ts`.
+- **Résumé** – fills itself from the files above. Only its headline and summary are in `ResumeData.ts`.
 - **Notes** – add a Markdown file to `src/content/notes/`. The file name is the address (`my-first-note.md` → `/notes/my-first-note`).
   Then run `npm run og-images`. Each file starts with:
   ```
@@ -116,5 +118,9 @@ All content lives in `src/data/`:
   ![Certificates](screenshots/certificates.png)
 - Contact Me
   ![Contact Me](screenshots/contact-me.png)
+- Résumé
+  ![Résumé](screenshots/resume.png)
+- Notes
+  ![Notes](screenshots/notes.png)
 - Mobile
   <img src="screenshots/mobile-home.png" alt="Mobile home" width="320" />

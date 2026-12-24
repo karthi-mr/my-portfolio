@@ -214,11 +214,11 @@ test.describe("skills & certificates filters", () => {
     await expectAllCardsVisible(grid, total);
   });
 
-  test("skills are grouped by category, AI/ML last, and empty groups hide", async ({ page }) => {
+  test("skills are grouped by category, AI/ML first, and empty groups hide", async ({ page }) => {
     await page.goto("/skills");
     const headings = page.locator("main h2");
-    await expect(headings.first()).toHaveText("Backend");
-    await expect(headings.last()).toHaveText("AI/ML");
+    await expect(headings.first()).toHaveText("AI/ML");
+    await expect(headings.nth(1)).toHaveText("Backend");
     await search(page, "watson");
     await expect(headings).toHaveText(["AI/ML"]);
   });
@@ -255,7 +255,7 @@ test.describe("projects", () => {
 
   test("every local project screenshot in the data is served", async ({ request }) => {
     const data: string = await (await import("node:fs/promises")).readFile("src/data/ProjectsData.ts", "utf8");
-    const paths: string[] = [...data.matchAll(/projectImageLink: "(\/projects\/[^"]+)"/g)].map(m => m[1]);
+    const paths: string[] = [...data.matchAll(/(?:projectImageLink|coverImage): "(\/projects\/[^"]+)"/g)].map(m => m[1]);
     expect(paths.length).toBeGreaterThan(20);
     for (const path of paths) {
       const res = await request.get(path);
@@ -288,6 +288,11 @@ test.describe("projects", () => {
     await page.getByRole("button", { name: "Clear all" }).click();
     await search(page, "razorpay");
     await expect.poll(() => shownCount(page)).toBe(1);
+  });
+
+  test("the AI/ML project is featured first", async ({ page }) => {
+    await page.goto("/home");
+    await expect(page.locator("main article").first()).toContainText("Emotion Detection");
   });
 
   test("clicking a card opens details; Back closes it and stays on Projects", async ({ page }) => {
@@ -550,20 +555,24 @@ test.describe("home, contact & guidance", () => {
 
   test("certificates: subtitle counts them, cards say where to verify", async ({ page }) => {
     await page.goto("/certificates");
-    await expect(page.getByText(/^\d+ certificates from \d+ platforms, newest first$/)).toBeVisible();
+    await expect(page.getByText(/^\d+ certificates from \d+ platforms, key ones first$/)).toBeVisible();
     const card = page.getByRole("link", { name: /AWS Essential Training for Developers/ });
     await expect(card).toContainText("Verify on linkedin.com");
     await expect(card).not.toContainText("https://");
   });
 
-  test("certificates: 12 at first, Show all reveals every match", async ({ page }) => {
+  test("certificates: key ones at first, Show all reveals every match", async ({ page }) => {
     await page.goto("/certificates");
-    const grid = page.locator("main .grid").first();
+    const grid = page.locator("main .grid-cols-1").first();
     const total: number = await shownCount(page);
-    await expect(grid.locator(":scope > div")).toHaveCount(Math.min(total, 12));
+    await expect(grid.locator(":scope > div")).toHaveCount(8);
+    await expect(grid).toContainText("SQL (Intermediate) Certificate");
     await page.getByRole("button", { name: `Show all ${total} certificates` }).click();
     await expect(grid.locator(":scope > div")).toHaveCount(total);
     await page.getByRole("button", { name: "Show fewer" }).click();
+    await expect(grid.locator(":scope > div")).toHaveCount(8);
+    // while filtering, the newest 12 matches
+    await search(page, "linkedin");
     await expect(grid.locator(":scope > div")).toHaveCount(12);
   });
 

@@ -39,7 +39,7 @@ function card({ label, title, subtitle, screenshot }) {
 const cards = [
   ...await Promise.all(projectsData.map(async project => {
     const [title, subtitle] = project.projectTitle.split(" – ");
-    const first = project.projectImageLinks[0]?.projectImageLink;
+    const first = project.coverImage ?? project.projectImageLinks[0]?.projectImageLink;
     return { fullTitle: project.projectTitle, label: project.category ?? "Project", title, subtitle, screenshot: first && await screenshotUrl(first) };
   })),
   ...notes.map(note => ({ fullTitle: note.title, label: "Notes", title: note.title })),

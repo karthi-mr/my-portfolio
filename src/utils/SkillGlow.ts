@@ -15,7 +15,7 @@ const brandColors: Record<string, BrandColor> = {
   "Spring Security": { color: "#6db33f" },
   "Spring Data JPA": { color: "#6db33f" },
   "Microservices": { color: "#38bdf8", light: "#0284c7" },
-  "Rest APIs": { color: "#a78bfa", light: "#7c3aed" },
+  "REST APIs": { color: "#a78bfa", light: "#7c3aed" },
   "Hibernate": { color: "#bcae79", light: "#59666c" },
 
   "HTML": { color: "#e34f26" },
@@ -28,7 +28,7 @@ const brandColors: Record<string, BrandColor> = {
   "Angular": { color: "#dd0031" },
 
   "PostgreSQL": { color: "#5b8def", light: "#336791" },
-  "MySql": { color: "#4479a1", light: "#00758f" },
+  "MySQL": { color: "#4479a1", light: "#00758f" },
 
   "Automation Testing": { color: "#43b02a" },
   "Manual Testing": { color: "#2dd4bf", light: "#0d9488" },

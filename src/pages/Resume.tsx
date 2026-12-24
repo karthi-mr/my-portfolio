@@ -13,9 +13,10 @@ import { formatIssued, issuedSortKey } from "../utils/DateUtils.ts";
 import { SITE_URL } from "../utils/PageMeta.ts";
 import { projectPath } from "../utils/ProjectUtils.ts";
 
-const newestCertificates: CertificateData[] = [...certificatesData]
-  .sort((a, b) => issuedSortKey(b.issued).localeCompare(issuedSortKey(a.issued)))
-  .slice(0, RESUME.certificateCount);
+// marked `highlight: true` in CertificatesData.ts, newest first; the rest are counted, with a link to the Certificates page
+const keyCertificates: CertificateData[] = certificatesData
+  .filter((certificate: CertificateData) => certificate.highlight)
+  .sort((a, b) => issuedSortKey(b.issued).localeCompare(issuedSortKey(a.issued)));
 
 const featuredProjects: ProjectDataInput[] = projectsData.filter((project: ProjectDataInput) => project.featured);
 
@@ -143,7 +144,7 @@ function Resume(): ReactElement {
 
         <Section title="Certificates">
           <ul className="grid gap-1">
-            {newestCertificates.map((certificate: CertificateData) => (
+            {keyCertificates.map((certificate: CertificateData) => (
               <li key={certificate.url} className="flex justify-between gap-4 break-inside-avoid">
                 <span>
                   <a href={certificate.url} target="_blank" rel="noopener noreferrer" className={linkClass}>{certificate.label}</a>
@@ -153,9 +154,9 @@ function Resume(): ReactElement {
               </li>
             ))}
           </ul>
-          {certificatesData.length > newestCertificates.length && (
+          {certificatesData.length > keyCertificates.length && (
             <p>
-              {certificatesData.length - newestCertificates.length} more at{" "}
+              {certificatesData.length - keyCertificates.length} more at{" "}
               <Link to="/certificates" className={linkClass}>{siteName}/certificates</Link>
             </p>
           )}
