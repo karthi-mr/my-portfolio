@@ -60,7 +60,7 @@ function Contact(): ReactElement {
       {/* title */}
       <SectionHeader
         title="Contact Me"
-        subtitle="Have a project or question? Let's talk."
+        subtitle="Hiring, or have a project or question? Let's talk."
       />
 
       <div className="w-full max-w-5xl grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-start">

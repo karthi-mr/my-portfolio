@@ -15,12 +15,13 @@ import MultiSelectFilter, { type FilterOption } from "../components/MultiSelectF
 import { getProviderIcon } from "../utils/FilterIcons.tsx";
 
 const INITIAL_COUNT = 12;
+const keyCertificates: CertificateData[] = certificatesData.filter((certificate: CertificateData) => certificate.highlight);
 
 function Certificates(): ReactElement {
   // empty selection = show every platform
   const [selectedProviders, setSelectedProviders] = useState<string[]>([]);
   const [query, setQuery] = useState<string>("");
-  // long lists start with the newest 12; "Show all" reveals the rest
+  // the page starts with the key certificates (while filtering: the newest 12 matches); "Show all" reveals the rest
   const [showAll, setShowAll] = useState<boolean>(false);
 
   // filter options are built from the data, so new platforms show up automatically
@@ -50,11 +51,15 @@ function Certificates(): ReactElement {
         || certificate.certificateProvider.toLowerCase().includes(q)));
   }, [selectedProviders, query]);
 
+  const isFiltering: boolean = selectedProviders.length > 0 || query.trim() !== "";
+  const showsKeyCertificates: boolean = !showAll && !isFiltering && keyCertificates.length > 0;
+  const collapsedCertificates: CertificateData[] = showsKeyCertificates ? keyCertificates : filteredCertificates.slice(0, INITIAL_COUNT);
+
   return (
     <section className="grow flex flex-col items-center gap-10">
       <SectionHeader
         title="Achievements & Certifications"
-        subtitle={`${certificatesData.length} certificates from ${providerOptions.length} platforms, newest first`}
+        subtitle={`${certificatesData.length} certificates from ${providerOptions.length} platforms, key ones first`}
       />
 
       {/* filter */}
@@ -78,7 +83,7 @@ function Certificates(): ReactElement {
           className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-5"
         >
           <AnimatePresence mode="popLayout">
-            {(showAll ? filteredCertificates : filteredCertificates.slice(0, INITIAL_COUNT)).map((certificate: CertificateData, index: number) => (
+            {(showAll ? filteredCertificates : collapsedCertificates).map((certificate: CertificateData, index: number) => (
               <motion.div
                 key={certificate.url}
                 layout
@@ -99,7 +104,7 @@ function Certificates(): ReactElement {
         </motion.div>
       ) : null}
 
-      {filteredCertificates.length > INITIAL_COUNT && (
+      {filteredCertificates.length > collapsedCertificates.length && (
         <button
           type="button"
           onClick={() => setShowAll(value => !value)}

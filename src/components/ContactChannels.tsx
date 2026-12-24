@@ -47,11 +47,12 @@ function ContactChannels(): ReactElement {
         <button
           type="button"
           onClick={() => copy(CONTACT.email)}
-          className="btn btn-secondary btn-sm shrink-0 px-3!"
+          title="Copy email address"
+          className="icon-btn shrink-0"
           aria-label={copyState === "copied" ? "Email address copied" : "Copy email address"}
         >
           {copyState === "copied" ? <Check size={15} className="text-emerald-600 dark:text-emerald-400" /> : <Copy size={15} />}
-          <span aria-live="polite">{copyState === "copied" ? "Copied" : "Copy"}</span>
+          <span className="sr-only" aria-live="polite">{copyState === "copied" ? "Copied" : "Copy"}</span>
         </button>
       </div>
 

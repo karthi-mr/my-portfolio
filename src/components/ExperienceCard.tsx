@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import type { ExperienceDataInput } from "../data/ExperienceData.ts";
-import { CalendarDays, Check, MapPin } from "lucide-react";
+import { BookOpen, CalendarDays, Check, MapPin } from "lucide-react";
 
 type ExperienceCardProps = ExperienceDataInput & {
   /** hide period/location inside the card (shown beside the timeline on large screens) */
@@ -8,6 +8,29 @@ type ExperienceCardProps = ExperienceDataInput & {
 }
 
 function ExperienceCard({ hideMetaOnLarge = false, ...experienceData }: ExperienceCardProps): ReactElement {
+  if (experienceData.isBreak) {
+    return (
+      <div className="flex items-start gap-3 sm:gap-4">
+        <span
+          className="grid place-items-center size-10 shrink-0 rounded-xl bg-fg/[0.05] text-muted ring-1 ring-line"
+          aria-hidden="true"
+        >
+          <BookOpen size={18} />
+        </span>
+        <div className="min-w-0 flex flex-col items-start gap-2">
+          <h2 className="font-display text-base md:text-lg font-bold tracking-tight leading-snug">{experienceData.companyName}</h2>
+          <p className={`chip ${hideMetaOnLarge ? "lg:hidden" : ""}`}>
+            <CalendarDays size={14} />
+            {experienceData.period}
+          </p>
+          {experienceData.keyPoints.map((point: string) => (
+            <p key={point} className="text-sm md:text-[15px] text-muted leading-relaxed">{point}</p>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-4">
       {/* header */}

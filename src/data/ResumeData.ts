@@ -9,6 +9,4 @@ export const RESUME = {
     "Senior Data Scientist working on AI/ML, with 4+ years of experience across software quality, data and engineering. " +
     "Started in QA at Zoho Corporation, moved from data analysis into Java and Python automation at AquilaTest, and now " +
     "takes AI/ML work from data and experiments to reliable, production-ready software.",
-  /** the newest certificates to list; the rest are counted, with a link to the Certificates page */
-  certificateCount: 8,
 } as const;

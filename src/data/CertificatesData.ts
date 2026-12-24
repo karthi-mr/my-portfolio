@@ -2,7 +2,7 @@
 export type CertificateProvider =
   | 'CodeChef'
   | 'Udemy'
-  | 'Hackerrank'
+  | 'HackerRank'
   | 'LinkedIn'
   | 'Coursera'
   | 'Kaggle'
@@ -18,6 +18,8 @@ export type CertificateData = {
    * Dated certificates are listed newest first and show "Issued Mar 2025".
    */
   issued?: string;
+  /** optional: key certificates are shown first on the Certificates page and listed on the résumé (8 fill the grid) */
+  highlight?: boolean;
 };
 
 export const certificatesData: CertificateData[] = [
@@ -107,6 +109,7 @@ export const certificatesData: CertificateData[] = [
   },
   {
     label: 'Python: The Professional Guide For Beginners (2025 Edition)',
+    highlight: true,
     url: 'https://www.udemy.com/certificate/UC-a42f5012-5cd0-4dd0-accd-dc6acacbdc14/',
     certificateProvider: 'Udemy',
     issued: '2024-03-18',
@@ -120,31 +123,33 @@ export const certificatesData: CertificateData[] = [
   {
     label: 'SQL (Basic) Certificate',
     url: 'https://www.hackerrank.com/certificates/557cec5bac12',
-    certificateProvider: 'Hackerrank',
+    certificateProvider: 'HackerRank',
     issued: '2024-02-21',
   },
   {
     label: 'SQL (Intermediate) Certificate',
+    highlight: true,
     url: 'https://www.hackerrank.com/certificates/304c2c9b6823',
-    certificateProvider: 'Hackerrank',
+    certificateProvider: 'HackerRank',
     issued: '2024-02-21',
   },
   {
     label: 'Python (Basic) Certificate',
     url: 'https://www.hackerrank.com/certificates/6255503b440e',
-    certificateProvider: 'Hackerrank',
+    certificateProvider: 'HackerRank',
     issued: '2024-03-24',
   },
   {
     label: 'JavaScript (Basic) Certificate',
     url: 'https://www.hackerrank.com/certificates/42eda81a65c3',
-    certificateProvider: 'Hackerrank',
+    certificateProvider: 'HackerRank',
     issued: '2024-03-24',
   },
   {
     label: 'Problem Solving (Basic) Certificate',
+    highlight: true,
     url: 'https://www.hackerrank.com/certificates/6380def73ee8',
-    certificateProvider: 'Hackerrank',
+    certificateProvider: 'HackerRank',
     issued: '2024-04-01',
   },
   {
@@ -191,6 +196,7 @@ export const certificatesData: CertificateData[] = [
   },
   {
     label: 'Spring Boot 3 Essential Training',
+    highlight: true,
     url: 'https://www.linkedin.com/learning/certificates/5d2cf198631c25ff5c7241b4d565847eda21562dd88a9c42d0a584a42ff917c6?trk=share_certificate',
     certificateProvider: 'LinkedIn',
     issued: '2026-02-17',
@@ -209,6 +215,7 @@ export const certificatesData: CertificateData[] = [
   },
   {
     label: 'Java Foundations Professional Certificate by JetBrains',
+    highlight: true,
     url: 'https://www.linkedin.com/learning/certificates/f9b71c12f6134062588087d0fc88371050e56f03e741d3d5bc14135c7edfb558?trk=share_certificate',
     certificateProvider: 'LinkedIn',
     issued: '2026-02-20',
@@ -227,18 +234,21 @@ export const certificatesData: CertificateData[] = [
   },
   {
     label: 'Docker Foundations Professional Certificate',
+    highlight: true,
     url: 'https://www.linkedin.com/learning/certificates/04e9109ec6791218fdaafdbcde63eaa62417004c055fdb10745f12a86e4cec5e?trk=share_certificate',
     certificateProvider: 'LinkedIn',
     issued: '2026-02-25',
   },
   {
     label: 'AWS Essential Training for Developers',
+    highlight: true,
     url: 'https://www.linkedin.com/learning/certificates/cf25ab4b0d9294aa6430d50cf905eb7fe7130c11d113a2fd523b0cb216ff9fa4?trk=share_certificate',
     certificateProvider: 'LinkedIn',
     issued: '2026-03-16',
   },
   {
     label: 'Agent Skills with Anthropic',
+    highlight: true,
     url: 'https://www.deeplearning.ai/accomplishments/f0fc3bbb-0030-4f26-8caa-7cc4069f0303',
     certificateProvider: 'DeepLearning.AI',
     issued: '2026-11-13',

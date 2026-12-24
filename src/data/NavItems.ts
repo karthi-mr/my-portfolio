@@ -16,5 +16,6 @@ export const navItems: NavItem[] = [
   { to: "/skills", label: "Skills", teaser: "Languages, frameworks and tools I use" },
   { to: "/certificates", label: "Achievements & Certifications", shortLabel: "Certificates", teaser: "Certificates from DeepLearning.AI, LinkedIn, CodeChef and more" },
   { to: "/notes", label: "Notes", teaser: "Short write-ups on data science, AI/ML and building software" },
+  { to: "/resume", label: "Résumé", teaser: "One page to print or save as PDF" },
   { to: "/contact", label: "Contact Me", teaser: "Email, LinkedIn, WhatsApp or a quick message" },
 ];

@@ -10,14 +10,16 @@ export type ExperienceDataInput = {
   stints?: { label: string; period: string }[];
   /** true for the job you have now (shown with a "Current" badge) */
   current?: boolean;
+  /** true for a break between jobs: shown as a smaller, quieter entry (leave `position` empty) */
+  isBreak?: boolean;
   keyPoints: string[];
 };
 
 export const experienceData: ExperienceDataInput[] = [
   {
     id: 4,
-    // TODO: replace "XXX" with the company name, add location and keyPoints
-    companyName: 'XXX',
+    // TODO: replace with the company name when it can be shared, and add location and keyPoints
+    companyName: 'Confidential company',
     position: 'Senior Data Scientist',
     period: 'Jun 2026 - Present',
     current: true,
@@ -43,13 +45,24 @@ export const experienceData: ExperienceDataInput[] = [
     ],
   },
   {
+    id: 5,
+    companyName: 'Career break',
+    position: '',
+    period: 'Mar 2023 - May 2024',
+    isBreak: true,
+    keyPoints: [
+      'Studied Python, SQL, JavaScript and Angular in the later part of the break and earned 7 certificates, ' +
+        'then returned to work as a Data Analyst.',
+    ],
+  },
+  {
     id: 1,
     companyName: 'Zoho Corporation',
     position: 'Member Technical Staff - QA',
     period: 'Jul 2020 - Feb 2023',
     location: 'Chennai, Tamil Nadu, India',
     keyPoints: [
-      'Performed manual testing for the Manage Engine M365 Manager Plus product, covering both API and UI testing.',
+      'Performed manual testing for the ManageEngine M365 Manager Plus product, covering both API and UI testing.',
       'Developed automated test cases to detect issues on a daily basis, reducing manual testing effort.',
       'Collaborated with developers to identify root causes and validate fixes.',
     ],

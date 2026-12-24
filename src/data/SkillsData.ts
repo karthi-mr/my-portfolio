@@ -42,16 +42,18 @@ export interface SkillCardType {
 }
 
 // The Skills page shows one group per category, in the order the categories first appear here
-// (strongest areas first; AI/ML, which I'm learning, last). Skills inside a group keep this order too.
+// (AI/ML first, to match the job title). Skills inside a group keep this order too.
 export const skills: SkillCardType[] = [
+  { name: 'Python', Icon: SiPython, category: 'AI/ML' },
+  { name: 'IBM Watson NLP', Icon: Brain, category: 'AI/ML' },
+
   { name: 'Java', Icon: FaJava, category: 'Backend' },
-  { name: 'Python', Icon: SiPython, category: 'Backend' },
   { name: 'Flask', Icon: SiFlask, category: 'Backend' },
   { name: 'Spring Boot', Icon: SiSpringboot, category: 'Backend' },
   { name: 'Spring Security', Icon: SiSpringsecurity, category: 'Backend' },
   { name: 'Spring Data JPA', Icon: Database, category: 'Backend' },
   { name: 'Microservices', Icon: CloudyIcon, category: 'Backend' },
-  { name: 'Rest APIs', Icon: Settings, category: 'Backend' },
+  { name: 'REST APIs', Icon: Settings, category: 'Backend' },
   { name: 'Hibernate', Icon: SiHibernate, category: 'Backend' },
 
   { name: 'HTML', Icon: SiHtml5, category: 'Frontend' },
@@ -64,7 +66,7 @@ export const skills: SkillCardType[] = [
   { name: 'Angular', Icon: SiAngular, category: 'Frontend' },
 
   { name: 'PostgreSQL', Icon: SiPostgresql, category: 'Database' },
-  { name: 'MySql', Icon: SiMysql, category: 'Database' },
+  { name: 'MySQL', Icon: SiMysql, category: 'Database' },
 
   { name: 'Automation Testing', Icon: SiSelenium, category: 'Testing' },
   { name: 'Manual Testing', Icon: FaClipboardCheck, category: 'Testing' },
@@ -74,6 +76,4 @@ export const skills: SkillCardType[] = [
   { name: 'Postman', Icon: SiPostman, category: 'Tools' },
   { name: 'Swagger', Icon: SiSwagger, category: 'Tools' },
   { name: 'Maven', Icon: SiApachemaven, category: 'Tools' },
-
-  { name: 'IBM Watson NLP', Icon: Brain, category: 'AI/ML' },
 ];
