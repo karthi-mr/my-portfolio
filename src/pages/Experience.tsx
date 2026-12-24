@@ -43,10 +43,10 @@ function Experience(): ReactElement {
                     whileInView={{ scale: 1 }}
                     viewport={{ once: true, amount: 0.6 }}
                     transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                    className="absolute left-3 sm:left-5 lg:left-1/2 top-7 sm:top-8 -translate-x-1/2 grid place-items-center size-5 sm:size-6 rounded-full
-                    bg-bg ring-2 ring-violet-500/70 z-10"
+                    className={`absolute left-3 sm:left-5 lg:left-1/2 top-7 sm:top-8 -translate-x-1/2 grid place-items-center size-5 sm:size-6 rounded-full
+                    bg-bg ring-2 ${experience.isBreak ? "ring-subtle/50" : "ring-violet-500/70"} z-10`}
                   >
-                    <span className="size-2.5 rounded-full bg-brand" />
+                    <span className={`size-2.5 rounded-full ${experience.isBreak ? "bg-subtle" : "bg-brand"}`} />
                     {index === 0 && (
                       <span className="absolute inset-0 rounded-full ring-2 ring-violet-500/50 animate-ping" />
                     )}
@@ -62,7 +62,11 @@ function Experience(): ReactElement {
                       ? "lg:col-start-2 lg:row-start-1 items-start"
                       : "lg:col-start-1 lg:row-start-1 items-end text-right"}`}
                   >
-                    <span className="inline-flex items-center gap-2 font-display text-2xl xl:text-3xl font-extrabold tracking-tight text-gradient">
+                    <span
+                      className={`inline-flex items-center gap-2 font-display tracking-tight ${experience.isBreak
+                        ? "text-lg xl:text-xl font-bold text-muted"
+                        : "text-2xl xl:text-3xl font-extrabold text-gradient"}`}
+                    >
                       {experience.period}
                     </span>
                     {experience.location && (
@@ -87,9 +91,9 @@ function Experience(): ReactElement {
                         ? "-right-2 border-t border-r"
                         : "-left-2 border-b border-l"}`}
                     />
-                    <div className="group relative overflow-hidden glass card-hover p-4 sm:p-6 md:p-8">
+                    <div className={`group relative overflow-hidden glass card-hover p-4 sm:p-6 ${experience.isBreak ? "" : "md:p-8"}`}>
                       {/* top accent */}
-                      <span className="absolute inset-x-0 top-0 h-1 bg-brand opacity-80" />
+                      {!experience.isBreak && <span className="absolute inset-x-0 top-0 h-1 bg-brand opacity-80" />}
                       {/* soft glow */}
                       <span
                         className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-violet-500/10 blur-3xl

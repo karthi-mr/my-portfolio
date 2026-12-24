@@ -10,6 +10,8 @@ export type ExperienceDataInput = {
   stints?: { label: string; period: string }[];
   /** true for the job you have now (shown with a "Current" badge) */
   current?: boolean;
+  /** true for a break between jobs: shown as a smaller, quieter entry (leave `position` empty) */
+  isBreak?: boolean;
   keyPoints: string[];
 };
 
@@ -40,6 +42,17 @@ export const experienceData: ExperienceDataInput[] = [
       'Re-architected the existing automation framework to improve scalability, maintainability, and modularity.',
       'Collaborated with cross-functional teams to convert data insights into actionable software solutions.',
       'Worked on Java- and Python-based systems supporting process automation and decision-making.',
+    ],
+  },
+  {
+    id: 5,
+    companyName: 'Career break',
+    position: '',
+    period: 'Mar 2023 - May 2024',
+    isBreak: true,
+    keyPoints: [
+      'Studied Python, SQL, JavaScript and Angular in the later part of the break and earned 7 certificates, ' +
+        'then returned to work as a Data Analyst.',
     ],
   },
   {

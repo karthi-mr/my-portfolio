@@ -106,7 +106,11 @@ function Resume(): ReactElement {
         </Section>
 
         <Section title="Experience">
-          {experienceData.map((experience: ExperienceDataInput) => (
+          {experienceData.map((experience: ExperienceDataInput) => experience.isBreak ? (
+            <Entry key={experience.id} title={experience.companyName} period={experience.period}>
+              <p>{experience.keyPoints.join(" ")}</p>
+            </Entry>
+          ) : (
             <Entry key={experience.id} title={experience.position} detail={companyLine(experience)} period={experience.period}>
               {experience.keyPoints.length > 0 && (
                 <ul className="mt-1 list-disc pl-5 marker:text-slate-400">
