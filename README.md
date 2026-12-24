@@ -7,12 +7,15 @@ Personal portfolio of Karthi – Senior Data Scientist (AI/ML), with a backgroun
 ### Features
 - **Light & dark theme** – follows the system theme by default; the navbar toggle switches System → Light → Dark and remembers the choice
 - **Modern UI** – glass cards, gradient accents, animated background and smooth page animations
-- **Projects** – cards with screenshots (or a generated cover when there are none) and a details modal with an image slider
+- **Projects** – cards with screenshots (or a generated cover when there are none) and a details modal with an image slider; every project has its own address (e.g. `/projects/trackly`) to share
+- **Résumé** – `/resume` is built from the same data as the rest of the site and prints cleanly or saves as PDF
+- **Notes** – short write-ups, written as Markdown files
 - **Experience timeline** – alternating timeline that fills as you scroll
 - **Skills & certificates filters** – search plus a multi-select filter; categories and platforms are built from the data automatically
 - **Brand-colored icons** – every skill logo uses its original color, certificate platforms show their own icon
 - **Contact form** – sends email through EmailJS, with spam protection
-- **SEO & sharing** – page titles per route, meta description, link-preview image, sitemap and robots.txt
+- **SEO & sharing** – every page is a finished HTML file with its own title, description and link-preview image, so Google, LinkedIn and WhatsApp see the right page; the sitemap is made by the build
+- **Accessibility** – every page is checked automatically (axe) in both themes, on desktop and mobile
 - **Page not found** – mistyped or old links show a 404 page with links to every page (kept out of search results)
 - **Fast** – each page is loaded only when opened, fonts are bundled with the site, screenshots load as small WebP thumbnails
 - **Responsive** – works on mobile, tablet and desktop
@@ -34,11 +37,19 @@ npm install
 npm run dev
 ```
 
-Other scripts: `npm run build` (production build into `dist/`), `npm run preview` (serve the build), `npm run lint`,
+Other scripts: `npm run build` (production build into `dist/`, including one HTML file per page), `npm run preview` (serve the build), `npm run lint`,
 `npm run test:e2e` (build + browser tests with Playwright, using your installed Google Chrome),
-`npm run screenshots` (build + retake the README screenshots below and the "Personal Portfolio" project images).
+`npm run screenshots` (build + retake the README screenshots below and the "Personal Portfolio" project images),
+`npm run og-images` (build + remake the link-preview images in `public/og/`).
 
 The browser tests in `e2e/` also run in GitHub Actions before every deploy, on desktop and mobile screen sizes.
+
+### How pages are built
+`npm run build` builds the site, then `scripts/prerender.mjs` writes one HTML file per page (`about.html`,
+`projects/trackly.html`, …), `404.html` and `sitemap.xml`. In the browser, React takes over that HTML. Two things to know:
+- The first render must be the same for every visitor. For anything that depends on the visitor (saved theme, today's date, …)
+  use `useHydrated()` from `src/hooks/`.
+- A new page needs a route in `src/App.tsx` and its title and description in `src/utils/PageMeta.ts`.
 
 ### Environment variables
 | Variable | Purpose |
@@ -69,7 +80,22 @@ All content lives in `src/data/`:
 - **Projects** – `ProjectsData.ts`. Screenshot links can be GitHub file links; projects without screenshots get a generated cover.
   Optional `category` (e.g. `'Full Stack'`, `'AI/ML'`) and `featured: true` (listed first and shown on the Home page, max 3).
   Optional `builtWith: 'Claude Code'` shows a "Built with Claude Code" badge for projects built with an AI coding tool.
-- **Experience** – `ExperienceData.ts`.
+  A project's address comes from its title (the part before " – "), so renaming a project changes its link.
+  Run `npm run og-images` after adding a project, and commit the new image; without one, the general preview image is used.
+- **Experience** – `ExperienceData.ts`. **Education** – `EducationData.ts`.
+- **Résumé** – fills itself from the files above. Only its headline, summary and number of certificates are in `ResumeData.ts`.
+- **Notes** – add a Markdown file to `src/content/notes/`. The file name is the address (`my-first-note.md` → `/notes/my-first-note`).
+  Then run `npm run og-images`. Each file starts with:
+  ```
+  ---
+  title: My first note
+  date: 2026-12-24
+  description: One or two sentences for the list, Google and link previews.
+  tags: Python, NLP
+  draft: true
+  ---
+  ```
+  `tags` and `draft` are optional. Drafts are visible with `npm run dev` only and are never published.
 
 ### Screenshots
 - Home

@@ -86,7 +86,7 @@ function Navbar(): ReactElement {
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
-                    <span className="relative">{navItem.label}</span>
+                    <span className="relative">{navItem.shortLabel ?? navItem.label}</span>
                   </>
                 )}
               </NavLink>

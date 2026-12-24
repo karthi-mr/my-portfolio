@@ -18,7 +18,7 @@ const channels: Channel[] = [
   { label: "WhatsApp", value: "Chat on WhatsApp", href: CONTACT.whatsapp, icon: <FaWhatsapp aria-hidden="true" size={18} />, tint: "bg-green-500/10 text-green-700 dark:text-green-400", external: true },
   { label: "LinkedIn", value: "linkedin.com/in/karthi-mr", href: CONTACT.linkedin, icon: <FaLinkedin aria-hidden="true" size={18} />, tint: "bg-blue-500/10 text-blue-700 dark:text-blue-400", external: true },
   { label: "GitHub", value: "github.com/karthi-mr", href: CONTACT.github, icon: <FaGithub aria-hidden="true" size={18} />, tint: "bg-fg/5 text-fg", external: true },
-  { label: "Resume", value: "View my resume", href: CONTACT.resume, icon: <FileText size={18} />, tint: "bg-amber-500/10 text-amber-800 dark:text-amber-300", external: true },
+  { label: "Résumé", value: "View my résumé", href: "/resume", icon: <FileText size={18} />, tint: "bg-amber-500/10 text-amber-800 dark:text-amber-300" },
 ];
 
 /** "Reach me directly" panel shown next to the contact form. */

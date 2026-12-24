@@ -1,4 +1,4 @@
-import { ArrowRight, Award, Briefcase, Download, FolderGit2, Phone, Wrench } from "lucide-react";
+import { ArrowRight, Award, Briefcase, FileText, FolderGit2, Phone, Wrench } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
@@ -11,7 +11,7 @@ import { type ProjectDataInput, projectsData } from "../data/ProjectsData.ts";
 import { certificatesData } from "../data/CertificatesData.ts";
 import { skills } from "../data/SkillsData.ts";
 import { CONTACT } from "../data/ContactData.ts";
-import { projectSlug } from "../utils/ProjectUtils.ts";
+import { projectPath } from "../utils/ProjectUtils.ts";
 
 // career summary (details are on the Experience page)
 const CAREER_PATH: { period: string; title: string; detail: string; current?: boolean }[] = [
@@ -145,16 +145,10 @@ function Home(): ReactElement {
               <span>View Projects</span>
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </Link>
-            <a
-              href={CONTACT.resume}
-              download
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary"
-            >
-              <span><Download size={18} /></span>
-              <span>Download Resume</span>
-            </a>
+            <Link to="/resume" className="btn btn-secondary">
+              <span><FileText size={18} /></span>
+              <span>View Résumé</span>
+            </Link>
             <Link
               to="/contact"
               className="btn btn-secondary"
@@ -262,7 +256,7 @@ function Home(): ReactElement {
                 <ProjectCard
                   headingLevel={3}
                   projectData={project}
-                  onView={(selected: ProjectDataInput) => navigate(`/projects?project=${projectSlug(selected.projectTitle)}`)}
+                  onView={(selected: ProjectDataInput) => navigate(projectPath(selected.projectTitle))}
                 />
               </motion.div>
             ))}

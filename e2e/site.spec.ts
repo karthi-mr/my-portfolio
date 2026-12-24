@@ -8,6 +8,9 @@ const PAGES: { path: string; heading: RegExp }[] = [
   { path: "/skills", heading: /Skills & Technologies/ },
   { path: "/certificates", heading: /Achievements & Certifications/ },
   { path: "/contact", heading: /Contact Me/ },
+  { path: "/notes", heading: /Notes/ },
+  { path: "/notes/link-previews-for-react-sites", heading: /Why links to a React site/ },
+  { path: "/resume", heading: /Résumé/ },
 ];
 
 /** "Showing 12 of 25" -> 12 */
@@ -50,7 +53,8 @@ test.describe("pages", () => {
   });
 
   test("unknown URLs show a 'Page not found' page that search engines skip", async ({ page }) => {
-    await page.goto("/does-not-exist");
+    const response = await page.goto("/does-not-exist");
+    expect(response!.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
     await expect(page).toHaveURL(/\/does-not-exist$/);
     await expect(page).toHaveTitle("Page not found | Karthi");
@@ -69,9 +73,100 @@ test.describe("pages", () => {
     await expect(page).toHaveTitle("About Me | Karthi");
   });
 
+  for (const path of ["/projects/no-such-project", "/notes/no-such-note"]) {
+    test(`${path} is a 404 without errors`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", error => errors.push(error.message));
+      expect((await page.goto(path))!.status()).toBe(404);
+      await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+      expect(errors).toEqual([]);
+    });
+  }
+
   test("each page has its own browser-tab title", async ({ page }) => {
     await page.goto("/skills");
     await expect(page).toHaveTitle("Skills & Technologies | Karthi");
+  });
+});
+
+/* What Google, LinkedIn and WhatsApp get: the HTML as sent, without running any JavaScript */
+test.describe("pre-rendered pages", () => {
+  const meta = (html: string, name: string): string | undefined =>
+    html.match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))?.[1];
+
+  test("every page in the sitemap has its own title, description, address and content", async ({ request }) => {
+    const sitemap: string = await (await request.get("/sitemap.xml")).text();
+    const urls: string[] = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+    expect(urls.length).toBeGreaterThan(20);
+
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    for (const url of urls) {
+      const response = await request.get(new URL(url).pathname, { maxRedirects: 0 });
+      expect(response.status(), url).toBe(200);
+      const html: string = await response.text();
+      titles.add(html.match(/<title>([^<]+)<\/title>/)![1]);
+      descriptions.add(meta(html, "description")!);
+      expect(html).toContain(`<link rel="canonical" href="${url}"`);
+      expect(meta(html, "og:url")).toBe(url);
+      expect(html, url).toContain("<h1");
+    }
+    expect(titles.size).toBe(urls.length);
+    expect(descriptions.size).toBe(urls.length);
+  });
+
+  test("a project link previews with that project's name and image", async ({ request }) => {
+    const html: string = await (await request.get("/projects/trackly")).text();
+    expect(meta(html, "og:title")).toContain("Trackly");
+    expect(meta(html, "og:image")).toBe("https://karthi-22.web.app/og/trackly.jpg");
+    const image = await request.get("/og/trackly.jpg");
+    expect(image.headers()["content-type"]).toContain("image/jpeg");
+  });
+
+  test("pages can be read with JavaScript turned off", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto("/experience");
+    const role = page.getByText("Senior Data Scientist").first();
+    await expect(role).toBeVisible();
+    expect(await page.locator("main ol > li").first().evaluate(item => getComputedStyle(item).opacity)).toBe("1");
+    await context.close();
+  });
+});
+
+test.describe("résumé & notes", () => {
+  test("résumé: built from the site's data and prints without the site around it", async ({ page }) => {
+    await page.goto("/resume");
+    const sheet = page.getByRole("article", { name: "Résumé of Karthi" });
+    await expect(sheet.getByRole("heading", { level: 3 })).toHaveText(
+      ["Summary", "Experience", "Skills", "Selected projects", "Certificates", "Education"]);
+    await expect(sheet).not.toContainText("XXX"); // placeholder company name
+
+    await page.evaluate(() => { window.print = () => { document.body.dataset.printed = "yes"; }; });
+    await page.getByRole("button", { name: "Print or save as PDF" }).click();
+    await expect(page.locator("body")).toHaveAttribute("data-printed", "yes");
+
+    await page.emulateMedia({ media: "print" });
+    await expect(sheet).toBeVisible();
+    await expect(page.locator("header.fixed")).toBeHidden();
+    await expect(page.locator("footer")).toBeHidden();
+    await expect(page.getByRole("button", { name: "Print or save as PDF" })).toBeHidden();
+  });
+
+  test("Home links to the résumé", async ({ page }) => {
+    await page.goto("/home");
+    await page.locator("main").getByRole("link", { name: "View Résumé" }).click();
+    await expect(page).toHaveURL(/\/resume$/);
+  });
+
+  test("notes: the list opens a note, and the note leads back", async ({ page }) => {
+    await page.goto("/notes");
+    await page.getByRole("link", { name: /Why links to a React site/ }).click();
+    await expect(page).toHaveURL(/\/notes\/link-previews-for-react-sites$/);
+    await expect(page).toHaveTitle(/^Why links to a React site .* \| Notes \| Karthi$/);
+    await page.getByRole("link", { name: "All notes" }).click();
+    await expect(page).toHaveURL(/\/notes$/);
   });
 });
 
@@ -200,7 +295,7 @@ test.describe("projects", () => {
     await page.locator("main article").first().locator("p").click();
     const dialog = page.locator("dialog.project-modal");
     await expect(dialog).toBeVisible();
-    await expect(page).toHaveURL(/\?project=/);
+    await expect(page).toHaveURL(/\/projects\/[a-z0-9-]+$/);
 
     await page.goBack();
     await expect(dialog).toBeHidden();
@@ -208,7 +303,7 @@ test.describe("projects", () => {
   });
 
   test("shared project link opens that project; next/previous and Esc work", async ({ page }) => {
-    await page.goto("/projects?project=expense-tracker");
+    await page.goto("/projects/expense-tracker");
     const dialog = page.locator("dialog.project-modal");
     await expect(dialog.getByRole("heading", { level: 2 })).toHaveText("Expense Tracker");
     await expect(page).toHaveTitle(/Expense Tracker/);
@@ -223,8 +318,14 @@ test.describe("projects", () => {
     await expect(page).toHaveURL(/\/projects$/);
   });
 
+  test("links shared before projects had their own address still work", async ({ page }) => {
+    await page.goto("/projects?project=trackly-project-management-app");
+    await expect(page).toHaveURL(/\/projects\/trackly$/);
+    await expect(page.locator("dialog.project-modal").getByRole("heading", { level: 2 })).toHaveText(/^Trackly/);
+  });
+
   test("full-screen viewer: first Esc closes only the viewer", async ({ page }) => {
-    await page.goto("/projects?project=expense-tracker");
+    await page.goto("/projects/expense-tracker");
     const dialog = page.locator("dialog.project-modal");
     await dialog.getByRole("button", { name: "View full screen" }).click();
     const viewer = page.locator("dialog.lightbox");
@@ -240,7 +341,7 @@ test.describe("projects", () => {
     const featured = page.getByRole("heading", { name: /Featured Projects/ }).locator("xpath=ancestor::section[1]");
     await expect(featured.locator("article")).toHaveCount(3);
     await featured.locator("article").first().getByRole("button", { name: /View details/ }).click();
-    await expect(page).toHaveURL(/\/projects\?project=/);
+    await expect(page).toHaveURL(/\/projects\/[a-z0-9-]+$/);
     await expect(page.locator("dialog.project-modal")).toBeVisible();
   });
 });
@@ -367,7 +468,7 @@ test.describe("security headers", () => {
     }
 
     // project with screenshots: gallery thumbnails + full-screen originals
-    await page.goto("/projects?project=expense-tracker");
+    await page.goto("/projects/expense-tracker");
     await page.locator("dialog.project-modal").getByRole("button", { name: "View full screen" }).click();
     await page.waitForLoadState("networkidle");
     await collect();
@@ -442,7 +543,7 @@ test.describe("home, contact & guidance", () => {
   test("footer links reach every page", async ({ page }) => {
     await page.goto("/home");
     const footer = page.getByRole("navigation", { name: "Footer" });
-    await expect(footer.getByRole("link")).toHaveCount(7);
+    await expect(footer.getByRole("link")).toHaveCount(9);
     await footer.getByRole("link", { name: "Experience", exact: true }).click();
     await expect(page).toHaveURL(/\/experience$/);
   });
@@ -471,7 +572,7 @@ test.describe("home, contact & guidance", () => {
     const panel = page.getByRole("complementary", { name: "Reach me directly" });
     await expect(panel.getByRole("link", { name: "mkarthim1998@gmail.com" })).toHaveAttribute("href", "mailto:mkarthim1998@gmail.com");
     await expect(panel.getByRole("button", { name: "Copy email address" })).toBeVisible();
-    for (const name of [/WhatsApp/, /LinkedIn/, /GitHub/, /Phone/, /Resume/]) {
+    for (const name of [/WhatsApp/, /LinkedIn/, /GitHub/, /Phone/, /Résumé/]) {
       await expect(panel.getByRole("link", { name })).toBeVisible();
     }
     await expect(page.getByRole("heading", { name: "Send a message" })).toBeVisible();

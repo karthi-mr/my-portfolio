@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useHydrated } from "../hooks/useHydrated.ts";
 
 export type ThemePreference = "system" | "light" | "dark";
 
@@ -26,6 +27,7 @@ function applyTheme(preference: ThemePreference): void {
 
 export function useTheme(): [ThemePreference, (preference: ThemePreference) => void] {
   const [preference, setPreference] = useState<ThemePreference>(readPreference);
+  const hydrated: boolean = useHydrated();
 
   useEffect(() => {
     applyTheme(preference);
@@ -43,5 +45,6 @@ export function useTheme(): [ThemePreference, (preference: ThemePreference) => v
     return () => media.removeEventListener("change", onChange);
   }, [preference]);
 
-  return [preference, setPreference];
+  // the pre-rendered HTML does not know the visitor's choice: the button starts as "System" for an instant
+  return [hydrated ? preference : "system", setPreference];
 }

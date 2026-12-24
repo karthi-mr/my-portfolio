@@ -1,12 +1,15 @@
 import { type ReactElement, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SearchX } from "lucide-react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import ProjectCard from "../components/ProjectCard.tsx";
 import { type ProjectDataInput, projectsData } from "../data/ProjectsData.ts";
 import SectionHeader from "../components/SectionHeader.tsx";
 import MultiSelectFilter, { type FilterOption } from "../components/MultiSelectFilter.tsx";
-import { projectSlug } from "../utils/ProjectUtils.ts";
+import { findProjectByOldSlug, projectPath, projectSlug } from "../utils/ProjectUtils.ts";
+import { useHydrated } from "../hooks/useHydrated.ts";
+import { applyPageMeta, projectMeta, staticPages } from "../utils/PageMeta.ts";
+import NotFound from "./NotFound.tsx";
 import { getCategoryIcon } from "../utils/FilterIcons.tsx";
 import { findSkillBrand } from "../utils/SkillGlow.ts";
 import { lazyWithReload } from "../utils/lazyWithReload.ts";
@@ -14,7 +17,7 @@ import { lazyWithReload } from "../utils/lazyWithReload.ts";
 // the modal (and its image-slider library) is downloaded only when a project is first opened
 const ProjectModal = lazyWithReload(() => import("../components/ProjectModal.tsx"));
 
-const PAGE_TITLE: string = "Projects | Karthi";
+const PROJECTS_META = staticPages.find(page => page.path === "/projects")!;
 const CATEGORY_PREFIX: string = "category:";
 const TECH_PREFIX: string = "tech:";
 
@@ -25,9 +28,11 @@ const orderedProjects: ProjectDataInput[] = [
 ];
 
 function Projects(): ReactElement {
-  // the open project lives in the URL (/projects?project=<slug>), so it can be shared
+  // the open project lives in the URL (/projects/<slug>), so it can be shared
   // and the browser / phone Back button closes the modal instead of leaving the page
-  const [searchParams, setSearchParams] = useSearchParams();
+  const { slug } = useParams();
+  const [searchParams] = useSearchParams();
+  const hydrated: boolean = useHydrated();
   const navigate = useNavigate();
   const openedFromList = useRef<boolean>(false);
 
@@ -35,9 +40,8 @@ function Projects(): ReactElement {
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
   const [query, setQuery] = useState<string>("");
 
-  const activeSlug: string | null = searchParams.get("project");
-  const activeIndex: number = activeSlug
-    ? orderedProjects.findIndex((project: ProjectDataInput) => projectSlug(project.projectTitle) === activeSlug)
+  const activeIndex: number = slug
+    ? orderedProjects.findIndex((project: ProjectDataInput) => projectSlug(project.projectTitle) === slug)
     : -1;
   const activeProject: ProjectDataInput | null = activeIndex >= 0 ? orderedProjects[activeIndex] : null;
   const total: number = orderedProjects.length;
@@ -99,13 +103,13 @@ function Projects(): ReactElement {
     if (!activeProject) openedFromList.current = false;
   }, [activeProject]);
 
-  // browser-tab title follows the open project
+  // title, description and address tags follow the open project
   useEffect(() => {
-    document.title = activeProject ? `${activeProject.projectTitle} | ${PAGE_TITLE}` : PAGE_TITLE;
-  }, [activeProject]);
+    applyPageMeta(activeProject ? projectMeta(activeProject) : slug ? null : PROJECTS_META);
+  }, [activeProject, slug]);
 
   function showProject(project: ProjectDataInput, replace: boolean): void {
-    setSearchParams({ project: projectSlug(project.projectTitle) }, { replace, preventScrollReset: true });
+    navigate(projectPath(project.projectTitle), { replace });
   }
 
   function handleViewDetailsClick(project: ProjectDataInput): void {
@@ -119,8 +123,8 @@ function Projects(): ReactElement {
       openedFromList.current = false;
       navigate(-1);
     } else {
-      // opened from a shared link: just drop the parameter
-      setSearchParams({}, { replace: true, preventScrollReset: true });
+      // opened from a shared link: show the list instead
+      navigate("/projects", { replace: true });
     }
   }
 
@@ -133,6 +137,14 @@ function Projects(): ReactElement {
     setSelectedFilters([]);
     setQuery("");
   }
+
+  // old share links: /projects?project=<slug>
+  const oldSlug: string | null = searchParams.get("project");
+  const oldLinkProject: ProjectDataInput | undefined = oldSlug ? findProjectByOldSlug(orderedProjects, oldSlug) : undefined;
+  // (after the first render, which must match the pre-rendered list)
+  if (hydrated && !slug && oldLinkProject) return <Navigate to={projectPath(oldLinkProject.projectTitle)} replace />;
+
+  if (slug && !activeProject) return <NotFound />;
 
   return (
     <>

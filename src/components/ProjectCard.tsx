@@ -72,7 +72,7 @@ function ProjectCard(
               </span>
             )}
             {projectData.builtWith && (
-              <span className="inline-flex items-center gap-1 rounded-lg bg-[#c15f3c] px-2 py-1 text-[11px] font-semibold text-white shadow-lg shadow-orange-900/20">
+              <span className="inline-flex items-center gap-1 rounded-lg bg-[#ad5130] px-2 py-1 text-[11px] font-semibold text-white shadow-lg shadow-orange-900/20">
                 <Sparkles size={12} aria-hidden="true" />
                 Built with {projectData.builtWith}
               </span>

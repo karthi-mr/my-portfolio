@@ -6,7 +6,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperInstance } from "swiper";
 import { A11y, Keyboard, Navigation, Pagination, Thumbs, Zoom } from "swiper/modules";
 import { fallbackToOriginal, toRawImageUrl, toThumbnailUrl } from "../utils/ImageUtils.ts";
-import { projectSlug } from "../utils/ProjectUtils.ts";
+import { projectPath, projectSlug } from "../utils/ProjectUtils.ts";
 import ProjectCover from "./ProjectCover.tsx";
 import TechChip from "./TechChip.tsx";
 
@@ -93,7 +93,7 @@ function ProjectModal(
 
   async function handleShare(): Promise<void> {
     if (!shownProject) return;
-    const url: string = `${window.location.origin}/projects?project=${slug}`;
+    const url: string = window.location.origin + projectPath(shownProject.projectTitle);
     try {
       if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
         await navigator.share({ title: shownProject.projectTitle, url });
@@ -174,7 +174,7 @@ function ProjectModal(
                   </span>
                 )}
                 {shownProject.builtWith && (
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#c15f3c] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#ad5130] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
                     <Sparkles size={10} aria-hidden="true" />
                     Built with {shownProject.builtWith}
                   </span>

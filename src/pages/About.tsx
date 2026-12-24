@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { RiGraduationCapFill } from "react-icons/ri";
 import Education from "../components/Education.tsx";
 import SectionHeader from "../components/SectionHeader.tsx";
+import { educationData } from "../data/EducationData.ts";
 import { GraduationCap, School } from "lucide-react";
 import { SiTicktick } from "react-icons/si";
 
@@ -115,12 +116,8 @@ function About(): ReactElement {
             <div className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-amber-400/20 blur-3xl" />
             <div className="relative h-full">
               <Education
-                title="Bachelor of Engineering"
-                name="Karpagam College of Engineering"
-                year="June 2016 - April 2020"
-                major="Mechanical Engineering"
+                {...educationData.college}
                 TitleIcon={<GraduationCap size={28} className="text-amber-500 dark:text-amber-300" />}
-                marksChild="CGPA: 7.93"
               />
             </div>
           </motion.div>
@@ -129,12 +126,8 @@ function About(): ReactElement {
             <div className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-violet-500/15 blur-3xl" />
             <div className="relative h-full">
               <Education
-                title="XII Grade (12th)"
-                name="Adharsh Vidhyalaya HR SEC School"
-                year="June 2015 - April 2016"
-                major="Mathematics & Biology"
+                {...educationData.grade12}
                 TitleIcon={<School size={28} className="text-violet-500 dark:text-violet-300" />}
-                marksChild="80.75%"
               />
             </div>
           </motion.div>
@@ -143,12 +136,8 @@ function About(): ReactElement {
             <div className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-cyan-500/15 blur-3xl" />
             <div className="relative h-full">
               <Education
-                title="X Grade (10th)"
-                name="Adharsh Vidhyalaya HR SEC School"
-                year="June 2013 - April 2014"
-                major="General Science"
+                {...educationData.grade10}
                 TitleIcon={<School size={28} className="text-cyan-600 dark:text-cyan-300" />}
-                marksChild="94.4%"
               />
             </div>
           </motion.div>
