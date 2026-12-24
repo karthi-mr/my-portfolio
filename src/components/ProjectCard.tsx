@@ -4,6 +4,7 @@ import { ArrowUpRight, Sparkles, Star } from "lucide-react";
 import type { ProjectDataInput } from "../data/ProjectsData.ts";
 import ProjectCover from "./ProjectCover.tsx";
 import { colorCard } from "../utils/palette.ts";
+import { useHoverClip } from "../hooks/useHoverClip.tsx";
 import TechChip from "./TechChip.tsx";
 import { fallbackToOriginal, toThumbnailUrl } from "../utils/ImageUtils.ts";
 
@@ -29,6 +30,7 @@ function ProjectCard(
 ): ReactElement {
   const imageClass = "w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105";
   const coverImage: string | undefined = projectData.coverImage ?? projectData.projectImageLinks[0]?.projectImageLink;
+  const { handlers, clip } = useHoverClip(projectData.clip);
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const hiddenTechCount: number = Math.max(projectData.techStacks.length - VISIBLE_TECH_COUNT, 0);
 
@@ -41,6 +43,7 @@ function ProjectCard(
 
   return (
     <article
+      {...handlers}
       onClick={handleCardClick}
       className={`group relative h-full flex flex-col overflow-hidden rounded-[1.375rem] card-hover cursor-pointer ${colorCard(colorIndex)}`}
     >
@@ -60,6 +63,8 @@ function ProjectCard(
             <ProjectCover title={projectData.projectTitle} techStacks={projectData.techStacks} />
           </div>
         )}
+
+        {clip("absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300")}
 
         {/* badges */}
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">

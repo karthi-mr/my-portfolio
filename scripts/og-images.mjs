@@ -14,7 +14,7 @@ const escapeHtml = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").rep
 
 /** local screenshots are read from public/, the others from GitHub's raw file address */
 function screenshotUrl(link) {
-  if (link.startsWith("/")) return dataUrl(`public${link}`, "image/webp");
+  if (link.startsWith("/")) return dataUrl(`public${link}`, link.endsWith(".svg") ? "image/svg+xml" : "image/webp");
   return link.replace(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+?)(\?raw=true)?$/, "https://raw.githubusercontent.com/$1/$2/$3");
 }
 
@@ -30,7 +30,8 @@ function card({ label, title, subtitle, screenshot }) {
     .site { margin-top: auto; font-size: 26px; font-weight: 700; }
     .site span { font-weight: 500; }
     img { position: absolute; left: 628px; top: 104px; height: 460px; width: 700px; object-fit: cover; object-position: left top;
-      border-radius: 18px;  }
+      border-radius: 18px; }
+    img[src^="data:image/svg"] { left: 600px; top: 147px; width: 538px; height: 336px; } /* a drawing is shown whole */
   </style><div class="text"><div class="label">${escapeHtml(label)}</div><h1>${escapeHtml(title)}</h1>
   ${subtitle ? `<p>${escapeHtml(subtitle)}</p>` : ""}<div class="site">Karthi <span>· ${SITE_URL.replace("https://", "")}</span></div></div>
   ${screenshot ? `<img src="${screenshot}">` : ""}`;

@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test:e2e": "npm run build && playwright test",
-    "og-images": "npm run build && node scripts/og-images.mjs",
+    "og-images": "npm run build && node scripts/og-images.mjs && node scripts/thumbs.mjs",
     "screenshots": "npm run build && node scripts/screenshots.mjs"
   },
   "dependencies": {

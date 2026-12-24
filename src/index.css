@@ -371,6 +371,27 @@
 
 .scene-text.is-low { top: auto; bottom: 5.5vh; }
 
+.dot-tip {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: #0a0a2e;
+  text-align: center;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.dot-tip.is-on { opacity: 1; }
+.dot-tip b { font-family: var(--font-display); font-size: 1.0625rem; letter-spacing: -0.01em; }
+
 /* placed next to their dots by careerDots.ts */
 .dot-label { position: absolute; line-height: 1.3; }
 

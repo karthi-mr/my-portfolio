@@ -1,6 +1,6 @@
 import { type ReactElement, useEffect, useId, useRef, useState } from "react";
 import type { ProjectDataInput } from "../data/ProjectsData.ts";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Expand, Images, Layers, Link2, ListChecks, Share2, Sparkles, Star, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Expand, Images, Layers, Link2, ListChecks, Play, Share2, Sparkles, Star, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperInstance } from "swiper";
@@ -50,6 +50,7 @@ function ProjectModal(
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperInstance | null>(null);
   const [activeImage, setActiveImage] = useState<number>(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
+  const [isClipOpen, setIsClipOpen] = useState<boolean>(false);
   const [shareState, setShareState] = useState<ShareState>("idle");
 
   const isOpen: boolean = projectData !== null;
@@ -64,7 +65,10 @@ function ProjectModal(
     setThumbsSwiper(null);
     setShareState("idle");
     setIsLightboxOpen(false);
+    setIsClipOpen(false);
   }
+  // closing the project stops its clip
+  if (!isOpen && isClipOpen) setIsClipOpen(false);
 
   // open / close the native dialog
   useEffect(() => {
@@ -244,7 +248,8 @@ function ProjectModal(
                               aria-label={`View ${imageLink.imageTitle} full screen`}
                             >
                               <img
-                                src={toThumbnailUrl(imageLink.projectImageLink, 1280)}
+                                // the others wait as thumbnails, so opening a project does not download every screenshot
+                                src={toThumbnailUrl(imageLink.projectImageLink, Math.abs(imageIndex - activeImage) <= 1 ? 1280 : 240)}
                                 onError={fallbackToOriginal(imageLink.projectImageLink)}
                                 alt={imageLink.imageTitle}
                                 loading={imageIndex === 0 ? "eager" : "lazy"}
@@ -264,21 +269,54 @@ function ProjectModal(
                         <ChevronRight size={22} />
                       </button>
 
-                      {/* caption + full screen */}
-                      <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-start justify-between gap-2">
-                        <span className="rounded-lg bg-ink/85 px-2.5 py-1 text-xs font-semibold text-white">
+                      {/* silent clip of the app, over the screenshots */}
+                      {isClipOpen && shownProject.clip && (
+                        <video
+                          src={shownProject.clip}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          controls
+                          aria-label={`Clip of ${shownProject.projectTitle} (no sound)`}
+                          onError={() => setIsClipOpen(false)}
+                          // the arrow keys belong to the video now, not to the screenshots behind it
+                          onKeyDown={(e) => { if (e.key.startsWith("Arrow")) e.stopPropagation(); }}
+                          className="absolute inset-0 z-20 h-full w-full rounded-2xl bg-ink object-contain"
+                        />
+                      )}
+
+                      {/* caption, clip + full screen */}
+                      <div className="pointer-events-none absolute inset-x-3 top-3 z-30 flex items-start justify-between gap-2">
+                        <span className={`rounded-lg bg-ink/85 px-2.5 py-1 text-xs font-semibold text-white ${isClipOpen ? "invisible" : ""}`}>
                           {images[activeImage]?.imageTitle}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => setIsLightboxOpen(true)}
-                          className="pointer-events-auto grid place-items-center size-9 rounded-lg bg-ink/85 text-white
-                          hover:bg-black/75 transition-colors cursor-pointer"
-                          aria-label="View full screen"
-                          title="View full screen"
-                        >
-                          <Expand size={16} />
-                        </button>
+                        <div className="flex shrink-0 gap-2">
+                          {shownProject.clip && (
+                            <button
+                              type="button"
+                              onClick={() => setIsClipOpen(!isClipOpen)}
+                              className="pointer-events-auto inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#ffd34d] px-3 text-xs font-bold
+                              text-ink hover:bg-white transition-colors cursor-pointer"
+                            >
+                              {isClipOpen
+                                ? <><Images size={14} aria-hidden="true" /> Show pictures</>
+                                : <><Play size={14} aria-hidden="true" className="fill-current" /> Play clip</>}
+                            </button>
+                          )}
+                          {!isClipOpen && (
+                            <button
+                              type="button"
+                              onClick={() => setIsLightboxOpen(true)}
+                              className="pointer-events-auto grid place-items-center size-9 rounded-lg bg-ink/85 text-white
+                              hover:bg-black/75 transition-colors cursor-pointer"
+                              aria-label="View full screen"
+                              title="View full screen"
+                            >
+                              <Expand size={16} />
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
 
@@ -287,6 +325,7 @@ function ProjectModal(
                       <Swiper
                         modules={[Thumbs]}
                         onSwiper={setThumbsSwiper}
+                        onClick={() => setIsClipOpen(false)}
                         watchSlidesProgress
                         slidesPerView="auto"
                         spaceBetween={8}
@@ -309,7 +348,9 @@ function ProjectModal(
                   </div>
                 ) : (
                   <div className="aspect-video overflow-hidden rounded-2xl border border-line">
-                    <ProjectCover title={shownProject.projectTitle} techStacks={shownProject.techStacks} />
+                    {shownProject.coverImage
+                      ? <img src={shownProject.coverImage} alt={`Drawing for ${shownProject.projectTitle}`} className="h-full w-full object-cover" />
+                      : <ProjectCover title={shownProject.projectTitle} techStacks={shownProject.techStacks} />}
                   </div>
                 )}
 

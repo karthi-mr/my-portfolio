@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { certificatesData } from "../data/CertificatesData.ts";
 import { type ExperienceDataInput, experienceData } from "../data/ExperienceData.ts";
 import { useHydrated } from "../hooks/useHydrated.ts";
-import { daysIn } from "../utils/careerDays.ts";
+import { daysIn, dayOf } from "../utils/careerDays.ts";
 import { startCareerDots } from "../utils/careerDots.ts";
 
 const BREAK_COLOR = "#6f7dff";
@@ -42,6 +42,10 @@ function CareerStage(): ReactElement {
     stage: stageRef.current!,
     groups: days.map((amount, i) => ({ days: amount, color: dotColor(career[i]) })),
     bars: YEARS,
+    describe: (group, day) => {
+      const entry: ExperienceDataInput = career[group];
+      return [dayOf(entry.period, day), entry.current ? entry.position : entry.dotsLabel?.name ?? entry.companyName];
+    },
     onScene: setScene,
   }), [days]);
 
@@ -52,6 +56,9 @@ function CareerStage(): ReactElement {
       <div className="stage-pin">
         <canvas aria-hidden="true" />
 
+        {/* the day of the dot under the pointer, filled in by careerDots.ts */}
+        <p aria-hidden="true" className="dot-tip" />
+
         {/* 1: the name */}
         <div className={sceneClass(0)}>
           <div className="scene-text is-low grid gap-6 min-[901px]:grid-cols-[1fr_auto] min-[901px]:gap-10 items-end">
@@ -60,7 +67,7 @@ function CareerStage(): ReactElement {
                 <span className="sr-only">Karthi, </span>Senior Data Scientist working on AI/ML
               </h1>
               <p className="mt-3.5 max-w-[34em] text-pretty text-[17px] min-[901px]:text-[19px]">
-                That name is made of {hydrated ? `${total} ` : ""}dots, one for every day on my résumé so far. Scroll to sort them.
+                That name is made of {hydrated ? `${total} ` : ""}dots, one for every day on my résumé so far. Pick a dot to see its day, or scroll to sort them.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

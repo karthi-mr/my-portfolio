@@ -253,13 +253,15 @@ test.describe("projects", () => {
     await expect(page.getByRole("dialog").getByText("Built with Claude Code", { exact: true })).toBeVisible();
   });
 
-  test("every local project screenshot in the data is served", async ({ request }) => {
+  test("every local project picture and clip in the data is served", async ({ request }) => {
     const data: string = await (await import("node:fs/promises")).readFile("src/data/ProjectsData.ts", "utf8");
-    const paths: string[] = [...data.matchAll(/(?:projectImageLink|coverImage): "(\/projects\/[^"]+)"/g)].map(m => m[1]);
+    const paths: string[] = [...data.matchAll(/(?:projectImageLink|coverImage|clip): "(\/projects\/[^"]+)"/g)].map(m => m[1]);
     expect(paths.length).toBeGreaterThan(20);
+    const types: Record<string, string> = { webp: "image/webp", svg: "image/svg+xml", mp4: "video/mp4" };
+    paths.push(...paths.filter(path => path.endsWith(".webp")).map(path => path.replace("/projects/", "/projects/thumbs/")));
     for (const path of paths) {
       const res = await request.get(path);
-      expect(res.headers()["content-type"], path).toContain("image/webp");
+      expect(res.headers()["content-type"], path).toContain(types[path.split(".").pop()!]);
     }
   });
 
@@ -717,3 +719,106 @@ test.describe("page animation", () => {
     expect(await slides()).toBe(0);
   });
 });
+
+test.describe("project clips", () => {
+  const card = (page: Page) => page.locator("main article", { hasText: "Trackly – Project" });
+
+  test("pointing at a card plays its clip, leaving stops it", async ({ page }) => {
+    await page.goto("/projects");
+    await expect(page.locator("video")).toHaveCount(0);
+    await card(page).scrollIntoViewIfNeeded();
+    await card(page).hover();
+    const video = card(page).locator("video");
+    await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0.2);
+    expect(await video.evaluate((element: HTMLVideoElement) => element.muted)).toBe(true);
+    await expect(video).toHaveCSS("opacity", "1");
+    await page.mouse.move(2, 300);
+    await expect(page.locator("video")).toHaveCount(0);
+  });
+
+  test("the big cards on Home play their clip", async ({ page }) => {
+    await page.goto("/home");
+    const link = page.getByRole("link", { name: /^SkillForge/ });
+    await link.scrollIntoViewIfNeeded();
+    await link.hover();
+    await expect.poll(() => link.locator("video").evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0.2);
+  });
+
+  test("the clip can be played inside the project details", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" }); // asked for by the visitor, so it plays anyway
+    await page.goto("/projects/trackly");
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.locator("video")).toHaveCount(0);
+    await dialog.getByRole("button", { name: "Play clip" }).click();
+    await expect.poll(() => dialog.locator("video").evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0.2);
+    await dialog.getByRole("button", { name: "Show pictures" }).click();
+    await expect(dialog.locator("video")).toHaveCount(0);
+
+    // the next project starts without a clip, and one without a clip has no button
+    await dialog.getByRole("button", { name: "Play clip" }).click();
+    await dialog.getByRole("navigation", { name: "More projects" }).getByRole("button").last().click();
+    await expect(dialog.getByRole("heading", { name: /^Pathway/ })).toBeVisible();
+    await expect(dialog.locator("video")).toHaveCount(0);
+    await page.goto("/projects/todo-application-backend");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Play clip" })).toHaveCount(0);
+  });
+
+  test("opening a project does not download all its full-size screenshots", async ({ page }) => {
+    const full = new Set<string>();
+    page.on("request", request => { if (/\/projects\/trackly-[^/]+\.webp$/.test(request.url())) full.add(request.url()); });
+    await page.goto("/projects/trackly");
+    await expect(page.locator(".project-thumbs img").first()).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    expect(full.size).toBeLessThanOrEqual(3); // the card behind it, the first picture and the next one
+  });
+
+  test("no clip with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/projects");
+    await card(page).hover();
+    await page.waitForTimeout(300);
+    await expect(page.locator("video")).toHaveCount(0);
+  });
+});
+
+test.describe("picking a dot on Home", () => {
+  /** a point on the first dots of the first job (Zoho) */
+  async function firstDots(page: Page): Promise<{ x: number; y: number }> {
+    await page.goto("/home");
+    await expect(page.getByText(/made of [\d,]+ dots/)).toBeVisible();
+    await page.evaluate(() => {
+      const stage = document.querySelector<HTMLElement>(".stage")!;
+      window.scrollTo({ top: (stage.offsetHeight - window.innerHeight) * 0.44, behavior: "instant" });
+    });
+    await expect(page.locator(".stage")).toHaveAttribute("data-scene", "2");
+    await page.waitForTimeout(700); // the label has moved into place
+    const label = (await page.getByText(/^Zoho Corporation.*days$/).boundingBox())!;
+    // the dots are above their label on wide screens and below it on narrow ones
+    return { x: label.x + 5, y: page.viewportSize()!.width > 900 ? label.y - 40 : label.y + 30 };
+  }
+
+  test("the mouse shows a day and its job", async ({ page }) => {
+    const { x, y } = await firstDots(page);
+    const tip = page.locator(".dot-tip");
+    await expect(tip).toHaveCSS("opacity", "0");
+    await page.mouse.move(x, y);
+    await expect(tip).toHaveCSS("opacity", "1");
+    await expect(tip).toHaveText(/^\d{1,2} Jul 2020Zoho Corporation$/);
+    const box = (await tip.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    await page.mouse.move(x, 5);
+    await expect(tip).toHaveCSS("opacity", "0");
+  });
+
+  test("a tap shows it too, and it stays", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "touch only");
+    const { x, y } = await firstDots(page);
+    await page.touchscreen.tap(x, y);
+    await expect(page.locator(".dot-tip")).toHaveText(/ 2020Zoho Corporation$/);
+    await page.waitForTimeout(400);
+    await expect(page.locator(".dot-tip")).toHaveCSS("opacity", "1");
+  });
+});
+

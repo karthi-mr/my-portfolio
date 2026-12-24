@@ -21,6 +21,8 @@ const SCENE_FOCUS: number[] = [0, 0.44, 0.82];
 const DOT_SIZE = 0.44;
 /** how close (squared pixels) the pointer pushes dots away */
 const PUSH_DISTANCE = 13_000;
+/** how close (pixels) to the place of a dot the pointer must be to pick it */
+const PICK_DISTANCE = 14;
 
 const rgb = (hex: string): Rgb => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
 const sum = (numbers: number[]): number => numbers.reduce((a, b) => a + b, 0);
@@ -36,14 +38,17 @@ type Options = {
   stage: HTMLElement;
   groups: DotGroup[];
   bars: DotBar[];
+  /** the text for the dot of one day: `day` counts from the start of the group. Shown next to the dot under the pointer. */
+  describe: (group: number, day: number) => [date: string, text: string];
   onScene: (scene: number) => void;
 };
 
 /** Starts drawing; returns a function that stops everything. */
-export function startCareerDots({ stage, groups, bars, onScene }: Options): () => void {
+export function startCareerDots({ stage, groups, bars, describe, onScene }: Options): () => void {
   const pin = stage.querySelector<HTMLElement>(".stage-pin")!;
   const canvas = pin.querySelector("canvas")!;
   const context = canvas.getContext("2d")!;
+  const tip = pin.querySelector<HTMLElement>(".dot-tip")!;
   const scenes: HTMLElement[] = [...stage.querySelectorAll<HTMLElement>(".scene")];
   const texts: HTMLElement[] = scenes.map(scene => scene.querySelector<HTMLElement>(".scene-text")!);
   const labels = (scene: number): HTMLElement[] => [...scenes[scene].querySelectorAll<HTMLElement>(".dot-label")];
@@ -69,6 +74,8 @@ export function startCareerDots({ stage, groups, bars, onScene }: Options): () =
   let sceneStart = 0;
   let request = 0;
   let onScreen = true;
+  /** the dot under the pointer, -1 for none */
+  let picked = -1;
 
   /** side margin, the same as the text (see .scene-text in index.css) */
   const margin = (): number => width < 641 ? 20 : Math.max(36, (width - 1320) / 2 + 36);
@@ -203,6 +210,45 @@ export function startCareerDots({ stage, groups, bars, onScene }: Options): () =
     return result;
   }
 
+  /** Finds the dot that belongs under the pointer and shows its day. (With the certificates the dots are no days.) */
+  function pick(): void {
+    let next = -1;
+    let nearest: number = PICK_DISTANCE ** 2;
+    if (scene === 0 || scene === 1) {
+      targets[scene]?.forEach((goal, i) => {
+        const distance: number = (goal.x - pointer.x) ** 2 + (goal.y - pointer.y) ** 2;
+        if (distance < nearest) {
+          nearest = distance;
+          next = i;
+        }
+      });
+    }
+    showTip(next);
+  }
+
+  function showTip(next: number): void {
+    if (next === picked) return;
+    picked = next;
+    tip.classList.toggle("is-on", picked >= 0);
+    wake();
+    if (picked < 0) return;
+
+    let group = 0;
+    let day: number = picked;
+    while (day >= groups[group].days) day -= groups[group++].days;
+    tip.replaceChildren(...describe(group, day).map((text, i) => {
+      const part: HTMLElement = document.createElement(i ? "span" : "b");
+      part.textContent = text;
+      return part;
+    }));
+    const goal: Target = targets[scene][picked];
+    const half: number = tip.offsetWidth / 2 + 10;
+    tip.style.left = `${Math.min(Math.max(goal.x, half), width - half)}px`;
+    // above the dot, or below it close to the menu
+    const isBelow: boolean = goal.y - tip.offsetHeight < 100;
+    tip.style.top = `${isBelow ? goal.y + 22 : goal.y - tip.offsetHeight - 22}px`;
+  }
+
   function wake(): void {
     if (!request && scene >= 0 && targets.length) request = requestAnimationFrame(draw);
   }
@@ -220,10 +266,17 @@ export function startCareerDots({ stage, groups, bars, onScene }: Options): () =
       if (reducedMotion.matches) {
         dot.x = goal.x;
         dot.y = goal.y;
-        dot.r = goal.r;
-        dot.c = [...goal.c];
+        dot.r = i === picked ? goal.r * 2.4 + 2 : goal.r;
+        dot.c = i === picked ? [255, 255, 255] : [...goal.c];
       } else {
-        if (elapsed > dot.delay) {
+        if (i === picked) {
+          // stays in its place, big and white, while the others move away
+          dot.x += (goal.x - dot.x) * 0.3;
+          dot.y += (goal.y - dot.y) * 0.3;
+          dot.vx = dot.vy = 0;
+          dot.r += (goal.r * 2.4 + 2 - dot.r) * 0.25;
+          dot.c = [255, 255, 255];
+        } else if (elapsed > dot.delay) {
           dot.vx += (goal.x - dot.x) * dot.pull;
           dot.vy += (goal.y - dot.y) * dot.pull;
           dot.r += (goal.r - dot.r) * 0.08;
@@ -232,7 +285,7 @@ export function startCareerDots({ stage, groups, bars, onScene }: Options): () =
         const dx: number = dot.x - pointer.x;
         const dy: number = dot.y - pointer.y;
         const distance: number = dx * dx + dy * dy;
-        if (distance < PUSH_DISTANCE) {
+        if (i !== picked && distance < PUSH_DISTANCE) {
           const push: number = (1 - distance / PUSH_DISTANCE) * 2.6 / Math.sqrt(distance + 1);
           dot.vx += dx * push;
           dot.vy += dy * push;
@@ -241,7 +294,7 @@ export function startCareerDots({ stage, groups, bars, onScene }: Options): () =
         dot.vy *= 0.83;
         dot.x += dot.vx;
         dot.y += dot.vy;
-        if (Math.abs(dot.vx) + Math.abs(dot.vy) > 0.02 || elapsed < 1.2) moving = true;
+        if (i === picked || Math.abs(dot.vx) + Math.abs(dot.vy) > 0.02 || elapsed < 1.2) moving = true;
       }
       context.fillStyle = `rgb(${dot.c.map(Math.floor).join()})`;
       context.beginPath();
@@ -258,6 +311,7 @@ export function startCareerDots({ stage, groups, bars, onScene }: Options): () =
     ratio = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = width * ratio;
     canvas.height = height * ratio;
+    showTip(-1);
     targets = [nameTargets(), groupTargets(), barTargets()];
     wake();
   }
@@ -267,6 +321,7 @@ export function startCareerDots({ stage, groups, bars, onScene }: Options): () =
     const progress: number = -top / (stageHeight - pin.clientHeight);
     const next: number = progress < SCENE_STARTS[0] ? 0 : progress < SCENE_STARTS[1] ? 1 : 2;
     if (next === scene) return;
+    showTip(-1);
     scene = next;
     sceneStart = performance.now();
     onScene(scene);
@@ -290,14 +345,24 @@ export function startCareerDots({ stage, groups, bars, onScene }: Options): () =
     }
     window.addEventListener("scroll", pickScene, options);
     window.addEventListener("resize", () => { measure(); pickScene(); }, options);
-    pin.addEventListener("pointermove", event => {
-      const box: DOMRect = pin.getBoundingClientRect();
-      pointer.x = event.clientX - box.left;
-      pointer.y = event.clientY - box.top;
-      wake();
-    }, options);
-    for (const type of ["pointerleave", "pointerup", "pointercancel"]) {
-      pin.addEventListener(type, () => { pointer.x = pointer.y = -999; wake(); }, options);
+    for (const type of ["pointermove", "pointerdown"] as const) {
+      pin.addEventListener(type, event => {
+        const box: DOMRect = pin.getBoundingClientRect();
+        pointer.x = event.clientX - box.left;
+        pointer.y = event.clientY - box.top;
+        pick();
+        wake();
+      }, options);
+    }
+    for (const type of ["pointerleave", "pointerup", "pointercancel"] as const) {
+      pin.addEventListener(type, event => {
+        // a mouse button was released: the pointer is still there
+        if (type === "pointerup" && event.pointerType === "mouse") return;
+        pointer.x = pointer.y = -999;
+        // after a tap the text stays until the next tap or scene; a scroll (pointercancel) hides it
+        if (event.pointerType === "mouse" || type === "pointercancel") showTip(-1);
+        wake();
+      }, options);
     }
     // a link reached with the Tab key must be visible
     stage.addEventListener("focusin", event => {

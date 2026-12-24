@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 720 450">
+<rect x="0" y="0" width="720" height="450" rx="0" fill="#0a0a2e" />
+<rect x="96" y="88" width="400" height="300" rx="30" fill="#ffffff" />
+<path d="M96 118 a30 30 0 0 1 30 -30 h340 a30 30 0 0 1 30 30 v18 h-400 z" fill="#a9b8ff" />
+<circle cx="128" cy="112" r="8" fill="#0a0a2e" />
+<circle cx="152" cy="112" r="8" fill="#0a0a2e" />
+<circle cx="176" cy="112" r="8" fill="#0a0a2e" />
+<circle cx="140" cy="172" r="16" fill="#7df0cb" />
+<path d="M133 172 l4.8999999999999995 5.25 l9.1 -10.5" fill="none" stroke="#0a0a2e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="172" y="165" width="210" height="14" rx="7" fill="#0a0a2e" />
+<circle cx="140" cy="218" r="16" fill="#7df0cb" />
+<path d="M133 218 l4.8999999999999995 5.25 l9.1 -10.5" fill="none" stroke="#0a0a2e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="172" y="211" width="150" height="14" rx="7" fill="#2a2af5" />
+<circle cx="140" cy="264" r="16" fill="#7df0cb" />
+<path d="M133 264 l4.8999999999999995 5.25 l9.1 -10.5" fill="none" stroke="#0a0a2e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="172" y="257" width="240" height="14" rx="7" fill="#0a0a2e" />
+<circle cx="140" cy="310" r="16" fill="#7df0cb" />
+<path d="M133 310 l4.8999999999999995 5.25 l9.1 -10.5" fill="none" stroke="#0a0a2e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="172" y="303" width="180" height="14" rx="7" fill="#2a2af5" />
+<rect x="124" y="350" width="344" height="14" rx="7" fill="#7df0cb" />
+<circle cx="536" cy="268" r="92" fill="#7df0cb" />
+<path d="M494 266 l29.4 31.5 l54.6 -63.0" fill="none" stroke="#0a0a2e" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="640" cy="150" r="14" fill="#ff7450" />
+<circle cx="604" cy="122" r="8" fill="#ffd34d" />
+<circle cx="652" cy="376" r="10" fill="#ff9bd0" />
+<rect x="580" y="384" width="24" height="24" rx="7" fill="#ffd34d" transform="rotate(20 592 396)"/>
+</svg>

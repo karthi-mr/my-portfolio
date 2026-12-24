@@ -26,6 +26,8 @@ export type ProjectDataInput = {
   featured?: boolean;
   /** optional: image for the card and link preview, when the first screenshot is hard to read at a small size */
   coverImage?: string;
+  /** optional: silent clip (a few seconds, 1280×800 MP4) that plays while a mouse points at the project's card */
+  clip?: string;
   /** optional: AI coding tool the project was built with (e.g. 'Claude Code'), shown as a "Built with …" badge */
   builtWith?: string;
 }
@@ -33,6 +35,7 @@ export type ProjectDataInput = {
 export const projectsData: ProjectDataInput[] = [
   {
     projectTitle: "SkillForge – Interactive Learning Platform",
+    clip: "/projects/skillforge-clip.mp4",
     category: "Full Stack",
     featured: true,
     builtWith: "Claude Code",
@@ -69,6 +72,7 @@ export const projectsData: ProjectDataInput[] = [
   },
   {
     projectTitle: "WebSockets Demo – Real-Time Chat Application",
+    coverImage: "/projects/websockets-cover.svg",
     category: "Full Stack",
     projectDescription: `Built a real-time chat application using Spring Boot and React to understand core WebSocket communication. The backend is configured with Spring’s WebSocket support and exposes endpoints like /chat and /ws, while the frontend uses the browser WebSocket API to connect, send messages, and display live chat updates. The project also handles connection, disconnection, and message broadcasting across active sessions.`,
     projectGitHubLink: "https://github.com/karthi-mr/my-learning/tree/master/02-websockets-demo",
@@ -87,6 +91,7 @@ export const projectsData: ProjectDataInput[] = [
   },
   {
     projectTitle: "Spring Boot Unit Testing – JUnit & Mockito",
+    coverImage: "/projects/unit-testing-cover.svg",
     category: "Backend",
     projectDescription: `Developed a comprehensive Spring Boot Unit Testing project to demonstrate best practices for testing REST APIs, service layers, and repository components. Implemented unit tests using JUnit 5 and Mockito, focusing on isolating business logic, mocking dependencies, and validating application behavior under different scenarios.`,
     projectGitHubLink: "https://github.com/karthi-mr/my-learning/tree/master/01-spring/01-unit-test",
@@ -104,6 +109,7 @@ export const projectsData: ProjectDataInput[] = [
   },
   {
     projectTitle: "Spring Boot Microservices with JWT Authentication",
+    coverImage: "/projects/microservices-cover.svg",
     category: "Backend",
     featured: true,
     projectDescription: `Designed and developed a production-style microservices architecture using Spring Boot, implementing secure authentication and authorization using JWT (JSON Web Tokens). The system consists of multiple services including an Auth Service, API Gateway, and Resource Services, with centralized request routing and security enforcement. Integrated service discovery and load balancing to enable scalable and decoupled communication between services. Implemented stateless authentication where: Auth Service issues JWT tokens API Gateway validates tokens and routes requests Downstream services are protected and accessed securely.`,
@@ -123,6 +129,7 @@ export const projectsData: ProjectDataInput[] = [
   },
   {
     projectTitle: "Razorpay Payment Integration – Full Stack Application",
+    coverImage: "/projects/razorpay-cover.svg",
     category: "Full Stack",
     projectDescription: `Built a full-stack payment integration system using Spring Boot and React, integrating the Razorpay API in test mode to simulate real-world online transactions. The backend handles secure order creation and payment verification, while the frontend provides a seamless checkout experience using Razorpay’s checkout flow. Implemented environment-based configuration using .env for securely managing API keys and sensitive credentials.
 `,
@@ -174,6 +181,7 @@ export const projectsData: ProjectDataInput[] = [
   },
   {
     projectTitle: "Trackly – Project Management App",
+    clip: "/projects/trackly-clip.mp4",
     category: "Full Stack",
     builtWith: "Claude Code",
     projectDescription: `A self-hosted project management app, built with Claude Code as an AI pair programmer. It covers the whole delivery cycle: projects with a lifecycle (Planning → Live), features, issues on a drag-and-drop Kanban board, sprints with burndown, a Gantt timeline with dependencies, releases per environment, risks, approvals and reports. Teams chat in real time, log time against issues and see workload and budgets. Access is controlled by global and per-project roles enforced by the API, with secure sign-in, two-factor authentication and an audit log. Each company gets its own private workspace. The backend is Python FastAPI with SQLAlchemy and PostgreSQL, the frontend is React with Vite, and everything runs with Docker Compose.`,
@@ -207,6 +215,7 @@ export const projectsData: ProjectDataInput[] = [
   },
   {
     projectTitle: "Pathway – Learning Roadmaps",
+    clip: "/projects/pathway-clip.mp4",
     category: "Frontend",
     builtWith: "Claude Code",
     projectDescription: `A React app for a small study group to plan what to learn and track progress, built with Claude Code as an AI pair programmer. You break a skill into a roadmap of milestones and topics, shown as a drag-and-drop flow, and mark each topic as in progress or done. A dashboard shows your streak, time logged, weekly goals, revision reminders and target dates. Roadmaps are private by default and can be shared with group members, who follow along at their own pace and comment. Small projects get a Gantt timeline and an issue board, and a learning journal with a focus timer records each session. Sign-in uses Google through Firebase Authentication, data is stored in Cloud Firestore protected by security rules, and every push to main deploys to Firebase Hosting.`,
@@ -376,6 +385,7 @@ export const projectsData: ProjectDataInput[] = [
   },
   {
     projectTitle: "Todo Application (Backend)",
+    coverImage: "/projects/todo-backend-cover.svg",
     category: "Backend",
     projectDescription: `The Spring Boot backend of my full-stack Todo application. It exposes RESTful APIs that the React frontend uses to manage tasks – including task priority and due dates – and persists the data in PostgreSQL through Spring Data JPA.`,
     projectGitHubLink: "https://github.com/karthi-mr/spring-backend-todo/tree/dev",

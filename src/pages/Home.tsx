@@ -1,13 +1,12 @@
-import { type CSSProperties, type ReactElement, useState } from "react";
+import { type ReactElement, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import profileImg from "../assets/profile.webp";
 import CareerStage from "../components/CareerStage.tsx";
+import ShowcaseCard from "../components/ShowcaseCard.tsx";
 import { certificatesData } from "../data/CertificatesData.ts";
 import { type ProjectDataInput, projectsData } from "../data/ProjectsData.ts";
 import { type SkillCardType, skills } from "../data/SkillsData.ts";
-import { projectPath } from "../utils/ProjectUtils.ts";
 
 // the big project cards, in order: start of the project's title, card color, text color, screenshot
 const SHOWCASE: { title: string; background: string; color: string; image: string }[] = [
@@ -24,8 +23,6 @@ const skillAreas: string[] = [...new Set(skills.map((skill: SkillCardType) => sk
 
 /** colors of the skill words on the blue background, one per area */
 const AREA_COLORS: string[] = ["text-sun", "text-white", "text-mint", "text-pink", "text-sky", "text-lilac"];
-
-const firstSentence = (text: string): string => text.match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? text;
 
 const pageClass = "mx-auto w-full max-w-page px-5 sm:px-9";
 const titleClass = "font-display text-[3.375rem] min-[901px]:text-[min(9vw,7rem)] font-bold leading-[0.95] tracking-[-0.04em]";
@@ -52,6 +49,8 @@ function Home(): ReactElement {
           src={profileImg}
           width={614}
           height={566}
+          loading="lazy"
+          decoding="async"
           alt="Karthi"
           className="aspect-[1/1.02] w-full rounded-[2rem] object-cover object-[50%_20%]"
         />
@@ -74,39 +73,8 @@ function Home(): ReactElement {
       {/* projects: each card slides over the one before */}
       <section aria-labelledby="built" className={`${pageClass} py-20 min-[901px]:py-28`}>
         <motion.h2 {...reveal} id="built" className={`${titleClass} mb-7 min-[901px]:mb-11`}>Things I’ve built</motion.h2>
-        {showcase.map(({ project, background, color, image }, index) => (
-          <Link
-            key={project.projectTitle}
-            to={projectPath(project.projectTitle)}
-            style={{ "--card": background, "--ink": color, top: `calc(5.25rem + ${index * 14}px)` } as CSSProperties}
-            className="group sticky mb-7 grid h-[min(78svh,600px)] grid-rows-[auto_1fr] overflow-hidden rounded-[2rem] bg-(--card) text-(--ink)
-            min-[901px]:h-[min(72vh,620px)] min-[901px]:min-h-[460px] min-[901px]:grid-cols-[5fr_7fr] min-[901px]:grid-rows-1"
-          >
-            <div className="flex flex-col px-6 pt-7 min-[901px]:py-10 min-[901px]:pr-5 min-[901px]:pl-12">
-              <h3 className="font-display text-[2.625rem] min-[901px]:text-[min(5vw,4.25rem)] font-bold leading-[0.95] tracking-[-0.04em]">
-                {project.projectTitle.split(" – ")[0]}
-              </h3>
-              <p className="mt-3 min-[901px]:mt-4.5 max-w-[25em] text-[17px] min-[901px]:text-[19px] leading-snug line-clamp-4 min-[901px]:line-clamp-6">
-                {firstSentence(project.projectDescription)}
-              </p>
-              <span className="mt-4 min-[901px]:mt-auto flex items-center gap-3.5 text-lg font-semibold">
-                <span className="grid size-11 min-[901px]:size-13 place-items-center rounded-full bg-(--ink) text-(--card) transition-transform duration-300 group-hover:translate-x-2.5">
-                  <ArrowRight aria-hidden="true" size={22} />
-                </span>
-                Open project
-              </span>
-            </div>
-            <div className="relative">
-              <img
-                src={image}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="absolute left-6 top-6 min-[901px]:left-7 min-[901px]:top-14 h-[calc(100%-1.25rem)] w-auto min-w-full max-w-none rounded-tl-[1.125rem]
-                object-cover object-left-top transition-transform duration-500 group-hover:-translate-x-3.5 group-hover:-translate-y-3"
-              />
-            </div>
-          </Link>
+        {showcase.map(({ project, ...card }, index) => (
+          <ShowcaseCard key={project.projectTitle} {...card} project={project} index={index} />
         ))}
         <p className="mt-11"><Link to="/projects" className="btn btn-primary">See all {projectsData.length} projects</Link></p>
       </section>
