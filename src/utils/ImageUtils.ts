@@ -18,8 +18,8 @@ export function toRawImageUrl(url: string): string {
  * original image is shown if the service is ever unavailable.
  */
 export function toThumbnailUrl(url: string, width: number): string {
-  // images stored in this site (e.g. "/projects/todo.webp") are already optimised: serve them directly
-  if (url.startsWith("/")) return url;
+  // images stored in this site (e.g. "/projects/todo.webp") are already optimised; tiny ones come from scripts/thumbs.mjs
+  if (url.startsWith("/")) return width <= 320 ? url.replace(/^\/projects\/([^/]+\.webp)$/, "/projects/thumbs/$1") : url;
   const source: string = toRawImageUrl(url);
   return `https://wsrv.nl/?url=${encodeURIComponent(source)}&w=${width}&output=webp&q=78`;
 }
@@ -30,8 +30,9 @@ export function fallbackToOriginal(originalUrl: string) {
     const img: HTMLImageElement = event.currentTarget;
     // only once: if the original fails too (e.g. a local "/projects/…" file that doesn't exist), stop here.
     // (comparing img.src with the URL doesn't work for local paths: img.src is always absolute)
-    if (img.dataset.fallback) return;
+    const original: string = toRawImageUrl(originalUrl);
+    if (img.dataset.fallback && img.getAttribute("src") === original) return;
     img.dataset.fallback = "original";
-    img.src = toRawImageUrl(originalUrl);
+    img.src = original;
   };
 }

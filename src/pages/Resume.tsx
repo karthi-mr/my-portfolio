@@ -39,7 +39,7 @@ function firstSentence(text: string): string {
 function Section({ title, children }: { title: string; children: ReactNode }): ReactElement {
   return (
     <section className="mt-6">
-      <h3 className="border-b border-slate-300 pb-1 font-display text-sm font-bold uppercase tracking-wider text-indigo-800 break-after-avoid">
+      <h3 className="border-b border-slate-300 pb-1 font-display text-sm font-bold uppercase tracking-wider text-[#2a2af5] break-after-avoid">
         {title}
       </h3>
       <div className="mt-3 flex flex-col gap-3">{children}</div>
@@ -87,7 +87,7 @@ function Resume(): ReactElement {
       >
         <header>
           <h2 className="font-display text-3xl font-extrabold tracking-tight text-slate-950">{CONTACT.name}</h2>
-          <p className="mt-1 font-semibold text-indigo-800">{RESUME.headline}</p>
+          <p className="mt-1 font-semibold text-[#2a2af5]">{RESUME.headline}</p>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
             {[
               [`mailto:${CONTACT.email}`, CONTACT.email],

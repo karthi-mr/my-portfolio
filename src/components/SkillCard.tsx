@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { SkillCardType } from "../data/SkillsData.ts";
+import { colorCard } from "../utils/palette.ts";
 import { type BrandColor, getSkillBrand } from "../utils/SkillGlow.ts";
 
-function SkillCard({ name, Icon }: SkillCardType): ReactElement {
+function SkillCard({ name, Icon, colorIndex }: SkillCardType & { colorIndex: number }): ReactElement {
   const brand: BrandColor = getSkillBrand(name);
   const gradientId: string = `skill-grad-${name.replace(/\W+/g, "-").toLowerCase()}`;
   const style = {
@@ -13,10 +14,10 @@ function SkillCard({ name, Icon }: SkillCardType): ReactElement {
   return (
     <div
       style={style}
-      className="group glass brand-card h-full p-5 md:p-6 flex flex-col items-center justify-center gap-4 text-center"
+      className={`${colorCard(colorIndex)} group rounded-[1.375rem] card-hover h-full p-5 md:p-6 flex flex-col items-center justify-center gap-4 text-center`}
     >
       <div
-        className="brand-tile grid place-items-center size-16 md:size-[4.5rem] rounded-2xl transition-transform duration-300
+        className="bg-white grid place-items-center size-16 md:size-[4.5rem] rounded-2xl transition-transform duration-300
         group-hover:scale-110 group-hover:-rotate-3"
       >
         {brand.gradient && (

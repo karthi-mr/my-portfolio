@@ -3,12 +3,16 @@ import { FaGithub } from "react-icons/fa";
 import { ArrowUpRight, Sparkles, Star } from "lucide-react";
 import type { ProjectDataInput } from "../data/ProjectsData.ts";
 import ProjectCover from "./ProjectCover.tsx";
+import { colorCard } from "../utils/palette.ts";
+import { useHoverClip } from "../hooks/useHoverClip.tsx";
 import TechChip from "./TechChip.tsx";
 import { fallbackToOriginal, toThumbnailUrl } from "../utils/ImageUtils.ts";
 
 type ProjectCardProps = {
   projectData: ProjectDataInput;
   onView: (projectData: ProjectDataInput) => void;
+  /** position in the full list: decides the card's color */
+  colorIndex: number;
   /** heading level of the title: 2 on the Projects page, 3 inside another section */
   headingLevel?: 2 | 3;
 }
@@ -20,11 +24,13 @@ function ProjectCard(
   {
     projectData,
     onView,
+    colorIndex,
     headingLevel = 2,
   }: ProjectCardProps
 ): ReactElement {
   const imageClass = "w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105";
   const coverImage: string | undefined = projectData.coverImage ?? projectData.projectImageLinks[0]?.projectImageLink;
+  const { handlers, clip } = useHoverClip(projectData.clip);
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const hiddenTechCount: number = Math.max(projectData.techStacks.length - VISIBLE_TECH_COUNT, 0);
 
@@ -37,11 +43,12 @@ function ProjectCard(
 
   return (
     <article
+      {...handlers}
       onClick={handleCardClick}
-      className="group relative h-full flex flex-col overflow-hidden glass card-hover cursor-pointer"
+      className={`group relative h-full flex flex-col overflow-hidden rounded-[1.375rem] card-hover cursor-pointer ${colorCard(colorIndex)}`}
     >
       {/* image */}
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-fg/5">
+      <div className="relative aspect-[16/10] overflow-hidden">
         {coverImage ? (
           <img
             src={toThumbnailUrl(coverImage, 720)}
@@ -56,31 +63,32 @@ function ProjectCard(
             <ProjectCover title={projectData.projectTitle} techStacks={projectData.techStacks} />
           </div>
         )}
-        <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-100" />
+
+        {clip("absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300")}
 
         {/* badges */}
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
           <div className="flex flex-wrap gap-1.5">
             {projectData.featured && (
-              <span className="inline-flex items-center gap-1 rounded-lg bg-brand px-2 py-1 text-[11px] font-bold text-white shadow-lg shadow-indigo-500/30">
+              <span className="inline-flex items-center gap-1 rounded-full bg-sun px-2.5 py-1 text-xs font-bold text-ink">
                 <Star size={12} className="fill-current" />
                 Featured
               </span>
             )}
             {projectData.category && (
-              <span className="rounded-lg bg-black/55 px-2 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+              <span className="rounded-full bg-ink px-2.5 py-1 text-xs font-semibold text-white">
                 {projectData.category}
               </span>
             )}
             {projectData.builtWith && (
-              <span className="inline-flex items-center gap-1 rounded-lg bg-[#ad5130] px-2 py-1 text-[11px] font-semibold text-white shadow-lg shadow-orange-900/20">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#ad5130] px-2.5 py-1 text-xs font-semibold text-white">
                 <Sparkles size={12} aria-hidden="true" />
                 Built with {projectData.builtWith}
               </span>
             )}
           </div>
           {projectData.demoUrl && (
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-black/55 px-2 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-1 text-xs font-semibold text-white">
               <span className="relative flex size-1.5">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
@@ -91,10 +99,10 @@ function ProjectCard(
         </div>
       </div>
 
-      <div className="flex grow flex-col p-5 md:p-6">
+      <div className="flex grow flex-col p-6 md:p-8">
         {/* project title */}
-        <Heading className="font-display text-lg font-bold leading-snug tracking-tight">{projectData.projectTitle}</Heading>
-        <p className="mt-2 text-sm text-muted leading-relaxed line-clamp-2">{projectData.projectDescription}</p>
+        <Heading className="font-display text-2xl md:text-[1.75rem] font-bold leading-[1.1] tracking-[-0.03em]">{projectData.projectTitle}</Heading>
+        <p className="mt-3 text-muted line-clamp-3">{projectData.projectDescription}</p>
 
         {/* tech stack */}
         <div className="mt-4 flex flex-wrap gap-2">
@@ -108,7 +116,7 @@ function ProjectCard(
           )}
         </div>
 
-        <div className="mt-auto pt-6 grid grid-cols-2 gap-2">
+        <div className="mt-auto pt-6 flex flex-wrap gap-2">
           <button
             type="button"
             className="btn btn-primary btn-sm"

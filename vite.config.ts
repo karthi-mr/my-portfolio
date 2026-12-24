@@ -53,6 +53,9 @@ function preloadFonts(patterns: RegExp[]): Plugin {
         const files: string[] = Object.keys(ctx.bundle ?? {}).filter(
           (file: string) => file.endsWith(".woff2") && patterns.some((pattern: RegExp) => pattern.test(file))
         );
+        if (files.length !== patterns.length) {
+          throw new Error(`preloadFonts: expected ${patterns.length} font files, found ${files.length}. Update the names in vite.config.ts.`);
+        }
         return files.map((file: string): HtmlTagDescriptor => ({
           tag: "link",
           attrs: { rel: "preload", href: `/${file}`, as: "font", type: "font/woff2", crossorigin: "" },
@@ -69,7 +72,7 @@ export default defineConfig({
     markdownNotes(),
     react(),
     tailwindcss(),
-    preloadFonts([/inter-latin-wght-normal/, /plus-jakarta-sans-latin-wght-normal/]),
+    preloadFonts([/funnel-display-latin-wght-normal/, /funnel-sans-latin-wght-normal/]),
     checkCspHashes(),
     firebaseHosting(),
   ],

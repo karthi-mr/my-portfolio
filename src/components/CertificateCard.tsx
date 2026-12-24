@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactElement } from "react";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
+import { colorCard } from "../utils/palette.ts";
 import { formatIssued } from "../utils/DateUtils.ts";
 import type { CertificateProvider } from "../data/CertificatesData.ts";
 import { getProviderBrand, type ProviderBrand } from "../utils/CertificatesGlow.ts";
@@ -9,9 +10,11 @@ type CertificateProps = {
   url: string;
   category: CertificateProvider;
   issued?: string;
+  /** decides the card's color */
+  colorIndex: number;
 }
 
-function CertificateCard({label, url, category, issued}: CertificateProps): ReactElement {
+function CertificateCard({label, url, category, issued, colorIndex}: CertificateProps): ReactElement {
   const issuedLabel: string | undefined = formatIssued(issued);
   const glow: ProviderBrand = getProviderBrand(category);
   const domain: string = new URL(url).hostname;
@@ -29,11 +32,8 @@ function CertificateCard({label, url, category, issued}: CertificateProps): Reac
       target="_blank"
       rel="noopener noreferrer"
       style={style}
-      className="group relative overflow-hidden glass brand-card h-full p-4 sm:p-5 md:p-6 flex flex-col gap-3 sm:gap-5"
+      className={`${colorCard(colorIndex)} group relative overflow-hidden rounded-[1.375rem] card-hover h-full p-4 sm:p-5 md:p-6 flex flex-col gap-3 sm:gap-5`}
     >
-      {/* brand accent */}
-      <span className="absolute inset-x-0 top-0 h-1 bg-[var(--accent)] light:bg-[var(--accent-light,var(--accent))] opacity-70" />
-
       {/* Link Preview */}
       <div className="flex items-center gap-3">
         <span className="grid place-items-center size-10 sm:size-12 shrink-0 rounded-xl bg-white shadow-sm ring-1 ring-black/5">
@@ -53,10 +53,10 @@ function CertificateCard({label, url, category, issued}: CertificateProps): Reac
 
       {/* Label & Provider */}
       <div className="flex grow flex-col gap-2 sm:gap-3">
-        <h2 className="font-display text-base md:text-lg font-bold leading-snug wrap-break-word">{label}</h2>
+        <h2 className="font-display text-xl font-semibold leading-tight tracking-[-0.015em] wrap-break-word">{label}</h2>
         <div className="mt-auto flex flex-wrap items-center gap-2">
-          <p className="brand-tile brand-text w-fit inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">
-            🎓 {category}
+          <p className="bg-soft w-fit inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">
+            {category}
           </p>
           {issuedLabel && (
             <time dateTime={issued} className="inline-flex items-center gap-1 text-xs text-subtle">

@@ -14,19 +14,14 @@ function NextPageCard(): ReactElement | null {
 
   return (
     <nav aria-label="Next page" className="mt-20 md:mt-28">
-      <Link
-        to={next.to}
-        className="group glass card-hover flex items-center justify-between gap-4 p-5 md:p-7 overflow-hidden relative"
-      >
-        <span className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-brand opacity-15 blur-3xl" />
-        <span className="relative flex flex-col gap-1 min-w-0">
-          <span className="text-xs font-semibold uppercase tracking-widest text-subtle">
-            {isLast ? "Back to start" : "Next"}
-          </span>
-          <span className="font-display text-xl md:text-3xl font-extrabold tracking-tight">{next.label}</span>
-          <span className="text-sm md:text-base text-muted truncate">{next.teaser}</span>
+      <Link to={next.to} style={{ backgroundColor: next.color }}
+        className="light on-color group card-hover rounded-[1.375rem] flex items-center justify-between gap-4 p-6 md:px-10 md:py-9">
+        <span className="flex flex-col gap-1 min-w-0">
+          <span className="text-base text-muted">{isLast ? "Back to start" : "Next"}</span>
+          <span className="font-display text-3xl md:text-5xl font-bold leading-none tracking-[-0.035em]">{next.label}</span>
+          <span className="mt-1.5 text-muted">{next.teaser}</span>
         </span>
-        <span className="relative grid place-items-center size-12 md:size-14 shrink-0 rounded-2xl bg-brand text-white shadow-lg shadow-indigo-500/30 transition-transform group-hover:translate-x-1">
+        <span className="grid place-items-center size-13 shrink-0 rounded-full bg-fg text-bg transition-transform duration-300 group-hover:translate-x-1.5">
           {isLast ? <Home size={22} /> : <ArrowRight size={22} />}
         </span>
       </Link>

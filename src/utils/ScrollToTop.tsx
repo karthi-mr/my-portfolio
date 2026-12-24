@@ -1,11 +1,9 @@
 import { type ReactElement, useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
 
 const isProjects = (path: string): boolean => /^\/projects(\/|$)/.test(path);
 
-/** Scrolls up when another page opens. Opening or closing a project keeps the list where it is (it opens on top of it). */
-function ScrollToTop(): ReactElement | null {
-  const { pathname } = useLocation();
+/** Scrolls up when another page is shown. Opening or closing a project keeps the list where it is (it opens on top of it). */
+function ScrollToTop({ pathname }: { pathname: string }): ReactElement | null {
   const previousPath = useRef<string>(pathname);
 
   useEffect(() => {
@@ -15,7 +13,7 @@ function ScrollToTop(): ReactElement | null {
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: 'smooth'
+      behavior: 'instant'
     });
   }, [pathname]);
 

@@ -24,12 +24,19 @@ export function reloadOnce(): boolean {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- matches React.lazy's own signature
-export function lazyWithReload<T extends ComponentType<any>>(
-  importer: () => Promise<{ default: T }>
-): LazyExoticComponent<T> {
-  return lazy(async () => {
+export type LazyPage<T extends ComponentType<any> = ComponentType<any>> = LazyExoticComponent<T> & {
+  /** downloads the page's code, so that it can be shown at once */
+  preload: () => Promise<unknown>;
+};
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- matches React.lazy's own signature
+export function lazyWithReload<T extends ComponentType<any>>(importer: () => Promise<{ default: T }>): LazyPage<T> {
+  let loaded: { default: T } | null = null;
+
+  async function load(): Promise<{ default: T }> {
     try {
-      return await importer();
+      loaded = await importer();
+      return loaded;
     } catch (error: unknown) {
       if (reloadOnce()) {
         // keep showing the loader while the page reloads
@@ -37,7 +44,15 @@ export function lazyWithReload<T extends ComponentType<any>>(
       }
       throw error;
     }
+  }
+
+  const page = lazy(() => {
+    if (!loaded) return load();
+    // already downloaded: answer at once instead of in a moment, so React doesn't show the loader first
+    const module: { default: T } = loaded;
+    return { then: (resolve: (value: { default: T }) => void) => resolve(module) } as unknown as Promise<{ default: T }>;
   });
+  return Object.assign(page, { preload: load });
 }
 
 // Vite also reports failed preloads of shared code files through this event

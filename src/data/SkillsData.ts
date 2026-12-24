@@ -1,4 +1,4 @@
-import { Brain, CloudyIcon, Database, Settings } from 'lucide-react';
+import { CloudyIcon, Database, Settings } from 'lucide-react';
 import { FaClipboardCheck, FaJava } from 'react-icons/fa';
 import {
   SiAngular,
@@ -45,7 +45,6 @@ export interface SkillCardType {
 // (AI/ML first, to match the job title). Skills inside a group keep this order too.
 export const skills: SkillCardType[] = [
   { name: 'Python', Icon: SiPython, category: 'AI/ML' },
-  { name: 'IBM Watson NLP', Icon: Brain, category: 'AI/ML' },
 
   { name: 'Java', Icon: FaJava, category: 'Backend' },
   { name: 'Flask', Icon: SiFlask, category: 'Backend' },

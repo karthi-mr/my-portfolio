@@ -149,7 +149,7 @@ function Projects(): ReactElement {
   return (
     <>
       <section className="w-full grow flex flex-col items-center gap-10">
-        <SectionHeader title="Projects" subtitle="AI/ML, backend and full-stack projects I've built" />
+        <SectionHeader title="Projects" subtitle="Backend and full-stack projects I've built" />
 
         {/* filter */}
         <MultiSelectFilter
@@ -165,7 +165,7 @@ function Projects(): ReactElement {
         />
 
         {filteredProjects.length > 0 ? (
-          <div className="w-full grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          <div className="w-full grid gap-6 grid-cols-1 md:grid-cols-2">
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((projectData: ProjectDataInput, index: number) => (
                 <motion.div
@@ -176,7 +176,7 @@ function Projects(): ReactElement {
                   exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.15 } }}
                   transition={{ duration: 0.4, ease: "easeOut", delay: Math.min(index * 0.05, 0.3) }}
                 >
-                  <ProjectCard projectData={projectData} onView={handleViewDetailsClick} />
+                  <ProjectCard projectData={projectData} colorIndex={orderedProjects.indexOf(projectData)} onView={handleViewDetailsClick} />
                 </motion.div>
               ))}
             </AnimatePresence>

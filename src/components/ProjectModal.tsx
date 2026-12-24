@@ -1,6 +1,6 @@
 import { type ReactElement, useEffect, useId, useRef, useState } from "react";
 import type { ProjectDataInput } from "../data/ProjectsData.ts";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Expand, Images, Layers, Link2, ListChecks, Share2, Sparkles, Star, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Expand, Images, Layers, Link2, ListChecks, Play, Share2, Sparkles, Star, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperInstance } from "swiper";
@@ -50,6 +50,7 @@ function ProjectModal(
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperInstance | null>(null);
   const [activeImage, setActiveImage] = useState<number>(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
+  const [isClipOpen, setIsClipOpen] = useState<boolean>(false);
   const [shareState, setShareState] = useState<ShareState>("idle");
 
   const isOpen: boolean = projectData !== null;
@@ -64,7 +65,10 @@ function ProjectModal(
     setThumbsSwiper(null);
     setShareState("idle");
     setIsLightboxOpen(false);
+    setIsClipOpen(false);
   }
+  // closing the project stops its clip
+  if (!isOpen && isClipOpen) setIsClipOpen(false);
 
   // open / close the native dialog
   useEffect(() => {
@@ -122,7 +126,7 @@ function ProjectModal(
       <div className={`grid gap-2 ${stats.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
         {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col items-center gap-1 rounded-xl bg-fg/[0.03] ring-1 ring-line px-2 py-3 text-center">
-            <span className="text-indigo-500 dark:text-indigo-400">{stat.icon}</span>
+            <span className="text-accent">{stat.icon}</span>
             <span className="font-display text-lg font-bold tabular-nums leading-none">{stat.value}</span>
             <span className="text-[11px] text-subtle">{stat.label}</span>
           </div>
@@ -244,7 +248,8 @@ function ProjectModal(
                               aria-label={`View ${imageLink.imageTitle} full screen`}
                             >
                               <img
-                                src={toThumbnailUrl(imageLink.projectImageLink, 1280)}
+                                // the others wait as thumbnails, so opening a project does not download every screenshot
+                                src={toThumbnailUrl(imageLink.projectImageLink, Math.abs(imageIndex - activeImage) <= 1 ? 1280 : 240)}
                                 onError={fallbackToOriginal(imageLink.projectImageLink)}
                                 alt={imageLink.imageTitle}
                                 loading={imageIndex === 0 ? "eager" : "lazy"}
@@ -264,21 +269,54 @@ function ProjectModal(
                         <ChevronRight size={22} />
                       </button>
 
-                      {/* caption + full screen */}
-                      <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-start justify-between gap-2">
-                        <span className="rounded-lg bg-black/55 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                      {/* silent clip of the app, over the screenshots */}
+                      {isClipOpen && shownProject.clip && (
+                        <video
+                          src={shownProject.clip}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          controls
+                          aria-label={`Clip of ${shownProject.projectTitle} (no sound)`}
+                          onError={() => setIsClipOpen(false)}
+                          // the arrow keys belong to the video now, not to the screenshots behind it
+                          onKeyDown={(e) => { if (e.key.startsWith("Arrow")) e.stopPropagation(); }}
+                          className="absolute inset-0 z-20 h-full w-full rounded-2xl bg-ink object-contain"
+                        />
+                      )}
+
+                      {/* caption, clip + full screen */}
+                      <div className="pointer-events-none absolute inset-x-3 top-3 z-30 flex items-start justify-between gap-2">
+                        <span className={`rounded-lg bg-ink/85 px-2.5 py-1 text-xs font-semibold text-white ${isClipOpen ? "invisible" : ""}`}>
                           {images[activeImage]?.imageTitle}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => setIsLightboxOpen(true)}
-                          className="pointer-events-auto grid place-items-center size-9 rounded-lg bg-black/55 text-white backdrop-blur-sm
-                          hover:bg-black/75 transition-colors cursor-pointer"
-                          aria-label="View full screen"
-                          title="View full screen"
-                        >
-                          <Expand size={16} />
-                        </button>
+                        <div className="flex shrink-0 gap-2">
+                          {shownProject.clip && (
+                            <button
+                              type="button"
+                              onClick={() => setIsClipOpen(!isClipOpen)}
+                              className="pointer-events-auto inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#ffd34d] px-3 text-xs font-bold
+                              text-ink hover:bg-white transition-colors cursor-pointer"
+                            >
+                              {isClipOpen
+                                ? <><Images size={14} aria-hidden="true" /> Show pictures</>
+                                : <><Play size={14} aria-hidden="true" className="fill-current" /> Play clip</>}
+                            </button>
+                          )}
+                          {!isClipOpen && (
+                            <button
+                              type="button"
+                              onClick={() => setIsLightboxOpen(true)}
+                              className="pointer-events-auto grid place-items-center size-9 rounded-lg bg-ink/85 text-white
+                              hover:bg-black/75 transition-colors cursor-pointer"
+                              aria-label="View full screen"
+                              title="View full screen"
+                            >
+                              <Expand size={16} />
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
 
@@ -287,6 +325,7 @@ function ProjectModal(
                       <Swiper
                         modules={[Thumbs]}
                         onSwiper={setThumbsSwiper}
+                        onClick={() => setIsClipOpen(false)}
                         watchSlidesProgress
                         slidesPerView="auto"
                         spaceBetween={8}
@@ -309,7 +348,9 @@ function ProjectModal(
                   </div>
                 ) : (
                   <div className="aspect-video overflow-hidden rounded-2xl border border-line">
-                    <ProjectCover title={shownProject.projectTitle} techStacks={shownProject.techStacks} />
+                    {shownProject.coverImage
+                      ? <img src={shownProject.coverImage} alt={`Drawing for ${shownProject.projectTitle}`} className="h-full w-full object-cover" />
+                      : <ProjectCover title={shownProject.projectTitle} techStacks={shownProject.techStacks} />}
                   </div>
                 )}
 
@@ -352,7 +393,7 @@ function ProjectModal(
                     type="button"
                     onClick={onPrevious}
                     className="group flex flex-col items-start gap-1 rounded-2xl border border-line p-3 sm:p-4 text-left
-                    hover:border-indigo-400/50 hover:bg-fg/[0.03] transition-colors cursor-pointer"
+                    hover:border-accent/50 hover:bg-fg/[0.03] transition-colors cursor-pointer"
                   >
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-subtle">
                       <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" /> Previous
@@ -363,7 +404,7 @@ function ProjectModal(
                     type="button"
                     onClick={onNext}
                     className="group flex flex-col items-end gap-1 rounded-2xl border border-line p-3 sm:p-4 text-right
-                    hover:border-indigo-400/50 hover:bg-fg/[0.03] transition-colors cursor-pointer"
+                    hover:border-accent/50 hover:bg-fg/[0.03] transition-colors cursor-pointer"
                   >
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-subtle">
                       Next <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
@@ -426,7 +467,7 @@ function ProjectModal(
               className={`btn btn-secondary btn-sm ${shownProject.demoUrl ? "" : "col-span-2"}`}
             >
               <FaGithub aria-hidden="true" size={15} />
-              Github
+              GitHub
             </a>
             {shownProject.demoUrl && (
               <a
@@ -483,14 +524,14 @@ function ProjectModal(
             </button>
 
             <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-3 p-3 sm:p-4">
-              <span className="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-semibold backdrop-blur-sm">
+              <span className="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-semibold">
                 {images[activeImage]?.imageTitle}
                 <span className="ml-2 hidden sm:inline text-white/60 font-normal">Double-click / pinch to zoom</span>
               </span>
               <button
                 type="button"
                 onClick={() => setIsLightboxOpen(false)}
-                className="grid place-items-center size-11 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-colors cursor-pointer"
+                className="grid place-items-center size-11 rounded-xl bg-white/10 hover:bg-white/20 transition-colors cursor-pointer"
                 aria-label="Close full screen view"
               >
                 <X size={22} />

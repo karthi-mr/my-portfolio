@@ -59,11 +59,11 @@ function Contact(): ReactElement {
     <section className="grow flex flex-col items-center gap-10">
       {/* title */}
       <SectionHeader
-        title="Contact Me"
+        title="Contact"
         subtitle="Hiring, or have a project or question? Let's talk."
       />
 
-      <div className="w-full max-w-5xl grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-start">
+      <div className="w-full grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-start">
       {/* direct contact options */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -82,7 +82,6 @@ function Contact(): ReactElement {
         className="relative w-full glass p-6 md:p-10 overflow-hidden"
       >
         <h2 className="relative font-display text-xl md:text-2xl font-bold tracking-tight mb-5">Send a message</h2>
-        <div className="pointer-events-none absolute -top-32 -right-32 size-72 rounded-full bg-brand opacity-20 blur-3xl" />
         <form ref={formRef} onSubmit={handleSubmit} className="relative space-y-5">
           {/* honeypot field: hidden from people and screen readers, only bots fill it */}
           <div aria-hidden="true" className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden">
@@ -141,7 +140,7 @@ function Contact(): ReactElement {
 
           {/* status */}
           {status === "success" && (
-            <p className="rounded-xl bg-emerald-500/10 ring-1 ring-emerald-500/25 px-4 py-3 text-center text-sm font-medium text-emerald-600 dark:text-emerald-400">
+            <p className="rounded-2xl bg-emerald-500/10 ring-1 ring-emerald-500/25 px-4 py-3 text-center text-sm font-medium text-emerald-600 dark:text-emerald-400">
               ✅ Message sent successfully!
             </p>
           )}

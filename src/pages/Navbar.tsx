@@ -7,7 +7,6 @@ import { type NavItem, navItems } from "../data/NavItems.ts";
 
 function Navbar(): ReactElement {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const openButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -35,13 +34,6 @@ function Navbar(): ReactElement {
     };
   }, [isMenuOpen]);
 
-  useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   function handleOpenMenu(): void {
     setIsMenuOpen(true);
   }
@@ -52,48 +44,40 @@ function Navbar(): ReactElement {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-5 pt-3 md:pt-4">
+      <header className="site-menu pointer-events-none fixed inset-x-0 top-3.5 z-50 px-4">
         <nav
-          className={`mx-auto max-w-6xl h-14 md:h-16 flex items-center justify-between gap-4 px-3 md:px-4
-          glass rounded-2xl transition-shadow duration-300 ${isScrolled ? "shadow-xl" : ""}`}
+          aria-label="Main"
+          className="pointer-events-auto mx-auto flex h-14 w-full lg:w-max items-center justify-between gap-3 rounded-full bg-surface pl-6 pr-1.5
+          shadow-[0_6px_28px_rgba(6,6,58,0.18)] dark:shadow-[0_6px_28px_#000]"
         >
-          {/* header icon */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div
-              className="size-9 bg-brand text-white grid place-items-center rounded-xl font-display font-bold
-              shadow-lg shadow-indigo-500/30"
-            >
-              K
-            </div>
-            <span className="font-display text-lg font-bold tracking-tight">Karthi</span>
-          </div>
+          <span className="font-display text-xl font-bold tracking-[-0.03em]">Karthi</span>
 
           {/* Nav links (large screens) */}
-          <div className="hidden lg:flex items-center gap-0.5">
+          <div className="hidden lg:flex items-center">
             {navItems.map((navItem: NavItem) => (
               <NavLink
                 key={navItem.to}
                 to={navItem.to}
-                className={({ isActive }) => `relative px-3 py-2 text-[13px] xl:text-sm font-medium rounded-lg
-                whitespace-nowrap transition-colors ${isActive ? "text-fg" : "text-muted hover:text-fg"}`}
+                className={({ isActive }) => `relative rounded-full px-3 xl:px-3.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors
+                ${isActive ? "text-ink" : "text-fg hover:bg-soft"}`}
               >
                 {({ isActive }) => (
                   <>
                     {isActive && (
                       <motion.span
                         layoutId="nav-active-pill"
-                        className="absolute inset-0 rounded-lg bg-fg/[0.07] ring-1 ring-line"
+                        className="absolute inset-0 rounded-full bg-(--page)"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
-                    <span className="relative">{navItem.shortLabel ?? navItem.label}</span>
+                    <span className="relative">{navItem.label}</span>
                   </>
                 )}
               </NavLink>
             ))}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 shrink-0">
             <ThemeToggle />
 
             {/* small screens */}
@@ -116,14 +100,14 @@ function Navbar(): ReactElement {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            className="fixed inset-0 z-[60] lg:hidden"
+            className="open-menu fixed inset-0 z-[60] lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
             {/* backdrop */}
-            <div className="absolute inset-0 bg-bg/70 backdrop-blur-md" onClick={handleCloseMenu} />
+            <div className="absolute inset-0 bg-ink/60" onClick={handleCloseMenu} />
 
             {/* panel */}
             <motion.div
@@ -135,7 +119,7 @@ function Navbar(): ReactElement {
               role="dialog"
               aria-modal="true"
               aria-label="Menu"
-              className="relative m-3 p-3 glass bg-surface-strong max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain"
+              className="relative m-3 p-3 glass max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain"
             >
               {/* top bar inside menu */}
               <div className="flex items-center justify-between px-2 pb-3 mb-2 border-b border-line">
@@ -163,10 +147,10 @@ function Navbar(): ReactElement {
                     <NavLink
                       to={navItem.to}
                       onClick={handleCloseMenu}
-                      className={({ isActive }) => `flex items-center justify-between rounded-xl px-4 py-3
-                      text-base font-medium transition-colors ${isActive
-                        ? "bg-brand text-white shadow-lg shadow-indigo-500/25"
-                        : "text-muted hover:text-fg hover:bg-fg/5"}`}
+                      className={({ isActive }) => `flex items-center justify-between rounded-2xl px-4 py-3
+                      text-lg font-medium transition-colors ${isActive
+                        ? "bg-(--page) text-ink"
+                        : "text-fg hover:bg-soft"}`}
                     >
                       {navItem.label}
                       <ArrowUpRight size={16} className="opacity-60" />

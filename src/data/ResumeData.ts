@@ -4,7 +4,7 @@
  */
 
 export const RESUME = {
-  headline: "Senior Data Scientist | AI/ML, NLP, Python",
+  headline: "Senior Data Scientist | AI/ML, Python",
   summary:
     "Senior Data Scientist working on AI/ML, with 4+ years of experience across software quality, data and engineering. " +
     "Started in QA at Zoho Corporation, moved from data analysis into Java and Python automation at AquilaTest, and now " +

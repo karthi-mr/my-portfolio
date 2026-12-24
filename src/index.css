@@ -1,6 +1,6 @@
 /* fonts are bundled with the site (no request to Google, available as soon as the CSS is) */
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/funnel-display";
+@import "@fontsource-variable/funnel-sans";
 @import "tailwindcss";
 @import "swiper/css";
 @import "swiper/css/pagination";
@@ -13,38 +13,64 @@
 
 /* ===== Design tokens (dark is the default, .light overrides) ===== */
 :root {
-  --bg: #070a13;
-  --surface: rgba(17, 24, 39, 0.55);
-  --surface-strong: rgba(13, 18, 32, 0.96);
-  --surface-solid: #0e1322;
-  --line: rgba(148, 163, 184, 0.12);
-  --line-strong: rgba(129, 140, 248, 0.45);
-  --fg: #e8ebf4;
-  --muted: #9aa4b8;
-  --subtle: #858ea2;
-  --shadow-card: inset 0 1px 0 0 rgba(255, 255, 255, 0.04), 0 10px 30px -12px rgba(0, 0, 0, 0.6);
-  --shadow-card-hover: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 24px 48px -16px rgba(79, 70, 229, 0.35);
-  --grad-text: linear-gradient(120deg, #a5b4fc 0%, #c4b5fd 45%, #67e8f9 100%);
-  --aurora-opacity: 0.38;
-  --grid-line: rgba(148, 163, 184, 0.06);
+  --bg: #08081f;
+  --surface: #12122f;
+  --surface-strong: #12122f;
+  --surface-solid: #12122f;
+  --soft: #1b1b40;
+  --line: #2a2b52;
+  --line-strong: #6f7dff;
+  --fg: #f0f1ff;
+  --muted: #b0b4d8;
+  --subtle: #9a9fc6;
+  /* links, small icons and highlighted words */
+  --accent-ink: #aab4ff;
+  /* solid blue behind white text or icons */
+  --brand: #4343f5;
+  --btn: #ff7450;
+  --btn-ink: #0a0a2e;
+  --hero: #10104a;
+  --shadow-card: none;
+  --shadow-card-hover: 0 24px 48px -24px #000;
 }
 
 .light {
-  --bg: #f5f6fb;
-  --surface: rgba(255, 255, 255, 0.72);
-  --surface-strong: rgba(255, 255, 255, 0.98);
+  --bg: #f4f5fa;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
   --surface-solid: #ffffff;
-  --line: rgba(15, 23, 42, 0.08);
-  --line-strong: rgba(99, 102, 241, 0.35);
-  --fg: #0b1020;
-  --muted: #4b5468;
-  --subtle: #5f6779;
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -16px rgba(15, 23, 42, 0.16);
-  --shadow-card-hover: 0 1px 2px rgba(15, 23, 42, 0.04), 0 24px 48px -18px rgba(79, 70, 229, 0.3);
-  --grad-text: linear-gradient(120deg, #4f46e5 0%, #7c3aed 45%, #0891b2 100%);
-  --aurora-opacity: 0.35;
-  --grid-line: rgba(15, 23, 42, 0.045);
+  --soft: #e7e9f5;
+  --line: #d5d8e8;
+  --line-strong: #2a2af5;
+  --fg: #0a0a2e;
+  --muted: #474a6b;
+  --subtle: #5a5d80;
+  --accent-ink: #2a2af5;
+  --brand: #2a2af5;
+  --btn: #2a2af5;
+  --btn-ink: #ffffff;
+  --hero: #2a2af5;
+  --shadow-card: none;
+  --shadow-card-hover: 0 24px 48px -24px rgba(10, 10, 46, 0.35);
 }
+
+/* on a bright card (utils/palette.ts, always together with .light): dark text, buttons and tags in both themes */
+.on-color {
+  --fg: #0a0a2e;
+  --muted: #1c1c45;
+  --subtle: #262650;
+  --soft: rgba(255, 255, 255, 0.6);
+  --line: rgba(10, 10, 46, 0.25);
+  --accent-ink: #0a0a2e;
+  --brand: #0a0a2e;
+  --btn: #0a0a2e;
+  --btn-ink: #ffffff;
+  color: var(--fg);
+}
+
+/* every page has its own color (NavItems.ts): --page is set by Layout.tsx */
+.page-tint { background-color: color-mix(in oklab, var(--page) 24%, var(--bg)); }
+.dark .page-tint { background-color: color-mix(in oklab, var(--page) 9%, var(--bg)); }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -55,11 +81,22 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent-ink);
 }
 
 @theme {
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --container-page: 82.5rem;
+  --font-sans: "Funnel Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Funnel Display Variable", "Funnel Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  /* the same in both themes */
+  --color-ink: #0a0a2e;
+  --color-coral: #ff7450;
+  --color-sun: #ffd34d;
+  --color-mint: #7df0cb;
+  --color-lilac: #a9b8ff;
+  --color-pink: #ff9bd0;
+  --color-sky: #7fdcff;
 }
 
 @layer base {
@@ -72,15 +109,20 @@
   body {
     background-color: var(--bg);
     color: var(--fg);
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent-ink);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background: rgba(99, 102, 241, 0.3);
+    background: #6f7dff66;
   }
 
   /* no grey flash when tapping links/buttons on phones */
@@ -92,11 +134,7 @@
 /* ===== Reusable utilities ===== */
 @utility glass {
   background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 1.25rem;
-  box-shadow: var(--shadow-card);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-radius: 1.375rem;
 }
 
 @utility card-hover {
@@ -116,15 +154,8 @@
   }
 }
 
-@utility text-gradient {
-  background-image: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 @utility bg-brand {
-  background-image: linear-gradient(120deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+  background-color: var(--brand);
 }
 
 @utility icon-btn {
@@ -132,16 +163,13 @@
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--line);
-  color: var(--muted);
+  border-radius: 9999px;
+  color: var(--fg);
   cursor: pointer;
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    color: var(--fg);
-    border-color: var(--line-strong);
-    background-color: color-mix(in oklab, var(--fg) 6%, transparent);
+    background-color: var(--soft);
   }
 }
 
@@ -152,7 +180,7 @@
   gap: 0.5rem;
   height: 3rem;
   padding-inline: 1.5rem;
-  border-radius: 0.875rem;
+  border-radius: 9999px;
   font-weight: 600;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -165,31 +193,25 @@
 }
 
 @utility btn-primary {
-  color: #fff;
-  background-image: linear-gradient(120deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
-  background-size: 160% 100%;
-  background-position: 0% 0%;
-  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.65);
+  color: var(--btn-ink);
+  background-color: var(--btn);
 
   @media (hover: hover) {
     &:hover {
-      background-position: 100% 0%;
       transform: translateY(-2px);
-      box-shadow: 0 16px 36px -12px rgba(99, 102, 241, 0.8);
+      filter: brightness(1.1);
     }
   }
 }
 
 @utility btn-secondary {
   color: var(--fg);
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1.5px var(--muted);
 
   @media (hover: hover) {
     &:hover {
       transform: translateY(-2px);
-      border-color: var(--line-strong);
+      box-shadow: inset 0 0 0 1.5px var(--fg);
     }
   }
 }
@@ -197,8 +219,7 @@
 @utility btn-sm {
   height: 2.375rem;
   padding-inline: 1rem;
-  font-size: 0.8125rem;
-  border-radius: 0.75rem;
+  font-size: 0.875rem;
 }
 
 @utility chip {
@@ -210,15 +231,14 @@
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--muted);
-  background-color: color-mix(in oklab, var(--fg) 5%, transparent);
-  border: 1px solid var(--line);
+  background-color: var(--soft);
 }
 
 @utility field {
   width: 100%;
   border-radius: 0.875rem;
-  border: 1px solid var(--line);
-  background-color: color-mix(in oklab, var(--bg) 70%, transparent);
+  border: 1.5px solid color-mix(in oklab, var(--subtle) 80%, transparent);
+  background-color: var(--surface);
   padding: 0.75rem 1rem;
   font-size: 0.9375rem;
   color: var(--fg);
@@ -230,9 +250,8 @@
   }
 
   &:focus {
-    border-color: rgba(99, 102, 241, 0.6);
-    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
-    background-color: var(--surface-strong);
+    border-color: var(--accent-ink);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent-ink) 25%, transparent);
   }
 }
 
@@ -295,51 +314,125 @@
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent-light, var(--accent)) 20%, transparent);
 }
 
-/* ===== Decorative background ===== */
-.aurora-blob {
+/* ===== Home: the dots (drawn by utils/careerDots.ts) and the text of the three scenes ===== */
+.stage {
+  position: relative;
+  flex-shrink: 0;
+  height: 340vh;
+  height: 340svh;
+  background-color: var(--hero);
+  color: #fff;
+}
+
+.stage-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.stage-pin canvas {
   position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  opacity: var(--aurora-opacity);
-  animation: aurora-float 18s ease-in-out infinite alternate;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+.stage a:focus-visible { outline-color: #fff; }
+
+.scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.45s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@keyframes aurora-float {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(40px, 30px, 0) scale(1.12); }
+.scene.is-on { opacity: 1; transform: none; }
+.scene.is-on a { pointer-events: auto; }
+
+/* same side margins as the rest of the site (max-w-page) */
+.scene-text {
+  position: absolute;
+  inset-inline: max(1.25rem, calc((100vw - 82.5rem) / 2 + 2.25rem));
+  top: 5.75rem;
 }
 
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
+@media (min-width: 641px) {
+  .scene-text { inset-inline: max(2.25rem, calc((100vw - 82.5rem) / 2 + 2.25rem)); }
 }
 
-.animate-spin-slow {
-  animation: spin-slow 10s linear infinite;
+@media (min-width: 901px) {
+  .scene-text { top: max(6rem, 13vh); }
+}
+
+.scene-text.is-low { top: auto; bottom: 5.5vh; }
+
+.dot-tip {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: #0a0a2e;
+  text-align: center;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.dot-tip.is-on { opacity: 1; }
+.dot-tip b { font-family: var(--font-display); font-size: 1.0625rem; letter-spacing: -0.01em; }
+
+/* placed next to their dots by careerDots.ts */
+.dot-label { position: absolute; line-height: 1.3; }
+
+/* theme switch: the new theme spreads out from the button (ThemeToggle.tsx) */
+::view-transition { pointer-events: none; }
+.theme-wipe::view-transition-old(root) { animation: none; }
+.theme-wipe::view-transition-new(root) { animation: theme-wipe 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+
+@keyframes theme-wipe {
+  from { clip-path: circle(0 at var(--wipe-x) var(--wipe-y)); }
+  to { clip-path: circle(150% at var(--wipe-x) var(--wipe-y)); }
+}
+
+/* opening another page: it slides up over the old one, the menu stays in place (usePageTransition.ts) */
+.page-slide::view-transition { background: #0a0a2e; }
+.page-slide::view-transition-old(root) { animation: page-out 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page-slide::view-transition-new(root) { animation: page-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page-slide .site-menu { view-transition-name: site-menu; }
+.page-slide::view-transition-group(site-menu) { animation: none; }
+.page-slide::view-transition-old(site-menu) { display: none; }
+.page-slide::view-transition-new(site-menu) { animation: none; }
+/* the phone menu fades out by itself, instead of being part of both pages */
+.page-slide .open-menu { view-transition-name: open-menu; }
+.page-slide::view-transition-old(open-menu) { animation-duration: 0.2s; }
+.page-slide::view-transition-new(open-menu) { display: none; }
+
+@keyframes page-out {
+  to { transform: translateY(-8%) scale(0.94); opacity: 0.5; }
+}
+
+@keyframes page-in {
+  from { transform: translateY(100%); clip-path: inset(0 round 48px 48px 0 0); }
+  to { transform: none; clip-path: inset(0 round 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora-blob, .animate-spin-slow {
-    animation: none;
-  }
+  .scene { transform: none; transition: none; }
 }
 
 /* ===== Phones ===== */
 @media (max-width: 640px) {
-  /* the big blurred background is expensive on phones: keep it, but static and lighter */
-  .aurora-blob {
-    animation: none;
-    filter: blur(70px);
-  }
-
   /* iOS Safari zooms the page when a focused field has text under 16px */
   input, textarea, select {
     font-size: 16px !important;
@@ -376,7 +469,7 @@
   .swiper-arrow:hover {
     color: #fff;
     border-color: transparent;
-    background-color: #6366f1;
+    background-color: var(--brand);
     transform: translateY(-50%) scale(1.06);
   }
 
@@ -440,8 +533,8 @@
 }
 
 .project-thumbs .swiper-slide-thumb-active img {
-  border-color: #8b5cf6;
-  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.45);
+  border-color: var(--accent-ink);
+  box-shadow: 0 0 0 2px var(--accent-ink);
 }
 
 /* ===== Project modal open / close animation ===== */
@@ -536,7 +629,7 @@
 .note-body :is(ul, ol) { padding-left: 1.5rem; }
 .note-body li + li { margin-top: 0.6rem; }
 .note-body li::marker { color: var(--subtle); }
-.note-body blockquote { border-left: 3px solid #8b5cf6; padding-left: 1.1rem; color: var(--fg); }
+.note-body blockquote { border-left: 3px solid var(--accent-ink); padding-left: 1.1rem; color: var(--fg); }
 .note-body img { border-radius: 0.875rem; border: 1px solid var(--line); }
 
 .note-body code {
@@ -566,7 +659,7 @@
 @media print {
   @page { margin: 14mm; }
 
-  html, body { background: #fff !important; color-scheme: light !important; }
+  html, body, .page-tint { background: #fff !important; color-scheme: light !important; }
 
   /* only the page's own content */
   header.fixed, main ~ *, [aria-label="Next page"] { display: none !important; }
@@ -585,11 +678,11 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #818cf8, #8b5cf6, #22d3ee);
+  background: var(--subtle);
   border-radius: 9999px;
   border: 2px solid var(--bg);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #6366f1, #7c3aed, #06b6d4);
+  background: var(--accent-ink);
 }

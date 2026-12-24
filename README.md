@@ -6,11 +6,11 @@ Personal portfolio of Karthi – Senior Data Scientist (AI/ML), with a backgroun
 
 ### Features
 - **Light & dark theme** – follows the system theme by default; the navbar toggle switches System → Light → Dark and remembers the choice
-- **Modern UI** – glass cards, gradient accents, animated background and smooth page animations
-- **Projects** – cards with screenshots (or a generated cover when there are none) and a details modal with an image slider; every project has its own address (e.g. `/projects/trackly`) to share
+- **Living dots on Home** – one dot per day of the career (from `ExperienceData.ts`) spells the name, then sorts itself by job, then shows the certificates by year while scrolling; drawn on a canvas by `src/utils/careerDots.ts`, still for visitors who prefer reduced motion; pointing at (or tapping) a dot shows its date and job
+- **Bold, modern UI** – big type, flat bright colors, a floating menu and project cards that stack while scrolling; the colors are at the top of `src/index.css`
+- **Projects** – cards with screenshots (or a generated cover when there are none) and a details modal with an image slider; every project has its own address (e.g. `/projects/trackly`) to share; pointing at SkillForge, Trackly or Pathway plays a short clip of the app
 - **Résumé** – `/resume` is built from the same data as the rest of the site and prints cleanly or saves as PDF
 - **Notes** – short write-ups, written as Markdown files
-- **Experience timeline** – alternating timeline that fills as you scroll
 - **Skills & certificates filters** – search plus a multi-select filter; categories and platforms are built from the data automatically
 - **Brand-colored icons** – every skill logo uses its original color, certificate platforms show their own icon
 - **Contact form** – sends email through EmailJS, with spam protection
@@ -79,12 +79,13 @@ All content lives in `src/data/`:
   Add `highlight: true` to show a certificate first on the page and on the résumé (8 fill the grid).
   Platform colors are in `src/utils/CertificatesGlow.ts`.
 - **Projects** – `ProjectsData.ts`. Screenshot links can be GitHub file links; projects without screenshots get a generated cover.
-  Optional `category` (e.g. `'Full Stack'`, `'AI/ML'`) and `featured: true` (listed first and shown on the Home page, max 3).
-  Optional `coverImage` replaces the first screenshot on the card and in link previews, when that is hard to read at a small size.
+  Optional `category` (e.g. `'Full Stack'`, `'AI/ML'`) and `featured: true` (listed first and shown on the résumé). The three big cards on Home are the `SHOWCASE` list in `src/pages/Home.tsx`.
+  Optional `coverImage` is the picture on the card and in link previews, instead of the first screenshot (drawn covers are 720×450 SVGs, `public/projects/*-cover.svg`), and `clip` a silent
+  1280×800 MP4 of a few seconds (H.264, about 0.5 MB) that plays while a mouse points at the card, and from the "Play clip" button in the project's details.
   Optional `builtWith: 'Claude Code'` shows a "Built with Claude Code" badge for projects built with an AI coding tool.
   A project's address comes from its title (the part before " – "), so renaming a project changes its link.
-  Run `npm run og-images` after adding a project, and commit the new image; without one, the general preview image is used.
-- **Experience** – `ExperienceData.ts`. **Education** – `EducationData.ts`.
+  Run `npm run og-images` after adding a project or a local screenshot, and commit the new images (link preview and `public/projects/thumbs/`); without one, the general preview image is used.
+- **Experience** – `ExperienceData.ts`. Optional `dotsLabel` is the shorter text next to the dots on Home. **Education** – `EducationData.ts`.
 - **Résumé** – fills itself from the files above. Only its headline and summary are in `ResumeData.ts`.
 - **Notes** – add a Markdown file to `src/content/notes/`. The file name is the address (`my-first-note.md` → `/notes/my-first-note`).
   Then run `npm run og-images`. Each file starts with:
@@ -93,7 +94,7 @@ All content lives in `src/data/`:
   title: My first note
   date: 2026-12-24
   description: One or two sentences for the list, Google and link previews.
-  tags: Python, NLP
+  tags: Python, SQL
   draft: true
   ---
   ```

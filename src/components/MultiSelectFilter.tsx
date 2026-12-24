@@ -89,7 +89,7 @@ function MultiSelectFilter(
   const hasActiveFilters: boolean = selected.length > 0 || query.trim().length > 0;
 
   return (
-    <div ref={containerRef} className="relative z-20 w-full max-w-4xl glass p-3 md:p-4 flex flex-col gap-3">
+    <div ref={containerRef} className="relative z-20 w-full glass p-3 md:p-4 flex flex-col gap-3">
       <div className="flex flex-col sm:flex-row gap-2.5">
         {/* search */}
         <label className="relative grow">
@@ -121,10 +121,10 @@ function MultiSelectFilter(
             onClick={() => setIsOpen(open => !open)}
             aria-expanded={isOpen}
             aria-controls={panelId}
-            className={`h-12 shrink-0 inline-flex items-center justify-between sm:justify-center gap-2.5 px-4 rounded-[0.875rem]
+            className={`h-12 shrink-0 inline-flex items-center justify-between sm:justify-center gap-2.5 px-4 rounded-full
             border text-sm font-semibold cursor-pointer transition-colors ${isOpen || selected.length > 0
-              ? "border-indigo-500/50 bg-indigo-500/10 text-fg"
-              : "border-line bg-bg/40 text-muted hover:text-fg hover:border-indigo-400/40"}`}
+              ? "border-accent/50 bg-accent/10 text-fg"
+              : "border-line bg-bg/40 text-muted hover:text-fg hover:border-accent/40"}`}
           >
             <span className="inline-flex items-center gap-2">
               <SlidersHorizontal size={17} />
@@ -158,7 +158,7 @@ function MultiSelectFilter(
                     <button
                       type="button"
                       onClick={() => onSelectedChange(options.map(option => option.value))}
-                      className="px-2.5 py-3 sm:px-2 sm:py-1 rounded-md text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10 cursor-pointer"
+                      className="px-2.5 py-3 sm:px-2 sm:py-1 rounded-md text-xs font-semibold text-accent hover:bg-accent/10 cursor-pointer"
                     >
                       Select all
                     </button>
@@ -207,7 +207,7 @@ function MultiSelectFilter(
                           type="button"
                           onClick={() => toggle(option.value)}
                           className={`w-full flex items-center gap-3 px-2.5 py-2 rounded-xl text-left text-sm cursor-pointer transition-colors
-                          ${isChecked ? "bg-indigo-500/10 text-fg" : "text-muted hover:bg-fg/5 hover:text-fg"}`}
+                          ${isChecked ? "bg-accent/10 text-fg" : "text-muted hover:bg-fg/5 hover:text-fg"}`}
                         >
                           <span
                             className={`grid place-items-center size-5 shrink-0 rounded-md border transition-colors ${isChecked
@@ -257,8 +257,8 @@ function MultiSelectFilter(
                 exit={{ opacity: 0, scale: 0.8 }}
                 onClick={() => toggle(value)}
                 aria-label={`Remove ${option?.label ?? value}`}
-                className="group inline-flex items-center gap-1.5 h-8 pl-1.5 pr-2 rounded-full bg-indigo-500/10 ring-1 ring-indigo-500/25
-                text-xs font-semibold text-indigo-700 dark:text-indigo-200 cursor-pointer hover:bg-indigo-500/20 transition-colors"
+                className="group inline-flex items-center gap-1.5 h-8 pl-1.5 pr-2 rounded-full bg-accent/10 ring-1 ring-accent/25
+                text-xs font-semibold text-accent cursor-pointer hover:bg-accent/20 transition-colors"
               >
                 {option?.icon && <span className="grid place-items-center size-5">{option.icon}</span>}
                 {option?.label ?? value}
