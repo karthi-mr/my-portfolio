@@ -67,7 +67,7 @@ function CareerStage(): ReactElement {
                 <span className="sr-only">Karthi, </span>Senior Data Scientist working on AI/ML
               </h1>
               <p className="mt-3.5 max-w-[34em] text-pretty text-[17px] min-[901px]:text-[19px]">
-                That name is made of {hydrated ? `${total} ` : ""}dots, one for every day on my résumé so far. Pick a dot to see its day, or scroll to sort them.
+                That name is made of {hydrated ? `${total} ` : ""}dots, one for every day on my résumé so far. Scroll to sort them.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

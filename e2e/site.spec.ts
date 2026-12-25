@@ -812,6 +812,17 @@ test.describe("picking a dot on Home", () => {
     await expect(tip).toHaveCSS("opacity", "0");
   });
 
+  test("the name shows no day, its dots only move away", async ({ page }) => {
+    await page.goto("/home");
+    await expect(page.locator(".stage")).toHaveAttribute("data-scene", "1");
+    await page.waitForTimeout(1500); // the dots have formed the name
+    const { width, height } = page.viewportSize()!;
+    for (let x = 0.1; x < 0.95; x += 0.1) {
+      await page.mouse.move(width * x, height * 0.35);
+      await expect(page.locator(".dot-tip")).toBeEmpty();
+    }
+  });
+
   test("a tap shows it too, and it stays", async ({ page, isMobile }) => {
     test.skip(!isMobile, "touch only");
     const { x, y } = await firstDots(page);
