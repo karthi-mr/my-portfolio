@@ -6,7 +6,7 @@ Personal portfolio of Karthi – Senior Data Scientist (AI/ML), with a backgroun
 
 ### Features
 - **Light & dark theme** – follows the system theme by default; the navbar toggle switches System → Light → Dark and remembers the choice
-- **Living dots on Home** – one dot per day of the career (from `ExperienceData.ts`) spells the name, then sorts itself by job, then shows the certificates by year while scrolling; drawn on a canvas by `src/utils/careerDots.ts`, still for visitors who prefer reduced motion; pointing at (or tapping) a dot shows its date and job
+- **Living dots on Home** – one dot per day of the career (from `ExperienceData.ts`) spells the name, then sorts itself by job, then shows the certificates by year while scrolling; drawn on a canvas by `src/utils/careerDots.ts`, still for visitors who prefer reduced motion; in the by-job view, pointing at (or tapping) a dot shows its date and job
 - **Bold, modern UI** – big type, flat bright colors, a floating menu and project cards that stack while scrolling; the colors are at the top of `src/index.css`
 - **Projects** – cards with screenshots (or a generated cover when there are none) and a details modal with an image slider; every project has its own address (e.g. `/projects/trackly`) to share; pointing at SkillForge, Trackly or Pathway plays a short clip of the app
 - **Résumé** – `/resume` is built from the same data as the rest of the site and prints cleanly or saves as PDF

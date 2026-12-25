@@ -210,11 +210,11 @@ export function startCareerDots({ stage, groups, bars, describe, onScene }: Opti
     return result;
   }
 
-  /** Finds the dot that belongs under the pointer and shows its day. (With the certificates the dots are no days.) */
+  /** Finds the dot that belongs under the pointer and shows its day: only while the dots are sorted by job. */
   function pick(): void {
     let next = -1;
     let nearest: number = PICK_DISTANCE ** 2;
-    if (scene === 0 || scene === 1) {
+    if (scene === 1) {
       targets[scene]?.forEach((goal, i) => {
         const distance: number = (goal.x - pointer.x) ** 2 + (goal.y - pointer.y) ** 2;
         if (distance < nearest) {
