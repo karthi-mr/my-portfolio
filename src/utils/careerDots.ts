@@ -19,8 +19,8 @@ const SCENE_STARTS: [number, number] = [0.24, 0.64];
 const SCENE_FOCUS: number[] = [0, 0.44, 0.82];
 /** dot radius compared with the distance between dots */
 const DOT_SIZE = 0.44;
-/** how close (squared pixels) the pointer pushes dots away */
-const PUSH_DISTANCE = 13_000;
+/** how close (pixels) the pointer pushes dots away; less on phones, where the name is small */
+const PUSH_DISTANCE = 114;
 /** how close (pixels) to the place of a dot the pointer must be to pick it */
 const PICK_DISTANCE = 14;
 
@@ -69,6 +69,8 @@ export function startCareerDots({ stage, groups, bars, describe, onScene }: Opti
   let width = 0;
   let height = 0;
   let ratio = 1;
+  /** squared pixels */
+  let pushDistance = PUSH_DISTANCE ** 2;
   let targets: Target[][] = [];
   let scene = -1;
   let sceneStart = 0;
@@ -82,23 +84,20 @@ export function startCareerDots({ stage, groups, bars, describe, onScene }: Opti
   const below = (text: HTMLElement): number => text.offsetTop + text.offsetHeight;
 
   function nameTargets(): Target[] {
-    const phone: boolean = width < 641;
-    const lines: string[] = phone ? ["Kar", "thi"] : [NAME];
     const scratch: HTMLCanvasElement = document.createElement("canvas");
     scratch.width = width;
     scratch.height = height;
     const pen = scratch.getContext("2d", { willReadFrequently: true })!;
-    const widest = (): number => Math.max(...lines.map(line => pen.measureText(line).width));
+    const nameWidth = (): number => pen.measureText(NAME).width;
 
     // as big as fits between the menu and the text
     const top = 84;
     const bottom: number = texts[0].offsetTop - 24;
     pen.font = `800 300px ${NAME_FONT}`;
-    const size: number = Math.max(40, Math.min(300 * (width - 2 * margin()) / widest(), (bottom - top) / (phone ? 1.66 : 0.86)));
+    const side: number = width < 641 ? 14 : margin();
+    const size: number = Math.max(40, Math.min(300 * (width - 2 * side) / nameWidth(), (bottom - top) / 0.86));
     pen.font = `800 ${size}px ${NAME_FONT}`;
-    const left: number = phone ? margin() : (width - widest()) / 2;
-    const baseline: number = top + (bottom - top - size * (phone ? 1.6 : 0.8)) / 2 + size * 0.78;
-    lines.forEach((line, i) => pen.fillText(line, left, baseline + i * size * 0.84));
+    pen.fillText(NAME, (width - nameWidth()) / 2, top + (bottom - top - size * 0.8) / 2 + size * 0.78);
 
     const { data } = pen.getImageData(0, 0, width, height);
     const pointsInside = (step: number): [number, number][] => {
@@ -119,10 +118,12 @@ export function startCareerDots({ stage, groups, bars, describe, onScene }: Opti
       else step = middle;
     }
     const points = pointsInside(step);
+    // small dots nearly touch, or the name looks faint
+    const radius: number = step * (step < 4 ? 0.5 : 0.41);
     return shuffled.map((position, i): Target => {
       const point = points[position];
       return point
-        ? { x: point[0], y: point[1], r: step * 0.41, c: i % 9 === 0 ? [255, 132, 99] : [255, 255, 255] }
+        ? { x: point[0], y: point[1], r: radius, c: i % 9 === 0 ? [255, 132, 99] : [255, 255, 255] }
         : { x: Math.random() * width, y: Math.random() * height * 0.7, r: step * 0.3, c: [185, 198, 255] }; // left over: dust
     });
   }
@@ -285,8 +286,8 @@ export function startCareerDots({ stage, groups, bars, describe, onScene }: Opti
         const dx: number = dot.x - pointer.x;
         const dy: number = dot.y - pointer.y;
         const distance: number = dx * dx + dy * dy;
-        if (i !== picked && distance < PUSH_DISTANCE) {
-          const push: number = (1 - distance / PUSH_DISTANCE) * 2.6 / Math.sqrt(distance + 1);
+        if (i !== picked && distance < pushDistance) {
+          const push: number = (1 - distance / pushDistance) * 2.6 / Math.sqrt(distance + 1);
           dot.vx += dx * push;
           dot.vy += dy * push;
         }
@@ -308,7 +309,9 @@ export function startCareerDots({ stage, groups, bars, describe, onScene }: Opti
   function measure(): void {
     width = pin.clientWidth;
     height = pin.clientHeight;
-    ratio = Math.min(window.devicePixelRatio || 1, 2);
+    // the dots are tiny on phones, so they use all the pixels of a sharp screen
+    ratio = Math.min(window.devicePixelRatio || 1, width < 641 ? 3 : 2);
+    pushDistance = Math.min(PUSH_DISTANCE, width * 0.14) ** 2;
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     showTip(-1);

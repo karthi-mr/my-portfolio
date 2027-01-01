@@ -63,7 +63,7 @@ function CareerStage(): ReactElement {
         <div className={sceneClass(0)}>
           <div className="scene-text is-low grid gap-6 min-[901px]:grid-cols-[1fr_auto] min-[901px]:gap-10 items-end">
             <div>
-              <h1 className="font-display text-4xl min-[901px]:text-[min(4.6vw,3.875rem)] font-bold leading-none tracking-[-0.035em] max-w-[15em]">
+              <h1 className="font-display text-4xl max-[359px]:text-[1.7rem] min-[901px]:text-[min(4.6vw,3.875rem)] font-bold leading-none tracking-[-0.035em] max-w-[15em]">
                 <span className="sr-only">Karthi, </span>Senior Data Scientist working on AI/ML
               </h1>
               <p className="mt-3.5 max-w-[34em] text-pretty text-[17px] min-[901px]:text-[19px]">
@@ -71,8 +71,8 @@ function CareerStage(): ReactElement {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link to="/projects" className="btn h-14! px-7! text-lg! bg-coral text-ink hover:brightness-110">See my work</Link>
-              <Link to="/contact" className="btn h-14! px-7! text-lg! shadow-[inset_0_0_0_2px_#fff] hover:bg-white/10">Contact me</Link>
+              <Link to="/projects" className="btn h-14! px-7! text-lg! max-[359px]:px-4! max-[359px]:text-base! bg-coral text-ink hover:brightness-110">See my work</Link>
+              <Link to="/contact" className="btn h-14! px-7! text-lg! max-[359px]:px-4! max-[359px]:text-base! shadow-[inset_0_0_0_2px_#fff] hover:bg-white/10">Contact me</Link>
             </div>
           </div>
         </div>
