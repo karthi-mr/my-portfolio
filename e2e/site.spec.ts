@@ -782,6 +782,27 @@ test.describe("project clips", () => {
   });
 });
 
+test("the name on Home is one line that fills the width", async ({ page }) => {
+  await page.goto("/home");
+  await expect(page.locator(".stage")).toHaveAttribute("data-scene", "1");
+  // part of the canvas (compared with its width) in which the rows and columns have more than some loose dots
+  const size = () => page.locator(".stage canvas").evaluate((canvas: HTMLCanvasElement) => {
+    const { width, height } = canvas;
+    const { data } = canvas.getContext("2d")!.getImageData(0, 0, width, height);
+    const rows: number[] = Array(height).fill(0);
+    const columns: number[] = Array(width).fill(0);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) if (data[(y * width + x) * 4 + 3] > 120) { rows[y]++; columns[x]++; }
+    const extent = (counts: number[]): number => {
+      const used: number[] = counts.flatMap((count, i) => count > width * 0.04 ? [i] : []);
+      return used.length ? (used[used.length - 1] - used[0]) / width : 0;
+    };
+    return { tall: extent(rows), wide: extent(columns) };
+  });
+  await expect.poll(async () => (await size()).wide).toBeGreaterThan(0.75);
+  await page.waitForTimeout(1500); // the dots have formed the name
+  expect((await size()).tall).toBeLessThan(0.3);
+});
+
 test.describe("picking a dot on Home", () => {
   /** a point on the first dots of the first job (Zoho) */
   async function firstDots(page: Page): Promise<{ x: number; y: number }> {
